@@ -1,0 +1,16 @@
+node_modules/
+dist/
+index.html
+.wrangler/
+.dev.vars
+.env
+.env.local
+*.tsbuildinfo
+
+public/downloads/
+*.sqlite
+*.sqlite-*
+backups/
+data/
+.env.*
+!.env.example

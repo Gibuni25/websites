@@ -1,0 +1,37 @@
+TANZANIA & BEYOND — TECHNICAL COMPLETION RECORD
+30 November 2026
+
+VERIFIED NOW
+- TypeScript application/server checks.
+- Eleven-language dictionaries, reactive translations, saved preferences, RTL and regional/browser fallback selection. Hosting must provide trusted country metadata for automatic country selection; browser language remains the fallback.
+- Signature itineraries, experience navigation, media files, full-size gallery references, supplied images and launch content.
+- Official Tripadvisor adapter validation/fallback; not activated and no reviews scraped.
+- Enquiry-mail logic with a mock provider; not real delivery.
+- Private backup permissions, live SQLite snapshot, restored data and configuration validation.
+- Node public routes, 11-language assets, database migrations, enquiry/trade storage, staff authentication/updates, origin protection, blocked private files, video byte ranges, caching/compression and security headers passed.
+- Built-package page links, local image/media references and page metadata scanned.
+
+PREPARED; REQUIRES LIVE CONFIGURATION
+- Node hosting package, installation guide and configuration checker.
+- Baseline origin/form protection, private database paths and staff authentication; production secrets are not set here.
+- Private backup utility and restoration instructions; schedule and off-server destination depend on hosting.
+- Internal privacy/booking drafts; business approval required before applicable use.
+- Payment controls stay inactive until configured and tested. Tripadvisor live display remains optional and inactive.
+
+NOT SIGNED OFF
+- Phone/tablet/desktop visual inspection: managed preview relay timed out. Do not describe browser/device QA as passed.
+- Final-domain DNS/HTTPS and public crawler reachability/canonical URLs.
+- Real reservations email delivery, monitored enquiry workflow and actual customer response.
+- Production credentials, persistent database and scheduled/off-server backups.
+- Client-approved content, media permissions, privacy and applicable booking terms.
+- Any selected payment/Google/WhatsApp/review account integration and live verification.
+
+CLIENT FORM COVERAGE
+Original questions consolidated without dropping business decisions: contact/approver; domain/hosting; staff/backup responsibility (technical owner assigned by builder); redirects; privacy/retention/providers; booking and payment rules; both camp fact sheets; night drives; seven individual trade promises; school timing/facilities; reviews/WhatsApp/Google; photo and pupil permissions; launch and final approval.
+The client answers 16 grouped boxes. Builder manages technical tasks. Each optional feature needs a clear include/defer/omit decision; deferral is not automatic future delivery.
+
+SCOPE CLOSE
+One consolidated client return, one implementation of approved answers and final verification. New design/content/features require separate agreement; defects and mandatory approvals remain actionable. Do not promise there can never be clarifications or fixes.
+
+EMAIL DELIVERY
+Client email is prepared, NOT sent. Recipient and a connected sending account are still needed.

@@ -1,0 +1,15 @@
+.settings-popover label small{display:block;font-size:.85rem;line-height:1.5;max-width:240px;margin-top:6px}
+.proposal-language{padding-top:24px;display:flex;justify-content:flex-end}
+.proposal-language select{padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);margin-inline-start:8px}
+html[lang="ar"]{font-family:Tahoma,Arial,sans-serif;--display:Tahoma,Arial,sans-serif}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .eyebrow{letter-spacing:normal;line-height:1.5}
+html[lang="zh"],html[lang="ja"]{font-family:"Noto Sans CJK SC","Noto Sans CJK JP","Yu Gothic","Microsoft YaHei",sans-serif;--display:"Noto Serif CJK SC","Yu Mincho",serif}
+html[dir="rtl"] .settings-popover{left:auto;right:0;text-align:start}
+html[dir="rtl"] .form-grid select,html[dir="rtl"] .settings-popover select{padding-left:31px;padding-right:12px;background-position:left 10px center}
+html[dir="rtl"] .dialog-close{right:auto;left:12px}
+html[dir="rtl"] .dialog h2{padding-right:0;padding-left:25px}
+html[dir="rtl"] .highlights{padding-left:0;padding-right:20px}
+html[dir="rtl"] .guide-panel header button{margin-left:0;margin-right:auto}
+html[dir="rtl"] .reviews{text-align:start}
+html[dir="rtl"] .finder-field{border-right:0;border-left:1px solid var(--line)}
+html[dir="rtl"] input[type="email"],html[dir="rtl"] input[type="tel"]{direction:ltr;text-align:left}

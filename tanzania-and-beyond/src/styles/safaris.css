@@ -1,0 +1,156 @@
+.container.safaris.safari-catalogue {
+  padding-block-start: clamp(18px, 3vw, 34px);
+}
+@media(min-width:661px){
+  .container.safari-itinerary{align-items:stretch}
+  .safari-itinerary>.journey-image{position:relative;min-height:360px;overflow:hidden;border-radius:8px}
+  .safari-itinerary>.journey-image>.itinerary-image{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover}
+  .safari-itinerary>.safari-itinerary-header{padding-block:0}
+}
+.safari-customisation{border-left:3px solid var(--rust);background:var(--cream);padding:14px 18px;margin:18px 0 24px}
+.safari-customisation strong{color:var(--green);font-size:1.1rem}
+.safari-customisation p{margin-top:6px;font-size:.95rem;max-width:78ch}
+.signature-itinerary p+p{margin-top:12px}
+.signature-itinerary h3{margin-top:24px;font-size:1.35rem}
+.signature-route{padding:16px;background:var(--cream);border-radius:6px}
+.signature-day{border-top:1px solid var(--line);padding:16px 0}
+.signature-day summary{cursor:pointer;font-weight:700;color:var(--green);line-height:1.5;min-height:44px;padding-block:8px}
+.signature-day p{margin-top:12px}
+.signature-extension{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:start}
+.signature-extension img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:6px}
+.signature-extension .button{margin-top:16px}
+.home-ape-highlight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:54px}
+.home-ape-highlight img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:8px}
+.home-ape-highlight h2{margin-block:10px 16px}
+.home-ape-highlight .button{margin-top:20px}
+@media(max-width:680px){.signature-extension,.home-ape-highlight{grid-template-columns:1fr}}
+
+.safari-catalogue .filter-list {
+  margin: 0 0 clamp(18px, 2.5vw, 28px);
+}
+
+.journey-card {
+  --journey-inset: clamp(14px, 2vw, 20px);
+}
+
+.journey-card .journey-card-heading {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+}
+
+.journey-card-toggle {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+}
+
+.journey-card .journey-card-toggle:focus-visible {
+  outline-offset: -4px;
+}
+
+.journey-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 12px var(--journey-inset);
+}
+
+.journey-card-toggle-icon {
+  display: grid;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--green);
+}
+
+.journey-card-toggle:hover .journey-card-toggle-icon,
+.journey-card[data-expanded="true"] .journey-card-toggle-icon {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.journey-card .card-content {
+  padding-block-start: 0;
+  padding-inline: var(--journey-inset);
+}
+
+.journey-preview {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-rows .28s ease, opacity .18s ease, visibility 0s linear .28s;
+}
+
+.journey-card[data-expanded="true"] .journey-preview {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.journey-preview-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.journey-preview-body {
+  margin-top: 13px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  background: var(--cream);
+  color: var(--green);
+}
+
+.journey-preview .journey-place-list {
+  display: grid;
+  gap: 2px;
+  margin-top: 3px;
+}
+
+.journey-preview .journey-place-list a {
+  min-height: 29px;
+  font-size: .89rem;
+}
+
+.journey-preview .journey-place-list svg {
+  flex: none;
+}
+
+.journey-card .card-bottom {
+  justify-content: flex-start;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.journey-quote-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 41px;
+  color: var(--green);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-card .journey-preview,
+  .journey-card .card-image img {
+    transition: none;
+  }
+
+  .journey-card .card-image:hover img {
+    transform: none;
+  }
+}

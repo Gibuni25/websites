@@ -1,0 +1,104 @@
+.page-backdrop {
+  --backdrop-overlap: 0px;
+  position: relative;
+  isolation: isolate;
+}
+
+.page-backdrop-image,
+.page-backdrop::before {
+  position: absolute;
+  inset: calc(-1 * var(--backdrop-overlap)) 0 0;
+  width: 100%;
+  height: calc(100% + var(--backdrop-overlap));
+  pointer-events: none;
+}
+
+.page-backdrop-image {
+  z-index: -2;
+  object-fit: cover;
+  background: var(--deep);
+}
+
+.page-backdrop::before {
+  z-index: -1;
+  background: var(--backdrop-scrim);
+  content: "";
+}
+
+.page-backdrop .page-intro { color: var(--paper); }
+.page-backdrop .page-intro :is(h1, p) { color: inherit; }
+.page-backdrop .page-intro .eyebrow { color: #f2d4a2; }
+.page-backdrop .page-intro p { font-size: clamp(1rem, 1.45vw, 1.16rem); }
+
+/* The Safari image extends behind the branding and navigation rows. */
+.safari-backdrop {
+  --backdrop-overlap: var(--header-main-height);
+  --backdrop-scrim:
+    linear-gradient(180deg, #141d15cf, #141d15bd var(--header-main-height), transparent 65%),
+    linear-gradient(90deg, #141b12e6 0%, #141b12bd 43%, #141b1214 80%);
+  display: grid;
+  align-items: end;
+  min-height: clamp(310px, 31vw, 480px);
+  padding-block: clamp(46px, 6vw, 90px);
+}
+
+.safari-backdrop .page-backdrop-image { object-position: 50% 48%; }
+.safari-backdrop .page-intro,
+.about-backdrop .page-intro { margin-bottom: 0; }
+.safari-backdrop .page-intro p { max-width: 50ch; }
+
+.site-header[data-scenic] { background: #dcc3a0; }
+.site-header[data-scenic] .brand {
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: transparent;
+}
+.site-header[data-scenic] .mobile-menu {
+  background: #15231bc9;
+  color: var(--paper);
+}
+.site-header[data-scenic] :is(.brand, .mobile-menu, .header-cta):focus-visible {
+  outline-color: var(--paper);
+}
+.site-header[data-scenic] .header-cta { border-color: #bbcfb3a6; }
+
+.about-backdrop {
+  --backdrop-scrim: linear-gradient(90deg, #141b12ed, #141b12c2 55%, #141b1214 86%);
+  display: grid;
+  align-items: center;
+  min-height: clamp(360px, 38vw, 570px);
+  padding-block: clamp(44px, 6vw, 82px);
+}
+.about-backdrop .page-backdrop-image { object-position: 66% 84%; }
+.about-backdrop .page-intro { max-width: 600px; }
+.about-content { padding-block: clamp(30px, 5vw, 70px); }
+.about-content > .company-section:first-child { margin-top: 0; }
+
+.contact-backdrop {
+  --backdrop-scrim: linear-gradient(90deg, #141b12ed, #141b12c2 52%, #141b121f 85%);
+  padding-block: clamp(36px, 5.7vw, 80px);
+}
+.contact-backdrop .page-backdrop-image { object-position: 57% 45%; }
+.contact-backdrop .page-intro { min-height: clamp(150px, 16vw, 245px); }
+.contact-backdrop .page-intro p { max-width: 49ch; }
+.contact-backdrop .page-panel { background: #fffdf8f5; }
+
+@media (min-width: 1201px) {
+  .site-header[data-scenic] .brand-wordmark { width: clamp(150px, 15.5vw, 168px); }
+  .site-header[data-scenic] :is(.primary-navigation > a, .discover-toggle) { color: var(--green); }
+  .site-header[data-scenic] :is(.primary-navigation > a, .discover-toggle):hover { color: var(--rust-dark); }
+  .site-header[data-scenic] :is(.primary-navigation > a, .discover-toggle):focus-visible {
+    outline-color: var(--paper);
+  }
+}
+
+@media (max-width: 860px) {
+  .safari-backdrop {
+    --backdrop-scrim: linear-gradient(180deg, #151e16c9, #151e16a3 43%, #151e16e6 76%);
+  }
+  .about-backdrop,
+  .contact-backdrop {
+    --backdrop-scrim: linear-gradient(180deg, #151e16bd, #151e16e0 35%, #151e16b3 76%);
+  }
+  .contact-backdrop .page-intro { min-height: 185px; }
+}

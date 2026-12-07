@@ -1,0 +1,93 @@
+@media(max-width:1090px){
+  .container{width:calc(100% - 2 * clamp(16px,3vw,48px))}
+  .package-head{display:block}
+  .filter-list{margin-top:20px}
+  .trip-grid{gap:16px}
+  .card-content{padding-inline:15px}
+  .header-row{column-gap:17px}
+}
+@media(max-width:800px){
+  .container{width:calc(100% - 2 * clamp(16px,3vw,48px))}
+  .nav{display:none}
+  .nav.open{display:flex;flex-wrap:wrap;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);padding:16px 24px;box-shadow:0 9px 17px #24202020;gap:15px 21px}
+  .mobile-menu{display:grid;order:3;margin-inline:-7px}
+  .header-row{height:69px;justify-content:flex-start}
+  .header-actions{margin-left:auto}
+  .hero{min-height:550px}
+  .hero-copy{width:83%}
+  .hero h1{font-size:clamp(3.85rem,9vw,5.4rem)}
+  .finder{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;gap:11px}
+  .finder-field{padding-inline:9px 7px}
+  .finder-field:nth-of-type(3){border-right:0}
+  .finder-chevron{right:6px!important}
+  .finder-submit{grid-column:1 / -1;margin-left:0;min-height:46px}
+  .trip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stays-layout{gap:26px;grid-template-columns:1fr 1fr}
+  .stays,.safaris,.reviews{padding-block:58px}
+  .review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plan-layout{align-items:flex-start;flex-direction:column;gap:24px}
+  .plan-buttons{justify-content:flex-start}
+  .newsletter{grid-template-columns:1fr;gap:16px}
+  .footer-row{align-items:flex-start;flex-direction:column;gap:17px}
+}
+@media(max-width:540px){
+  .container{width:calc(100% - 32px)}
+  .header-row{height:64px;gap:9px}
+  .brand{gap:7px}
+  .header-cta{display:none}
+  .locale-button{font-size:.8rem;gap:5px;padding:0}
+  .locale-button svg:first-child{width:15px}
+  .mobile-menu{width:35px;margin-right:-5px}
+  .hero{min-height:558px}
+  .hero-image{object-position:67% center}
+  .hero::after{background:linear-gradient(90deg,#171910b5 0%,#2320167a 57%,#25241a18 100%),linear-gradient(0deg,#14191271,transparent 40%)}
+  .hero-position{padding-block:44px 92px}
+  .hero-copy{width:100%;padding-bottom:0}
+  .hero-eyebrow{margin-bottom:18px;font-size:.75rem}
+  .hero h1{font-size:clamp(3.3rem,11.4vw,4.65rem)}
+  .hero p{font-size:1.02rem;max-width:305px;margin:19px 0 25px}
+  .hero-buttons{gap:8px}
+  .hero-buttons .button{min-height:45px;padding-inline:.82rem;font-size:.89rem}
+  .hero-location{bottom:56px;font-size:.82rem}
+  .finder-position{margin-top:-34px}
+  .finder{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:9px}
+  .finder-field{border:0;padding-inline:5px 1px;gap:7px}
+  .finder-field:first-child{grid-column:1 / -1;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  .finder-field>svg:first-child{width:17px}
+  .finder-field strong,.finder-field select{font-size:.84rem}
+  .finder-field .finder-chevron{width:13px}
+  .finder-submit{margin-top:3px}
+  .safaris,.stays,.reviews{padding-block:47px}
+  .filter-list{gap:6px}
+  .filter-list button,.stay-options button{padding:7px 10px;font-size:.86rem}
+  .package-head{margin-bottom:22px}
+  .trip-grid,.stays-layout,.review-grid{grid-template-columns:1fr}
+  .card-image{aspect-ratio:1.62}
+  .card-content{padding:17px}
+  .stay-photo{aspect-ratio:1.4}
+  .stay-detail,.stay-options{margin-top:16px}
+  .reviews{text-align:left}
+  .reviews-links{justify-content:flex-start}
+  .plan-section{padding-block:45px}
+  .plan-buttons .button{font-size:.86rem;padding-inline:11px}
+  .newsletter-section{padding-block:36px}
+  .newsletter{padding-block:20px}
+  .newsletter-fields .button{padding-inline:11px}
+  .footer-row{padding-top:24px}
+  .footer-bottom{flex-wrap:wrap}
+  .media-credits{padding-bottom:72px}
+  .guide-widget{bottom:14px;right:14px}
+  .guide-launch{width:48px;height:48px;justify-content:center;padding:0}
+  .guide-launch span{display:none}
+  .consent-banner{bottom:70px;left:12px;width:calc(100vw - 24px)}
+  .dialog-close{right:7px;top:7px}
+}
+@media(max-width:370px){
+  .form-grid{grid-template-columns:1fr}
+  .header-row{gap:6px}
+  .newsletter-fields{flex-wrap:wrap}
+  .newsletter-fields .button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}

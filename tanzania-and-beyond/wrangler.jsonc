@@ -1,0 +1,9 @@
+{
+  "name": "server",
+  "main": "server/index.ts",
+  "compatibility_date": "2025-10-04",
+  "assets": { "binding": "ASSETS", "run_worker_first": ["/api/*", "/robots.txt", "/sitemap.xml"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tanzania-and-beyond", "database_id": "00000000-0000-0000-0000-000000000001", "migrations_dir": "drizzle" }
+  ]
+}

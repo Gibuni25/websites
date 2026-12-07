@@ -1,0 +1,50 @@
+.hero .hero-promise{font-weight:700;margin-block:16px 5px;font-size:clamp(1rem,1.5vw,1.25rem)}
+.hero .hero-copy>p:last-of-type{font-size:clamp(.98rem,1.35vw,1.17rem);max-width:620px}
+.credibility-strip{background:var(--paper);border-bottom:1px solid var(--line);padding:25px 0}
+.credibility-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:center}
+.credibility-grid>div{display:grid;gap:7px;padding-inline:10px}
+.credibility-grid>div+div{border-inline-start:1px solid var(--line)}
+.credibility-grid strong{color:var(--green);font-size:clamp(2rem,4vw,3rem);font-family:var(--display)}
+.credibility-grid span{font-size:.94rem;line-height:1.5;font-weight:600;color:var(--text)}
+.home-company .brand-pillars{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.reason-photo-card.page-panel{overflow:hidden;padding:0;display:flex;flex-direction:column}
+.reason-photo-card img{width:100%;aspect-ratio:1.6;object-fit:cover}
+.reason-photo-card>div{padding:22px;display:grid;gap:12px}
+.reason-photo-card h3{font-size:1.4rem;letter-spacing:-.02em}
+.owned-camp-preview .camp-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.owned-camp-preview .lodging-card{display:flex;flex-direction:column}
+.owned-camp-preview .lodging-card>div:last-child{flex:1;display:flex;flex-direction:column;gap:12px}
+.owned-camp-preview .camp-actions{margin-top:auto;padding-top:10px}
+.owned-camp-preview .stay-photo{height:auto;aspect-ratio:1.6}
+.owned-camp-preview .stay-photo img{height:100%;width:100%;object-fit:cover}
+.fleet-introduction{margin-block:-15px 28px;max-width:950px;line-height:1.8}
+.trade-actions{flex-direction:column;align-items:stretch}
+.migration-explainer{margin-block:0 50px;max-width:1000px}
+.quick-whatsapp{width:100%;margin-top:12px;white-space:normal;text-align:center;font-size:.88rem;padding:11px}
+.activity-illustration{aspect-ratio:1.6;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:var(--paper);background:radial-gradient(ellipse at 75% 25%,#587359,#223e31 70%)}
+.activity-illustration span{font-size:1.1rem;font-weight:600}
+.activity-illustration[data-activity="night-drives"]{background:radial-gradient(circle at 75% 25%,#7b744f,#1b2925 50%)}
+@media(min-width:1201px){:root{--header-nav-height:72px}.header-row{column-gap:16px}.header-row>.nav{flex-wrap:wrap;gap:10px 17px;justify-content:center}.primary-navigation>a,.discover-toggle{font-size:.85rem}}
+@media(max-width:760px){.credibility-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.credibility-grid>div+div{border:0}.home-company .brand-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.owned-camp-preview .camp-grid{grid-template-columns:1fr}}
+@media(max-width:500px){.home-company .brand-pillars{grid-template-columns:1fr}.credibility-grid span{font-size:.85rem}.reason-photo-card>div{padding:19px}.hero .hero-copy>p:last-of-type{font-size:1rem}}
+
+/* Keep the Uganda feature image in proportion to its text column. */
+.home-ape-highlight{align-items:stretch;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--paper);gap:0}
+.home-ape-photo{position:relative;min-height:320px;align-self:stretch}
+.home-ape-photo img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0}
+.home-ape-highlight>div:not(.home-ape-photo){padding:clamp(24px,3vw,40px);align-self:center;min-width:0}
+.home-ape-highlight h2{font-size:clamp(1.55rem,2.65vw,2.3rem);line-height:1.2;overflow-wrap:break-word}
+.discover-shortcuts{grid-template-columns:minmax(0,1fr)}
+@media(max-width:680px){.home-ape-photo{min-height:0;aspect-ratio:1.6}}
+
+.summit-shore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.summit-shore-card.page-panel{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.summit-shore-card>a{display:block}.summit-shore-card img{width:100%;aspect-ratio:1.65;object-fit:cover}
+.summit-shore-card>div{padding:28px;display:flex;flex-direction:column;gap:16px;flex:1}.summit-shore-card .button{margin-top:auto;align-self:flex-start}
+.education-projects .company-equal-grid{align-items:stretch}.education-projects article{display:flex;flex-direction:column;gap:14px}.education-projects article .text-button{margin-top:auto}
+.plan-page-layout.plan-page-enquiry-only{grid-template-columns:minmax(0,900px);justify-content:center}
+.camp-gallery{margin-block:28px}.camp-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:20px}.camp-gallery-grid img{width:100%;aspect-ratio:1.65;object-fit:cover;border-radius:6px}
+.camp-detail-grid{gap:24px;margin-block:28px}.camp-detail-grid h2{font-size:1.45rem}
+@media(max-width:680px){.summit-shore-grid{grid-template-columns:1fr}.summit-shore-card>div{padding:22px}}
+
+.tripadvisor-widget{max-width:100%;overflow:auto;margin-block:24px}.tripadvisor-widget iframe{width:100%;min-height:520px;border:0;background:var(--paper)}

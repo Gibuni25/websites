@@ -1,0 +1,15 @@
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const root=process.argv[2]||'dist/client';
+const page=async path=>readFile(`${root}/${path}.html`,'utf8');
+const home=await page('index');
+for(const text of ['Explore Tanzania.','Discover Beyond.','Kilimanjaro adventures','Zanzibar beach holidays','Read our Tripadvisor reviews']) assert.ok(home.includes(text),text);
+const about=await page('about');
+assert.ok(!about.includes('formerly Carnivores'));assert.ok(about.includes('trading name of Carnivores Safaris Ltd'));assert.ok(about.includes('owns Land of Nature Camp in the Serengeti and Tarangire Nature Camp'));
+for(const name of ['Hope Girls &amp; Boys Primary School','Friends of Meali International','Lucas Mhina Primary School','January 2028']) for(const path of ['about','responsible-travel']) assert.ok((await page(path)).includes(name),path+' '+name);
+const trade=await page('travel-advisors');
+for(const name of ['name="company"','name="country"','name="companyWebsite"','name="tradeType"','id="trade-enquiry"','Daily safari updates upon request']) assert.ok(trade.includes(name),name);
+const plan=await page('plan');assert.ok(plan.includes('Where Will East Africa Take You?'));assert.ok(!plan.includes('booking-panel'));
+for(const path of ['index','safaris','activities','about']) assert.ok(!(await page(path)).includes('/plan#booking'),path+' inactive payment CTA');
+for(const id of ['land-of-nature-camp','tarangire-nature-camp']) for(const text of ['Accommodation and family stays','Dining and hospitality','Facilities for your stay','Wildlife and camp experiences','camp-gallery']) assert.ok((await page('stays/'+id)).includes(text),id+' '+text);
+console.log('Launch content verified: homepage features, legal identity, founder camps, community projects, trade form, camp sections and hidden inactive payment controls.');

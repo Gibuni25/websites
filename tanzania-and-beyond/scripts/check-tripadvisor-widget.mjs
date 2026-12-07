@@ -1,0 +1,11 @@
+import {build} from 'esbuild';
+import assert from 'node:assert/strict';
+await build({entryPoints:['src/tripadvisor-widget.ts'],outfile:'.wrangler/tripadvisor-check.mjs',bundle:true,platform:'node',format:'esm'});
+const {approvedTripadvisorWidget:check}=await import('../.wrangler/tripadvisor-check.mjs');
+assert.equal(check(),null);
+const url='https://www.jscache.com/wejs?wtype=selfserveprop&uniq=123&locationId=12620962&lang=en_US';
+assert.equal(check(url).containerId,'TA_selfserveprop123');
+for(const input of [url.replace('12620962','999'),url.replace('www.jscache.com','www.jscache.com.evil.example'),url.replace('https:','http:'),url.replace('uniq=123','uniq=<script>'),'javascript:alert(1)']) assert.equal(check(input),null);
+assert.equal(check(undefined,'https://www.tripadvisor.com/WidgetEmbed-cdspropertydetail?locationId=12620962&partnerId=EXAMPLE').mode,'iframe');
+assert.equal(check(undefined,'https://www.tripadvisor.com/Attraction_Review?locationId=12620962'),null);
+console.log('Official widget adapter tests passed; live activation awaits provider-issued code.');

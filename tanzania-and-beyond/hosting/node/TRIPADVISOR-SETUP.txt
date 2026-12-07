@@ -1,0 +1,17 @@
+OFFICIAL TRIPADVISOR REVIEWS — ACTIVATION STILL REQUIRED
+
+Verified business: Carnivores Safaris Limited, Arusha. Tripadvisor location ID: 12620962.
+Profile: https://www.tripadvisor.com/Attraction_Review-g297913-d12620962-Reviews-Carnivores_Safaris_Limited-Arusha_Arusha_Region.html
+Widget Centre: https://www.tripadvisor.com/Widgets
+
+Ask the business owner to generate a suitable official widget and send the complete embed snippet. Do not request their password. The snippet may contain a public widget/partner identifier; do not substitute a private API key.
+
+This release supports:
+1. An approved provider-issued script URL from the generated widget code (https://www.jscache.com/wejs or a supported https://www.tripadvisor.com/WidgetEmbed-... script). Put that exact URL, with HTML &amp; entities decoded to &, in TRIPADVISOR_WIDGET_SCRIPT_URL. Supported widget types: selfserveprop, rated, cdsratingsonlynarrow, cdsratingsonlywide, cdsscrollingravewide. The generated URL must include its original uniq and locationId=12620962.
+2. A provider-issued legacy partner iframe URL, where the account is eligible, in TRIPADVISOR_WIDGET_EMBED_URL. Supported paths: /WidgetEmbed-cdsLicensedRating and /WidgetEmbed-cdspropertydetail. Do not invent a partner key or derive an iframe URL from a script URL.
+
+Other official snippet formats require review and a small adapter update. Do not insert arbitrary HTML into the app.
+
+After configuring, restart the app and check both the homepage and /reviews on phones and desktop. Verify that the correct business, actual reviews/rating and provider attribution appear. Provider availability, account eligibility, consent/privacy requirements and any charges must be confirmed with the business before activation. Existing logo/source/author information supplied by the widget must remain visible.
+
+Current state: the integration adapter is prepared and tested with fixtures; no official widget code has been supplied, no live review feed has been activated and no review text has been scraped or stored as testimonials. The verified profile link remains available as the fallback.

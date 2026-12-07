@@ -1,0 +1,52 @@
+TANZANIA & BEYOND — OWNER HANDOVER SUMMARY
+Prepared 30 November 2026
+
+EXECUTED
+- Multi-page React/JavaScript website: safaris, 14 East African destinations, camps, experiences, company pages, responsible travel, travel advisors, reviews, contact and planning.
+- Eleven local languages: English, Spanish, French, German, Italian, Portuguese, Dutch, Arabic, Chinese, Japanese and Swahili. Browser-language fallback and saved manual selection work; automatic country selection requires trusted region metadata at hosting. Arabic supports right-to-left presentation.
+- Currency display/selection and indicative conversion support. Booking and payment currencies still follow approved proposals and merchant settings.
+- Muted autoplay wildlife film with mobile version, reduced-motion support, clear local imagery and full-resolution gallery links. Two specialist activities still have deliberate illustrations.
+- Customisable safari enquiry forms and dedicated trade form; validated data storage, enquiry references and private staff inbox.
+- Staff tools for enquiry notes/statuses, proposals/itineraries and booking/deposit preparation. Actual staff credentials are set at hosting.
+- Rule-based safari navigation assistant; it is not a general-purpose AI chat service or live agent.
+- Trading-name correction, both owned camps in founder copy, education projects and verified Joseph Rosendo programme connection.
+- Kilimanjaro and Zanzibar homepage features, country-grouped destination menu, independent camps/trade/travel links.
+- Genuine Tripadvisor profile link. Optional official widget adapter with provider URL/listing validation and fallback link; live activation is NOT complete.
+- Updated React 19.3/Vite 8.4 tooling. Checked dependency audit reports zero known vulnerabilities, not a guarantee against every security issue.
+- Node.js package tested on Node 24.22.1 and Node 26.13.1 LTS. Media streaming, range requests, caching, compression and baseline security headers implemented.
+- Local link, media, language, enquiry, trade, staff and database checks passed. Email logic was tested with a mock provider; no real email delivery is claimed.
+- Private SQLite backup utility, restored-data test and configuration checker. No production backup schedule has been set.
+- Proposed old-site redirect map, launch checklist and internal policy drafts awaiting business approval.
+
+UNIQUE SELLING POINTS
+1. East Africa in one journey planner: Tanzania, Kenya, Rwanda and Uganda, with Uganda primates retained.
+2. Local-language browsing without a required Weglot subscription for the eleven supplied languages.
+3. A wildlife-led introduction with mobile film, close-up imagery and full-photo viewing.
+4. Tailor-made proposals instead of a fixed-price shopping cart; no public US$500/day starting price.
+5. Separate customer and travel-trade enquiry workflows using the same private operations inbox.
+6. Company-owned camp/fleet positioning and a factual education/community story.
+7. A portable Node.js/SQLite package that can be hosted independently of the preview platform.
+
+PENDING: CLIENT INFORMATION / APPROVAL
+- Final domain; approved reservations email and WhatsApp number; responsibility for responding to enquiries.
+- Booking/deposit/cancellation/refund rules and privacy details/approval.
+- Confirmed camp room/facility details, night-drive arrangements, trade commitments and planned school opening.
+- Approved founder/guide/camp/school photographs. Night-drive and Manyara canopy photographs remain pending; pool photographs wait for completed facilities.
+- Official Tripadvisor widget code or an eligible provider-issued embed URL; verify provider/account availability. No review scraping or invented testimonials.
+
+PENDING: HOSTING / LIVE ACCOUNTS
+- Hosting, DNS/HTTPS, staff secrets, persistent database setup and scheduled/off-server backups.
+- Real email delivery and enquiry-response testing.
+- Merchant onboarding and actual payment tests; public payment controls remain hidden until operational.
+- Google account configuration, Search Console, analytics/consent and Ads conversion verification.
+- Approved redirects on the old host and final deployment.
+- Visual phone/tablet/desktop checks and performance checks on the final domain. Managed preview routing was unavailable; visual tests are not claimed complete.
+
+CAN FOLLOW AN ENQUIRY-ONLY LAUNCH
+Payments; optional review feed, WhatsApp and additional approved photos; articles, SEO and ongoing optimisation. Connect Search Console and analytics promptly. Do not spend on Ads until tracking and enquiry handling work. Accurate public information, privacy approval, HTTPS, private staff access and a dependable response process are launch essentials. Booking/refund rules must be approved before bookings or deposits are accepted.
+
+PAYMENT MILESTONE
+Client email requests the next 40% of the agreed project fee before the remaining agreed completion work, subject to the client supplying the required information, approvals and access. No total fee, payment receipt or launch deadline has been assumed.
+
+LATEST CLOSEOUT — 30 November 2026
+Client questionnaire reduced to 16 grouped answer boxes with essential confirmations, specific existing-claim checks, optional feature decisions, booking-policy gate and final sign-off. Technical responsibilities removed from client answers. See Technical-Completion-Checklist.txt for current verification and limits. Client email prepared; not sent without recipient/sending connection.

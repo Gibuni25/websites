@@ -1,0 +1,75 @@
+.nav a[aria-current] {
+  color:var(--rust-dark);
+  text-decoration:underline;
+  text-underline-offset:.43em;
+  text-decoration-thickness:1px;
+}
+
+.nav a.mobile-plan{display:none}
+.page-space{padding-block:clamp(3rem,7vw,6.2rem)}
+.page-intro{max-width:735px;margin-bottom:clamp(1.65rem,4vw,3rem)}
+.page-intro h1,.safari-catalogue h1,.safari-itinerary h1{font-size:clamp(2.7rem,5.4vw,5rem);margin-top:.6rem}
+.page-intro>p,.safari-itinerary-header>p{margin-top:.9rem;max-width:58ch}
+.page-intro>.button{margin-top:1rem}
+.card .safari-card-heading{font-size:clamp(1.35rem,2.4vw,1.8rem);margin:8px 0}
+.safari-catalogue{min-height:55vh}
+.stay-gallery-cta{margin-top:18px}
+
+.lodging-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.3vw,30px)}
+.lodging-card{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lodging-card>div:not(.stay-photo){padding:20px}
+.lodging-card h2{font-size:clamp(1.4rem,2.4vw,1.8rem);margin-bottom:9px}
+.lodging-card .stay-photo{aspect-ratio:1.46;border-radius:0}
+
+.safari-itinerary {
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:16px clamp(28px,5vw,75px);
+  align-items:center;
+  padding-block:clamp(2rem,4vw,4rem) clamp(3rem,6vw,6rem);
+}
+.safari-itinerary-back{
+  grid-column:1 / -1;
+  width:fit-content;
+  color:var(--green);
+  font-size:.93rem;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:.24em;
+}
+.safari-itinerary .itinerary-image{width:100%;height:100%;margin:0;object-fit:cover;min-height:310px;max-height:510px}
+.safari-itinerary-header{padding-block:15px}
+.safari-itinerary-header p{margin-bottom:16px}
+.safari-itinerary-actions{margin-top:20px}
+.safari-itinerary-content{grid-column:1 / -1;width:min(100%,810px);margin:clamp(24px,4vw,55px) auto 0}
+.safari-itinerary-content section{padding-block:16px 22px;border-bottom:1px solid var(--line)}
+.safari-itinerary-content h2{font-size:clamp(1.45rem,3vw,2rem);margin-bottom:12px}
+.safari-itinerary-content .itinerary-legs li{border-top:0;padding-block:9px}
+.safari-itinerary-content>.fine-print{margin-top:17px}
+
+.plan-page-layout{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,.8fr);gap:clamp(15px,3vw,35px);align-items:start}
+.page-panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:clamp(19px,3vw,34px)}
+.page-panel h2{font-size:clamp(1.5rem,3vw,2.25rem)}
+.page-panel p{margin-top:12px}
+.booking-panel{scroll-margin-top:30px}
+.booking-panel h2{margin-top:7px}
+.booking-panel .form-grid{grid-template-columns:1fr}
+.booking-panel>.text-button{display:inline-block;margin-top:17px;color:var(--green)}
+
+.reviews .page-intro{margin-inline:auto;margin-bottom:22px}
+.reviews-return{margin-top:22px}
+.guide-plan{display:inline-block}
+
+@media(max-width:800px){
+  .lodging-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .safari-itinerary{grid-template-columns:minmax(0,1fr) minmax(0,.95fr)}
+}
+@media(max-width:660px){
+  .safari-itinerary,.plan-page-layout{grid-template-columns:1fr}
+  .safari-itinerary-header{padding-block:8px 0}
+  .safari-itinerary .itinerary-image{aspect-ratio:1.55;min-height:0}
+}
+@media(max-width:540px){
+  .nav.open a.mobile-plan{display:inline}
+  .lodging-grid{grid-template-columns:1fr}
+}

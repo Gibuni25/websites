@@ -1,0 +1,228 @@
+.discover-preview{background:#eee8dc}
+.discover-preview .page-intro,.home-responsible .page-intro{margin-bottom:24px}
+.discovery-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.discovery-shortcut{overflow:hidden;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+.discovery-shortcut img{aspect-ratio:1.55;object-fit:cover;width:100%;height:auto}
+.discovery-shortcut strong{display:block;padding:13px 15px;color:var(--green);font-weight:700}
+.discovery-shortcut:hover strong{text-decoration:underline;text-underline-offset:.2em}
+
+.discover-highlighted,.destination-country{margin-top:48px}
+.discover-highlighted h2,.destination-country h2{font-size:clamp(1.7rem,3.6vw,2.7rem);margin-bottom:19px}
+.discover-highlighted ul,.journey-place-list{display:flex;flex-wrap:wrap;gap:10px 15px;list-style:none;padding:0;margin:0}
+.discover-highlighted a,.journey-place-list a,.discover-next a{display:inline-flex;align-items:center;gap:7px;color:var(--green);text-decoration:underline;text-underline-offset:.18em}
+.travel-topic-links,.travel-info-nav{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+.travel-topic-links a,.travel-info-nav a{border:1px solid var(--line);border-radius:100px;padding:8px 14px;font-size:.9rem;font-weight:700;color:var(--green)}
+.travel-topic-links a:hover,.travel-info-nav a:hover{border-color:var(--green);background:var(--paper)}
+
+.destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.destination-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper)}
+.destination-photo{display:block;overflow:hidden;background:var(--green)}
+.destination-photo img{width:100%;height:100%;aspect-ratio:1.6;object-fit:cover}
+.discover-highlighted .destination-photo{display:block;text-decoration:none}
+.destination-photo{aspect-ratio:1.6;flex:none}
+.destination-grid.iconic-destination-grid{grid-template-columns:1fr;gap:24px;margin-top:20px}
+.iconic-destination-grid .destination-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.iconic-destination-grid .destination-photo{position:relative;aspect-ratio:auto;min-height:340px;align-self:stretch;margin:0;padding:0}
+.iconic-destination-grid .destination-photo img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.iconic-destination-grid .destination-card-content{padding:clamp(18px,2.4vw,30px);justify-content:flex-start;gap:12px}
+.iconic-destination-grid .destination-card-content>a{margin-top:0}
+@media(max-width:680px){
+  .iconic-destination-grid .destination-card{grid-template-columns:1fr}
+  .iconic-destination-grid .destination-photo{min-height:0;aspect-ratio:1.5}
+}
+.destination-reasons{width:100%;border-top:1px solid var(--line);padding-top:12px}
+.destination-reasons summary{cursor:pointer;color:var(--green);font-weight:700;min-height:44px;display:list-item}
+.destination-reasons p{font-size:.95rem;margin-top:12px}
+.destination-detail-photo img{aspect-ratio:1.6;object-fit:cover}
+.destination-detail-page .detail-layout{align-items:stretch;gap:clamp(14px,2vw,26px)}
+.destination-detail-page .page-intro{margin-bottom:18px}
+.destination-detail-page .destination-detail-photo{position:relative;min-height:360px}
+.destination-detail-page .destination-detail-photo img{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto}
+@media(max-width:760px){
+  .destination-detail-page .destination-detail-photo{min-height:0;aspect-ratio:1.5}
+}
+.destination-why-section{margin-top:36px}
+.destination-why-section h2{margin-bottom:20px}
+.destination-why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.destination-why-grid{grid-template-columns:1fr}}
+.destination-card-content{padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;flex:1}
+.destination-card-content :is(h2,h3){font-size:clamp(1.35rem,2.3vw,1.8rem)}
+.destination-card-content>a{margin-top:auto;padding-top:7px;color:var(--green)}
+.destination-card-content p{margin-bottom:5px}
+.destination-card h3 a:hover{text-decoration:underline;text-underline-offset:.16em}
+.activity-gallery{margin-top:48px}
+.activity-gallery>p{margin-block:14px 24px;max-width:75ch}
+.activity-gallery-grid{display:block;columns:2;column-gap:24px}
+.activity-gallery-grid figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.activity-gallery-grid figure{break-inside:avoid;margin-bottom:24px}
+.activity-gallery-grid img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;max-height:none}
+.activity-gallery-grid a{display:block}
+.activity-gallery-grid figcaption span{display:block;font-size:.85rem;margin-top:5px;text-decoration:underline}
+.activity-gallery-grid figcaption{padding:12px 16px;font-size:.95rem;color:var(--green)}
+@media(max-width:680px){.activity-gallery-grid{columns:1}}
+.travel-info-links a,.footer-contact a{text-decoration:underline;text-underline-offset:.18em}
+
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,52px)}
+.detail-layout-text{grid-template-columns:minmax(0,42rem)}
+.detail-image,.journey-image{margin:0}
+.detail-image img{width:100%;height:auto;max-height:570px;object-fit:cover;border-radius:7px}
+.detail-panel h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+.detail-highlights{padding-left:20px;margin:14px 0 20px;color:var(--text);line-height:1.65}
+.detail-actions,.company-actions,.camp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 15px}
+.detail-actions a.text-button{color:var(--green)}
+.discover-next{padding-top:24px}
+.home-company h2{margin:6px 0 14px}
+.home-company .detail-actions{margin-top:18px}
+.home-responsible .page-intro{margin-bottom:0}
+.brand-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,21px);margin-top:26px}
+.brand-pillars .page-panel{padding:clamp(15px,2vw,22px)}
+.brand-pillars h3{font-size:clamp(1.25rem,2vw,1.6rem)}
+.brand-values{display:flex;flex-wrap:wrap;gap:8px 17px;margin:16px 0 0;padding-left:21px;color:var(--text);line-height:1.5}
+.home-memberships{margin-block:0 clamp(28px,5vw,60px)}
+.home-memberships .text-button{display:inline-block;margin-top:14px;color:var(--green)}
+.membership-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(122px,1fr));
+  gap:10px;
+  margin:18px 0 0;
+  padding:0;
+  list-style:none
+}
+.membership-list li{
+  display:grid;
+  align-content:center;
+  justify-items:center;
+  gap:8px;
+  min-height:55px;
+  padding:12px 8px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:#fff;
+  color:var(--green)
+}
+.membership-list img{width:min(100%,150px);height:60px;object-fit:contain}
+.membership-list abbr{font-size:.85rem;font-weight:700;text-decoration:none}
+.journey-image .itinerary-image{height:auto;aspect-ratio:1.48;min-height:0}
+.safari-catalogue .trip-grid{row-gap:24px}
+
+.camp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.camp-showcase>h2{margin:30px 0 18px;font-size:clamp(1.65rem,3.3vw,2.7rem)}
+.lodging-card h3 + p{margin-top:9px}
+.hotel-categories{margin:12px 0 0}
+.hotel-category{border-top:1px solid #d8d0c0;padding:11px 0}
+.hotel-category dt{font-weight:700;color:var(--deep)}
+.hotel-category dd{margin:3px 0 0;line-height:1.55;color:var(--text)}
+
+.company-section{margin-top:32px}
+.about-school{grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-school h2{margin-top:8px}
+.about-school h3{margin-block:12px 8px;font-size:clamp(1.15rem,2.15vw,1.45rem)}
+.about-school figcaption{margin-top:8px;color:var(--text)}
+.scenic-page.page-space{padding-block-start:clamp(15px,2.4vw,32px)}
+.scenic-intro{
+  max-width:none;
+  background:linear-gradient(90deg,#202a1bf5,#202a1bb8),var(--scenic-image) center / cover #202a1b;
+  border-radius:8px;padding:clamp(22px,5vw,62px)
+}
+.scenic-intro,.scenic-intro :is(h1,p,a){color:var(--paper)}
+.scenic-intro a:focus-visible{outline-color:var(--paper)}
+.scenic-discover{--scenic-image:url('/media/free-lioness-cub-1600.webp')}
+.scenic-destinations{--scenic-image:url('/media/free-amboseli-elephants-1600.webp')}
+.scenic-activities{--scenic-image:url('/media/free-guided-game-drive-1600.webp')}
+.company-principles>section{background:#e3eadc;border-color:#b5c3a9}
+.company-principles>section+section{background:#f1e4ce;border-color:#d7bf97}
+.company-section>h2{margin-bottom:16px}
+.company-equal-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,3vw,30px);
+  align-items:stretch
+}
+.page-panel.company-team-card{overflow:hidden;padding:0}
+.company-team-portrait{
+  display:grid;
+  place-items:center;
+  aspect-ratio:16 / 10;
+  overflow:hidden;
+  background:#eae2d3
+}
+.company-team-portrait img{width:100%;height:100%;object-fit:contain;min-height:0}
+.company-team-bio{padding:clamp(18px,3vw,34px)}
+.company-team-bio h3+p{margin-top:7px}
+.company-photo{margin:0;overflow:hidden;border-radius:8px}
+.company-photo img{width:100%;height:auto;object-fit:cover}
+.company-photo-wide{margin:0 0 28px}
+.company-photo-wide img{aspect-ratio:2.15}
+.company-photo-portrait{max-width:325px}
+.company-contact-list{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.company-contact-list a{text-decoration:underline;text-underline-offset:.2em}
+.company-actions{margin-top:19px}
+
+.travel-info{padding-block:clamp(12px,2vw,22px) clamp(2.8rem,6vw,5rem)}
+.travel-info-banner{
+  width:100%;
+  height:clamp(105px,13vw,175px);
+  margin-bottom:clamp(16px,2.4vw,27px);
+  border-radius:8px;
+  object-fit:cover;
+  object-position:center 57%
+}
+.travel-info-header{max-width:760px;margin-bottom:23px}
+.travel-airport-header{position:relative;isolation:isolate;overflow:hidden;max-width:none;min-height:clamp(260px,30vw,390px);padding:clamp(26px,5vw,64px);border-radius:8px;display:flex;flex-direction:column;justify-content:center;background:#172b21}
+.travel-airport-image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 57%}
+.travel-airport-header::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#102417e6,#102417a6 60%,#10241733)}
+.travel-airport-header :is(h1,p){color:#fffdf8}
+.travel-airport-header .eyebrow{color:#f2d5b2}
+.travel-airport-header p{max-width:58ch}
+.travel-info-header h1{font-size:clamp(2.6rem,5.3vw,4.8rem);margin:.4em 0 .25em}
+.travel-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.travel-info-card{padding:clamp(16px,2.5vw,27px);border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.travel-info-card-heading{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.travel-info-card-heading svg{color:var(--rust);flex:none}
+.travel-info-card-heading h2,.travel-info-faq h2{font-size:clamp(1.35rem,2.5vw,2.1rem)}
+.travel-info-card p+p{margin-top:10px}
+.travel-info-links,.travel-info-checklist{padding-left:20px;line-height:1.6;color:var(--text)}
+.travel-info-links li+li,.travel-info-checklist li+li{margin-top:5px}
+.travel-info-faq{max-width:800px;margin-top:35px}
+.travel-info-faq h2{margin-bottom:12px}
+.travel-info-faq details{padding:11px 0;border-bottom:1px solid var(--line)}
+.travel-info-faq summary{color:var(--green);font-weight:700;cursor:pointer}
+.travel-info-faq details p{margin:7px 0 3px}
+.travel-info-updated{margin-top:18px}
+.travel-info-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+.company-footer{display:grid;grid-template-columns:1.15fr .85fr .92fr 1.25fr;gap:26px;align-items:start}
+.company-footer .footer-links{display:grid;justify-items:start;gap:8px}
+.footer-contact{display:grid;gap:6px;font-style:normal;font-size:.93rem}
+.footer-contact a{overflow-wrap:anywhere}
+.footer-contact p{margin:1px 0}
+.company-footer .brand{justify-self:start}
+
+@media(max-width:970px){
+  .company-footer{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brand-pillars{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+}
+@media(max-width:650px){
+  .detail-layout{grid-template-columns:1fr}
+  .discovery-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .company-equal-grid,.travel-info-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .camp-grid,.destination-grid{grid-template-columns:1fr}
+  .brand-pillars{grid-template-columns:1fr;grid-auto-rows:auto}
+  .company-footer{column-gap:18px}
+  .company-footer>div:first-child,.footer-contact{grid-column:1/-1}
+  .discover-highlighted,.destination-country{margin-top:31px}
+  .destination-card-content{padding:17px}
+}
+
+img.company-photo{width:100%;height:auto;object-fit:cover}
+img.company-photo-wide{max-height:490px}
+.company-photo-portrait+h3{margin-top:12px}
+.company-contact-list dt{font-weight:700}
+.company-contact-list dd{margin:2px 0 6px;line-height:1.55;color:var(--text)}
+.travel-info-faq summary svg{float:right;margin-left:8px}
+.travel-info-faq details[open] summary svg{transform:rotate(180deg)}
+
+.activity-sources{margin-top:23px}

@@ -1,0 +1,39 @@
+old_url,new_path_on_final_domain,http_status,status,note
+https://carnivoressafaris.co.tz,/,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/safaris,/safaris,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations,/destinations,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/experiences,/activities,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/travel-guide,/travel-info,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/contact,/contact,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/safaris/5-day-tanzania-safari,,,NEEDS_REVIEW,"No exact replacement page verified. Decide whether to preserve, replace or retire this URL; do not redirect all unmatched pages to the homepage."
+https://carnivoressafaris.co.tz/safaris/6-day-tanzania-safari-adventure,,,NEEDS_REVIEW,"No exact replacement page verified. Decide whether to preserve, replace or retire this URL; do not redirect all unmatched pages to the homepage."
+https://carnivoressafaris.co.tz/safaris/11-day-best-of-tanzania,/safaris/tanzania-classic,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/safaris/tanzania-up-close-culture-safari-great-migration,,,NEEDS_REVIEW,"No exact replacement page verified. Decide whether to preserve, replace or retire this URL; do not redirect all unmatched pages to the homepage."
+https://carnivoressafaris.co.tz/safaris/15-day-best-of-kenya-and-tanzania,/safaris/kenya-tanzania,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/safaris/7-day-lemosho-route-kilimanjaro,,,NEEDS_REVIEW,"No exact replacement page verified. Decide whether to preserve, replace or retire this URL; do not redirect all unmatched pages to the homepage."
+https://carnivoressafaris.co.tz/safaris/7-day-machame-route-kilimanjaro,,,NEEDS_REVIEW,"No exact replacement page verified. Decide whether to preserve, replace or retire this URL; do not redirect all unmatched pages to the homepage."
+https://carnivoressafaris.co.tz/safaris/6-day-marangu-route-kilimanjaro,,,NEEDS_REVIEW,"No exact replacement page verified. Decide whether to preserve, replace or retire this URL; do not redirect all unmatched pages to the homepage."
+https://carnivoressafaris.co.tz/safaris/7-day-rongai-route-kilimanjaro,,,NEEDS_REVIEW,"No exact replacement page verified. Decide whether to preserve, replace or retire this URL; do not redirect all unmatched pages to the homepage."
+https://carnivoressafaris.co.tz/destinations/tanzania,/destinations#tanzania,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations/serengeti-national-park,/destinations/serengeti,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations/ngorongoro-crater,/destinations/ngorongoro,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations/tarangire-national-park,/destinations/tarangire,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations/lake-manyara-national-park,/destinations/lake-manyara,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations/arusha-national-park,/destinations/arusha-national-park,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations/mount-kilimanjaro,/destinations/kilimanjaro,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations/zanzibar,/destinations/zanzibar,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations/kenya,/destinations#kenya,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations/samburu-national-reserve,,,NEEDS_REVIEW,"No exact replacement page verified. Decide whether to preserve, replace or retire this URL; do not redirect all unmatched pages to the homepage."
+https://carnivoressafaris.co.tz/destinations/ol-pejeta-conservancy,,,NEEDS_REVIEW,"No exact replacement page verified. Decide whether to preserve, replace or retire this URL; do not redirect all unmatched pages to the homepage."
+https://carnivoressafaris.co.tz/destinations/amboseli-national-park,/destinations/amboseli,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations/rwanda,/destinations#rwanda,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/destinations/uganda,/destinations#uganda,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/experiences/great-migration,/activities#migration,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/experiences/balloon-safari,/activities#balloon,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/experiences/walking-safari,/activities#walking,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/experiences/cultural-visits,/activities#culture,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/experiences/birding-safari,/activities#birding,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/about/guides/lucas-j-mhina,/about#about-team-title,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/about,/about,301,PROPOSED,Confirm final domain and source-host access before enabling 301 redirect.
+https://carnivoressafaris.co.tz/booking-terms,,,NEEDS_REVIEW,"No exact replacement page verified. Decide whether to preserve, replace or retire this URL; do not redirect all unmatched pages to the homepage."
+https://carnivoressafaris.co.tz/privacy,,,NEEDS_REVIEW,"No exact replacement page verified. Decide whether to preserve, replace or retire this URL; do not redirect all unmatched pages to the homepage."

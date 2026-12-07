@@ -1,0 +1,22 @@
+Subject: Tanzania & Beyond — final decisions, approval and next 40% payment
+
+Dear [Client Name],
+
+Your Tanzania & Beyond website is built. We have completed the available code, language, journey-page, navigation, media, enquiry-email logic and backup-recovery checks. Live hosting, real email delivery and final visual device checks still need to be completed; we are not claiming those are finished.
+
+To reduce your workload, the attached form now has 16 grouped answer boxes. Technical setup is our responsibility. Please confirm the business contacts, final website address/access contact, privacy details, content accuracy and permission to use your materials. Please also resolve the specific camp, night-drive, travel-partner and school claims already on the pages.
+
+We recommend an enquiry-only launch: visitors explore safaris and send requests; your team confirms prices, availability, terms and bookings directly. Online payments, automated reviews and other optional integrations do not need to delay that launch. In section C, mark EACH optional feature Include now, Defer or Do not include. Selected integrations require account setup and testing before activation. Booking/cancellation/refund terms must be approved before accepting any booking or deposit, even through sales.
+
+Please answer every numbered item, attach any existing approved fact sheets or policies, and return ONE consolidated list of final corrections. If an essential item is not ready, name the responsible person and expected date. Unapproved claims/materials will need approved corrections or removal. Do not email passwords, private keys or card details; we will arrange secure access.
+
+Following receipt of the next 40% of the agreed website project fee, the completed form, approvals and necessary access, we will apply your approved answers, complete the remaining agreed setup and verification, and prepare the final handover. Launch timing will be agreed once these are available.
+
+This return is intended to close the agreed content/design scope. No further design or content revision rounds are planned after the approved answers are implemented. New requests or deferred features require a separate agreement. Necessary fixes to implementation defects and outstanding launch/privacy approvals are not waived.
+
+Please confirm your final decision-maker in the form. We will request only any genuinely essential clarification if an answer is incomplete or contradictory, rather than assume a business policy.
+
+Kind regards,
+[Your Name]
+[Business Name]
+[Contact Details]

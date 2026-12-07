@@ -1,0 +1,11 @@
+TANZANIA & BEYOND — DIRECTADMIN UPLOAD
+
+1. In DirectAdmin, open File Manager and enter the public_html folder for your domain.
+2. Upload the CONTENTS of the public_html folder from this package. Do not upload the outer package folder.
+3. Extract the ZIP in public_html if DirectAdmin offers “Extract”. Confirm index.html is directly inside public_html.
+4. Edit api/config.php. Replace CHANGE-ME@example.com with your reservations email. Add your WhatsApp number using digits only.
+5. Make sure PHP 8.1 or later and Apache mod_rewrite are enabled. Most DirectAdmin accounts already include both.
+6. Visit your domain using HTTPS. Submit one test enquiry and confirm it appears in public_html/private-data/enquiries.jsonl and reaches your reservations email.
+7. Protect the DirectAdmin account with two-factor authentication and download enquiry backups regularly.
+
+This DirectAdmin edition displays all public pages and saves enquiry/newsletter submissions. Payments, the private staff dashboard, shareable proposals, automatic Resend emails, live reviews and managed seasonal prices require the full Cloudflare edition or a separate PHP/MySQL backend conversion.

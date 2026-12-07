@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795103921000,
+      "tag": "0001_safari_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795125420437,
+      "tag": "0002_safari_operations",
+      "breakpoints": true
+    }
+  ]
+}

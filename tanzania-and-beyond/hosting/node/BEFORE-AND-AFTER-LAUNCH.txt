@@ -1,0 +1,39 @@
+TANZANIA & BEYOND — LAUNCH ORDER
+
+BEFORE OPENING TO VISITORS
+- Attach the final domain and enable a valid HTTPS certificate.
+- Set PUBLIC_SITE_URL to that exact HTTPS origin.
+- Set unique RATE_LIMIT_SECRET and STAFF_ADMIN_TOKEN values in hosting settings.
+- Keep the application and database outside public_html. Test staff access and backups.
+- Configure the reservations email and verified sender; submit a real enquiry and confirm both inboxes receive it. If email is deferred, assign staff to monitor the database inbox frequently.
+- Approve booking/cancellation/refund policies before accepting bookings or deposits. Review the privacy notice and contact details before collecting enquiries.
+- Confirm the factual camp details, trade commitments and planned school opening.
+- Check the final site visually on a real phone, tablet and desktop; complete one enquiry.
+- Review REDIRECT-PLAN.csv. Enable approved redirects on the OLD host only when the final domain works. Several old pages need a content decision instead of an automatic redirect.
+
+CAN FOLLOW A BASIC ENQUIRY-ONLY LAUNCH
+- Online payments, once merchant onboarding and sandbox/live verification pass. Keep payment controls hidden until then.
+- Review widgets/testimonials, additional approved guide/property photographs, and new articles.
+- Completed swimming-pool photographs, once the facilities are open.
+- WhatsApp button after the business number is approved; email and phone remain contact alternatives.
+- Search Console and sitemap submission immediately after DNS/HTTPS work.
+- Analytics can be connected after launch, but earlier visits cannot be recovered. Configure consent and test conversions BEFORE spending on Google Ads.
+- Google Ads campaigns after measurement, forms and the response workflow are tested.
+- Continued speed improvements, seasonal content, SEO and conversion optimisation.
+
+TECHNOLOGY
+This release is built with React 19.3 and Vite 8.4. Use a supported, patched Node.js LTS release. Node.js 26 is the current LTS recommendation; Node.js 24 remains a tested supported alternative for compatible hosting. The application uses built-in node:sqlite and persistent local storage. No PHP or Cloudflare account is required for this Node.js package.
+
+PBS / TELEVISION EVIDENCE
+Programme: Joseph Rosendo's Steppin' Out — Tanzania: Majestic Wildlife and Cultural Gems, season 2 episode 205.
+Official programme: https://www.rmpbs.org/shows/joseph-rosendos-steppin-out/episodes/tanzania-majestic-wildlife-and-cultural-gems
+Filming itinerary: https://www.holbrooktravel.com/where-we-travel/africa/tanzania/tanzania-joseph-rosendos-steppin-out
+The itinerary explicitly schedules an interview with Lucas at Land of Nature on 9 December 2024. It supports the existing filming wording. The official PBS episode transcript identifies Lucas Mhina and includes his conversations with Joseph Rosendo. His appearance is now supported by the broadcast transcript. No exact timestamp was verified; do not imply PBS endorsement or reuse programme stills without permission.
+Transcript: https://www.pbs.org/video/tanzania-majestic-wildlife-and-cultural-gems-yWnu8G/
+
+PREPARED WHILE HOSTING IS POSTPONED
+- backup.mjs: creates a verified private SQLite snapshot without stopping the application. Tested using a temporary database, including restore verification. It does not schedule or delete backups.
+- check-configuration.mjs: checks required environment settings without printing secrets. Run after credentials and the final domain are supplied.
+- POLICY-DRAFTS-FOR-APPROVAL.txt: internal draft only; business decisions and approval still required.
+- REDIRECT-PLAN.csv: proposed mappings only; no old-site redirects have been activated.
+No customer hosting settings, credentials, DNS records or production database have been changed by this preparation.

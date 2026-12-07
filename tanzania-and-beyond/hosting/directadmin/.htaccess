@@ -1,0 +1,18 @@
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Send application API requests to the small PHP adapter.
+RewriteRule ^api(?:/.*)?$ api/index.php [QSA,L]
+
+# Serve pre-rendered pages without showing .html in the address.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# Keep client-side routes usable if a page was not pre-rendered.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . index.html [L]

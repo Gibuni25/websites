@@ -1,0 +1,40 @@
+TANZANIA & BEYOND — AGREED ROADMAP
+Saved 30 November 2026
+
+PAUSE POINT
+Awaiting client's completed Form (2), supporting documents and one consolidated correction list. Resume at Step 3 when uploaded. Use Form (1) as internal completeness checklist. Do not assume email was sent or payment received.
+
+BEFORE DEPLOYMENT
+1. Prepare Form (2) and email; pre-fill verified facts for confirmation; deferred-feature wording must match existing agreement.
+2. Send form and request next 40% project payment; one complete return and attachments. Recipient and sending account still required.
+3. Review answers: contacts, permissions, factual content, camps, activities, trade commitments and schools. Resolve essential gaps; record included/deferred/omitted features.
+4. Apply approved corrections once; correct/remove unconfirmed claims and exclude unapproved images.
+5. Confirm enquiry-only launch scope; leave unconfigured integrations disabled. Deferral does not automatically make an agreed feature an extra charge.
+6. Finalise privacy notice with actual providers, contacts and retention; obtain approval before collecting public enquiries.
+7. Confirm domain/hosting, Node.js support, persistent storage, email and secure access; prepare DNS/HTTPS/approved redirects.
+8. Configure production secrets, database, reservations email, dashboard if selected, scheduled and separate-storage backups.
+9. Test real enquiry end to end: storage, email delivery and staff response/access.
+10. Complete phone/tablet/desktop visual and functional checks, accessibility, performance, forms, media, navigation and languages.
+11. Prepare final approved package, installation and backup/recovery guide, deferred-feature record.
+12. Obtain launch approval. Booking terms required before accepting bookings/deposits, even through sales; enquiry-only launch may precede booking acceptance.
+
+DEPLOYMENT
+13. Install final package, activate domain/HTTPS and verify database/private-file protection.
+14. Retest live enquiries/email, media, navigation, languages, layout, backups, crawler access, sitemap and canonical URLs.
+15. Activate approved redirects after new site works; complete secure staff handover and record accepted version.
+
+AFTER DEPLOYMENT
+16. Connect Search Console and submit sitemap promptly.
+17. Activate Analytics with appropriate privacy/consent; earlier visitor data cannot be recovered retrospectively.
+18. Activate official Tripadvisor widget with provider-issued code and live verification; keep profile link meanwhile; no scraping.
+19. Activate selected acknowledgements, WhatsApp automation and newsletter features according to agreed scope.
+20. Activate payments if selected: merchant approval, approved terms/currency/fees, successful/failed payment tests before enabling.
+21. Configure Google Ads and conversion tracking; verify tracking and enquiry handling BEFORE advertising spend.
+22. Add further approved photos/content, including outstanding specialist activity photos when suitable permitted images are available.
+23. Maintain enquiries, backups, updates, errors, performance and travel information.
+
+SCOPE
+One consolidated return and implementation of approved answers. New design/content requests after sign-off follow separate agreement. Necessary defect fixes, essential clarification, mandatory approvals and maintenance are not waived.
+
+BASELINE
+Code/language/journey/navigation/media/mock-email/backup checks passed; Node route/form/storage/staff/security/media checks passed. 44 pages and 2,591 local references checked without missing local references. Visual device checks, live hosting/email/integration setup are not signed off. See Technical-Completion-Checklist.txt.

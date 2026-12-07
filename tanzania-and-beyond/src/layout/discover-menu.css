@@ -1,0 +1,306 @@
+.brand.brand-with-mark {
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.brand-with-mark .brand-cheetah,
+.brand-with-mark .brand-wordmark {
+  height: auto;
+}
+
+.brand-with-mark .brand-wordmark {
+  width: 150px;
+}
+
+.site-header .brand-with-mark .brand-wordmark {
+  width: clamp(172px, 18vw, 196px);
+}
+
+.site-header .primary-navigation {
+  gap: clamp(9px, 1.4vw, 22px);
+}
+
+.discover-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font-size: .93rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.discover-toggle:hover,
+.discover-toggle[data-current] {
+  color: var(--rust-dark);
+}
+
+.discover-toggle[data-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .43em;
+}
+
+.discover-toggle svg {
+  flex: none;
+  transition: transform .18s ease;
+}
+
+.discover-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.discover-menu {
+  position: absolute;
+  z-index: 9;
+  top: 100%;
+  left: 50%;
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
+  gap: clamp(15px, 3vw, 34px);
+  width: min(930px, calc(100% - 76px));
+  max-height: calc(100dvh - var(--header-main-height) - var(--header-utility-height) - 15px);
+  padding: clamp(16px, 2.7vw, 30px);
+  overflow-y: auto;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  background: var(--paper);
+  box-shadow: 0 18px 32px #25291b30;
+}
+
+.discover-menu[hidden] {
+  display: none;
+}
+
+.discover-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 12px;
+}
+
+.primary-navigation .discover-shortcut {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--green);
+  white-space: normal;
+}
+
+.primary-navigation .discover-shortcut:hover {
+  border-color: var(--green);
+  color: var(--rust-dark);
+}
+
+.discover-shortcut img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.72;
+  object-fit: cover;
+}
+
+.discover-shortcut[href='/travel-info'] img {
+  object-position: 50% 58%;
+}
+
+.discover-shortcut span {
+  display: block;
+  padding: 9px 12px;
+}
+
+.discover-featured {
+  display: grid;
+  align-content: start;
+  gap: 13px;
+  min-width: 0;
+  padding-left: clamp(15px, 2vw, 26px);
+  border-left: 1px solid var(--line);
+}
+
+.discover-featured h2 {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+}
+.iconic-menu-note{display:block;font-size:.82rem;font-weight:400;white-space:normal;line-height:1.4;color:var(--text)}
+
+.discover-featured ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.primary-navigation .discover-featured a {
+  display: block;
+  padding-block: 7px;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.primary-navigation .discover-featured .discover-overview {
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.primary-navigation .discover-featured .discover-overview:hover {
+  color: var(--rust-dark);
+}
+
+@media (max-width: 1200px) {
+  .site-header .header-row {
+    display: flex;
+    height: var(--header-main-height);
+    justify-content: flex-start;
+  }
+
+  .site-header .brand.brand-with-mark {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .site-header .brand-with-mark .brand-cheetah {
+    width: 77px;
+  }
+
+  .site-header .brand-with-mark .brand-wordmark {
+    width: 126px;
+  }
+
+  .site-header .header-actions {
+    margin-inline-start: auto;
+  }
+
+  .site-header .mobile-menu {
+    display: grid;
+    order: 3;
+    flex: none;
+  }
+
+  .site-header .primary-navigation {
+    display: none;
+  }
+
+  .site-header .primary-navigation.open {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: grid;
+    gap: 0;
+    max-height: calc(100dvh - var(--header-main-height) - var(--header-utility-height));
+    padding: 8px clamp(16px, 4.5vw, 38px) 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 12px 17px #24202020;
+  }
+
+  .site-header .primary-navigation.open > a,
+  .site-header .primary-navigation.open .discover-toggle {
+    display: flex;
+    align-items: center;
+    min-height: 47px;
+    padding-inline: 2px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    white-space: normal;
+  }
+
+  .site-header .primary-navigation.open > a.mobile-plan {
+    display: none;
+  }
+
+  .discover-menu {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: auto;
+    max-height: none;
+    padding: 14px 2px;
+    overflow: visible;
+    transform: none;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .site-header .brand-with-mark .brand-wordmark {
+    width: 110px;
+  }
+
+  .site-header .brand-with-mark .brand-cheetah {
+    width: 64px;
+  }
+
+  .site-header .header-actions {
+    display: none;
+  }
+
+  .site-header .mobile-menu {
+    margin-inline-start: auto;
+  }
+
+  .site-header .primary-navigation.open > a.mobile-plan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    margin-top: 10px;
+    border: 1px solid var(--green);
+    border-radius: 5px;
+    background: var(--green);
+    color: var(--paper);
+  }
+
+  .discover-menu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .discover-featured {
+    gap: 7px;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
+/* One country-based list, with iconic places marked rather than repeated. */
+.discover-menu.destination-mega-menu{display:block;width:min(1040px,calc(100% - 48px));text-align:start}
+.destination-mega-menu[hidden]{display:none}
+.destination-menu-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.destination-menu-heading h2{font-family:var(--display);font-size:1.6rem;color:var(--green)}
+.destination-menu-legend{display:flex;align-items:center;gap:7px;font-size:.875rem;line-height:1.5;color:var(--rust-dark);white-space:normal}
+.destination-menu-countries{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;padding-block:22px}
+.destination-menu-country{min-width:0}
+.primary-navigation .destination-menu-country h3 a{display:block;font-size:1rem;font-weight:700;color:var(--green);padding:0 0 11px;border-bottom:1px solid var(--line)}
+.destination-menu-country ul{list-style:none;margin:8px 0 0;padding:0}
+.primary-navigation .destination-menu-country li a{display:flex;align-items:start;justify-content:space-between;gap:8px;padding:9px 0;min-height:40px;white-space:normal;line-height:1.45;font-size:.9rem;font-weight:400;text-decoration:none}
+.destination-menu-country li svg{flex:none;margin-top:4px;color:var(--rust-dark)}
+.primary-navigation .destination-menu-country li a:hover span{text-decoration:underline;text-underline-offset:.2em}
+.primary-navigation .destination-menu-all{display:block;border-top:1px solid var(--line);padding-top:17px;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:1200px){.discover-menu.destination-mega-menu{width:auto}.destination-menu-countries{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.destination-menu-heading{align-items:start;flex-direction:column;gap:8px}}
+@media(max-width:540px){.destination-menu-countries{grid-template-columns:1fr;gap:18px}.primary-navigation .destination-menu-country li a{min-height:44px}}
+
+.primary-navigation .destination-menu-heading .destination-menu-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 22px;background:var(--green);color:var(--paper);border:1px solid var(--green);border-radius:5px;font-size:1rem;font-weight:700;white-space:normal;text-decoration:none}
+.primary-navigation .destination-menu-heading .destination-menu-button:hover{background:var(--deep);color:var(--paper)}
