@@ -1,13 +1,14 @@
 :root {
   color-scheme: light;
-  --forest: #1b2c22;
-  --forest-mid: #2f4635;
-  --ink: #252b23;
-  --muted: #73796f;
-  --cream: #f5f3ed;
-  --paper: #fffefa;
-  --sand: #e8e3d7;
-  --gold: #e8b86f;
+  --forest: #454d39;
+  --forest-mid: #59604b;
+  --ink: #292c28;
+  --muted: #686b61;
+  --cream: #f6f2e9;
+  --paper: #fffdf8;
+  --sand: #d6c4a5;
+  --earth: #795d47;
+  --gold: #d6c4a5;
   --line: rgba(37, 43, 35, 0.14);
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", "Segoe UI", sans-serif;
@@ -738,6 +739,37 @@ html[data-site="tarangire-nature-camp"] .serif-heading em { color: #a66d3e; }
 .home-page .closing-inner { position: relative; z-index: 1; }
 .home-page .closing-inner .serif-heading { max-width: 790px; margin-top: 18px; font-size: clamp(3.2rem, 6vw, 5.4rem); }
 .home-page .closing-inner > p { max-width: 610px; color: rgba(255,255,255,.72); font-size: .85rem; line-height: 1.85; }
+
+/* The trade page stays public and enquiry-led until a secure partner portal exists. */
+.trade-enquiry { padding-block: 22px 80px; }
+.trade-enquiry .section-heading { max-width: 760px; margin-bottom: 24px; }
+.trade-enquiry > p { color: var(--muted); font-size: .8rem; }
+
+@media (max-width: 1100px) {
+  .menu-toggle { display: flex; width: 42px; height: 42px; align-items: center; flex-direction: column; justify-content: center; gap: 6px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+  .menu-toggle span { width: 17px; height: 1px; background: var(--forest); transition: transform .2s; }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .site-header { position: sticky; }
+  .header-inner { position: relative; }
+  .main-nav { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; flex-direction: column; gap: 0; padding: 8px 21px 19px; border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: 0 12px 17px rgba(25,38,27,.08); }
+  .main-nav--open { display: flex; }
+  .main-nav > a { padding: 13px 2px; border-bottom: 1px solid rgba(37,43,35,.08); }
+  .main-nav .nav-cta { width: fit-content; min-height: 42px; margin-top: 10px; padding-inline: 13px; border: 1px solid var(--sand); }
+}
+
+.home-page .closing-section { background: var(--forest); }
+.site-header { background: rgba(246, 242, 233, .97); }
+.main-nav .nav-cta { border-color: var(--sand); }
+.main-nav > a:hover, .main-nav > a[aria-current="page"] { color: var(--earth); }
+.button--gold { background: var(--sand); color: var(--ink); }
+.hero-title em, .home-page .closing-inner .serif-heading em { color: var(--sand); }
+.home-page .reviews-section { background: var(--forest); }
+.home-page .opening-story { background: var(--cream); }
+.home-page .best-time-section { background: var(--cream); }
+.home-page .experience-section { background: #fffdf8; }
+.home-page .reviews-section .section-heading .eyebrow { color: var(--sand); }
+.home-page .review-grid blockquote > span { color: var(--sand); }
 
 /* Tarangire uses a brighter, earthier field-note palette and rounded calls to action. */
 html[data-site="tarangire-nature-camp"] .site-header { background: #fffdf8; }

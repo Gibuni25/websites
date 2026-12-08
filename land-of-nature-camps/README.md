@@ -31,6 +31,10 @@ Deploy this project's `dist/` directory to `landofnaturecamps.com` and configure
 
 The visitor journey includes a four-step trip planner, mobile enquiry action, breadcrumbs, searchable journal and experiences, and pagination. With no API endpoint configured, enquiry forms open a prefilled email draft.
 
+The homepage follows the wilderness editorial direction in `docs/HOMEPAGE-CONCEPTS.md`. The three concepts are retained for owner review. Keep this project independent from `tarangire-nature-camp/`; the Tarangire link points to its separate domain.
+
+The brief's German, French and Simplified Chinese translations are not included yet because approved professional translations were not supplied. The trade page accepts public partner enquiries only; confidential rates are not displayed, and no agent login is represented until a secure authentication service is configured. Obtain owner approval for the brand direction, camp facts, photography rights and translations before production publication.
+
 ### Booking API
 
 Copy `.env.example` to `.env.local` and set `VITE_BOOKING_API_URL` to a public HTTPS endpoint you control. The frontend sends JSON `POST` requests with `action` (`check_availability` or `create_enquiry`), the site's hostname, and a `details` object containing the visitor's selected dates, party size, interests, and contact fields. Return JSON with an optional `message`; availability checks may also return `available: true|false`. Configure CORS for this site's domain.
