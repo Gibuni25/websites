@@ -18,7 +18,7 @@ const seo = {
   'kenya.html': ['Kenya Safari Itineraries | Safari Bridge Quest','Explore sample Kenya safari routes linking Mount Kenya, Amboseli, Rift Valley lakes, Laikipia and the Masai Mara.','mount-kenya-landscape-licensed.jpg'],
   'uganda.html': ['Uganda Safari & Gorilla Trekking Itineraries | Safari Bridge Quest','Explore sample Uganda routes through Kibale, Queen Elizabeth and Bwindi, with official permit guidance and planning notes.','uganda-bwindi-gorilla-licensed.jpg'],
   'rwanda.html': ['Rwanda Safari & Gorilla Trekking Itineraries | Safari Bridge Quest','Explore sample Rwanda journeys combining Kigali, Akagera and Volcanoes National Park, with current permit guidance.','rwanda-volcanoes-gorillas-licensed.jpg'],
-  'burundi.html': ['Burundi Travel & Safari Planning Notes | Safari Bridge Quest','Read a research-only Burundi route outline and current travel-planning notes. This itinerary is on hold pending safety and local-access checks.','burundi-lake-tanganyika-licensed.jpg'],
+  'burundi.html': ['Burundi Travel & Safari Planning Notes | Safari Bridge Quest','Read a research-only Burundi route outline and current travel-planning notes. This itinerary is on hold pending safety and local-access checks.','burundi-lake-tanganyika.jpg'],
   'south-africa.html': ['South Africa Safari Itineraries | Safari Bridge Quest','Explore sample South Africa journeys linking Cape Town, the coast and Greater Kruger safari country, with seasonal planning notes.','south-africa-kruger-leopard-licensed.jpg'],
   'credits.html': ['Sources & Photo Credits | Safari Bridge Quest','Review the open-license wildlife photography, image credits and travel-planning sources used by Safari Bridge Quest.','tanzania-migration-licensed.jpg'],
   'privacy.html': ['Privacy & Data Use | Safari Bridge Quest','Learn what the Safari Bridge Quest website currently does with trip-brief details, video embeds and analytics data.','tanzania-migration-licensed.jpg'],
@@ -35,7 +35,7 @@ function addSeo(html, file) {
     { '@type':'WebSite','@id':`${siteUrl}/#website`,'url':`${siteUrl}/`,'name':'Safari Bridge Quest','inLanguage':'en' },
     { '@type':'WebPage','@id':`${canonical}#webpage`,'url':canonical,'name':title,'description':description,'isPartOf':{'@id':`${siteUrl}/#website`},'primaryImageOfPage':{'@type':'ImageObject','url':imageUrl} }
   ];
-  if (file === 'index.html') graph.push({ '@type':'Organization','@id':`${siteUrl}/#organization`,'name':'Safari Bridge Quest','url':`${siteUrl}/`,'email':'sam@lodgebridge.com','contactPoint':[
+  if (file === 'index.html') graph.push({ '@type':'Organization','@id':`${siteUrl}/#organization`,'name':'Safari Bridge Quest','url':`${siteUrl}/`,'email':['sam@lodgebridge.com','lb@lodgebridge.com','david@lodgebridge.com','higgins@lodgebridge.com'],'contactPoint':[
     {'@type':'ContactPoint','contactType':'safari enquiries','telephone':'+254733154124','areaServed':'KE','email':'sam@lodgebridge.com'},
     {'@type':'ContactPoint','contactType':'safari enquiries','telephone':'+255752154124','areaServed':'TZ','email':'sam@lodgebridge.com'},
     {'@type':'ContactPoint','contactType':'safari enquiries','telephone':'+256775164494','areaServed':'UG','email':'sam@lodgebridge.com'}
@@ -70,13 +70,13 @@ const routePhotos = {
   kenya:['masai-mara-lions-licensed.jpg','mount-kenya-landscape-licensed.jpg','kilimanjaro-elephants-licensed.jpg'],
   uganda:['uganda-bwindi-gorilla-licensed.jpg','uganda-bwindi-gorilla-licensed.jpg'],
   rwanda:['rwanda-volcanoes-gorillas-licensed.jpg','rwanda-volcanoes-gorillas-licensed.jpg'],
-  burundi:['burundi-lake-tanganyika-licensed.jpg'],
+  burundi:['burundi-lake-tanganyika.jpg'],
   'south-africa':['south-africa-kruger-leopard-licensed.jpg','south-africa-kruger-leopard-licensed.jpg']
 };
 const heroPhotos = [
   'tanzania-migration-licensed.jpg','kilimanjaro-landscape-licensed.jpg','masai-mara-lions-licensed.jpg',
   'kilimanjaro-elephants-licensed.jpg','uganda-bwindi-gorilla-licensed.jpg','rwanda-volcanoes-gorillas-licensed.jpg',
-  'burundi-lake-tanganyika-licensed.jpg','south-africa-kruger-leopard-licensed.jpg'
+  'burundi-lake-tanganyika.jpg','south-africa-kruger-leopard-licensed.jpg'
 ];
 const heroMarkup = `<img class="hero-visual is-active" data-hero-image src="assets/${heroPhotos[0]}" alt="" aria-hidden="true" fetchpriority="high" decoding="async">`;
 const signature = `<section class="bridge-signature"><div class="wrap signature-grid"><span class="signature-mark" aria-hidden="true">01 / 02 / 03</span><div><span class="eyebrow">The Bridge Quest thread</span><h2>Start with one wild thing. Let the rest of the journey connect.</h2></div><p>Migration, mountains, forests or ocean: choose what calls you. Our sample routes join that anchor to complementary landscapes, with enough time to notice the in-between.</p></div></section>`;
@@ -85,7 +85,6 @@ for (const file of ['index.html','journeys.html','places.html','approach.html','
   let html = await read(file);
   html = html.replaceAll('assets/safari-hero.jpg', 'assets/tanzania-migration-licensed.jpg')
     .replaceAll('assets/mount-kenya-elephants.jpg', 'assets/mount-kenya-landscape-licensed.jpg')
-    .replaceAll('assets/burundi-lake-tanganyika.jpg', 'assets/burundi-lake-tanganyika-licensed.jpg')
     .replaceAll('assets/uganda-gorillas.jpg', 'assets/uganda-bwindi-gorilla-licensed.jpg')
     .replaceAll('assets/rwanda-gorillas.jpg', 'assets/rwanda-volcanoes-gorillas-licensed.jpg')
     .replaceAll('assets/south-africa-safari.jpg', 'assets/south-africa-kruger-leopard-licensed.jpg');
@@ -135,7 +134,6 @@ const credits = [
  ['masai-mara-lions-licensed.jpg','Lions in the Maasai Mara','Safari Travel Plus · CC0 1.0','https://commons.wikimedia.org/wiki/File:Lions_Masai_Mara.jpg','https://creativecommons.org/publicdomain/zero/1.0/'],
  ['uganda-bwindi-gorilla-licensed.jpg','Mountain gorilla, Bwindi, Uganda','futureatlas.com · CC BY 2.0','https://commons.wikimedia.org/wiki/File:Mountain_gorilla.jpg','https://creativecommons.org/licenses/by/2.0/'],
  ['rwanda-volcanoes-gorillas-licensed.jpg','Female and baby gorilla, Volcanoes National Park','Derek Keats · CC BY 2.0','https://commons.wikimedia.org/wiki/File:Female_and_baby_gorilla,_Volcanoes_National_Park,_Rwanda_(35825126683).jpg','https://creativecommons.org/licenses/by/2.0/'],
- ['burundi-lake-tanganyika-licensed.jpg','Lake Tanganyika','Wikimedia Commons contributor · CC BY 2.0','https://commons.wikimedia.org/wiki/File:Tanganyika.jpg','https://creativecommons.org/licenses/by/2.0/'],
  ['south-africa-kruger-leopard-licensed.jpg','Leopard in a tree, Kruger National Park','Derek Keats · CC BY 2.0','https://commons.wikimedia.org/wiki/File:Leopard_in_a_tree,_Kruger_National_Park_(13878098254).jpg','https://creativecommons.org/licenses/by/2.0/'],
  ['kenya-baby-elephant-licensed.jpg','Young elephant in Tsavo East, Kenya','Biosphereafrika · CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Kenya_-_Baby_elephant.jpg','https://creativecommons.org/licenses/by-sa/4.0/']
 ];
@@ -149,7 +147,7 @@ let privacyHtml = await read('faqs.html');
 privacyHtml = privacyHtml.replace(/<main>[\s\S]*?<\/main>/,privacyContent).replace('data-page="faqs"','data-page="privacy"');
 await write('privacy.html',addSeo(privacyHtml,'privacy.html'));
 
-const contactContent = `<main><section class="image-hero" style="--hero:url('assets/tanzania-migration-licensed.jpg')"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Contact</p><span class="eyebrow light">Your next journey starts here</span><h1>Let’s talk about<br><em>your safari.</em></h1><p>Tell us what you are hoping to experience. Reach our team by email or choose the regional number that works for you.</p></div></section><section class="section"><div class="wrap"><div class="contact-intro"><span class="eyebrow">Start with a conversation</span><h2>A good first question is all you need.</h2><p>Share a destination, a travel window or even just the moment you are dreaming about. We can use that to begin shaping your route.</p><a class="btn dark" href="mailto:sam@lodgebridge.com?subject=Safari%20planning%20enquiry">Email our team</a></div><div class="contact-grid"><article class="contact-card"><span class="eyebrow">Email</span><h3>One inbox, wherever you are.</h3><a class="contact-value" href="mailto:sam@lodgebridge.com">sam@lodgebridge.com</a><p>Tap to open an email addressed to our team.</p></article><article class="contact-card"><span class="eyebrow">Kenya</span><h3>Call our Kenya line.</h3><a class="contact-value" href="tel:+254733154124">+254 733 154 124</a></article><article class="contact-card"><span class="eyebrow">Tanzania</span><h3>Call our Tanzania line.</h3><a class="contact-value" href="tel:+255752154124">+255 752 154 124</a></article><article class="contact-card"><span class="eyebrow">Uganda</span><h3>Call our Uganda line.</h3><a class="contact-value" href="tel:+256775164494">+256 775 164 494</a></article></div><p class="route-caveat">These are contact numbers for safari enquiries. Owner profiles, booking terms and operator credentials are being confirmed; itineraries remain sample ideas until details are agreed.</p></div></section></main>`;
+const contactContent = `<main><section class="image-hero" style="--hero:url('assets/tanzania-migration-licensed.jpg')"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Contact</p><span class="eyebrow light">Your next journey starts here</span><h1>Let’s talk about<br><em>your safari.</em></h1><p>Tell us what you are hoping to experience. Reach our team by email or choose the regional number that works for you.</p></div></section><section class="section"><div class="wrap"><div class="contact-intro"><span class="eyebrow">Start with a conversation</span><h2>A good first question is all you need.</h2><p>Share a destination, a travel window or even just the moment you are dreaming about. We can use that to begin shaping your route.</p><a class="btn dark" href="mailto:sam@lodgebridge.com?subject=Safari%20planning%20enquiry">Email our team</a></div><div class="contact-grid"><article class="contact-card"><span class="eyebrow">Email</span><h3>Email our team.</h3><div class="contact-email-list"><a class="contact-value" href="mailto:sam@lodgebridge.com">sam@lodgebridge.com</a><a class="contact-value" href="mailto:lb@lodgebridge.com">lb@lodgebridge.com</a><a class="contact-value" href="mailto:david@lodgebridge.com">david@lodgebridge.com</a><a class="contact-value" href="mailto:higgins@lodgebridge.com">higgins@lodgebridge.com</a></div><p>Choose an address to write to our team.</p></article><article class="contact-card"><span class="eyebrow">Kenya</span><h3>Call our Kenya line.</h3><a class="contact-value" href="tel:+254733154124">+254 733 154 124</a></article><article class="contact-card"><span class="eyebrow">Tanzania</span><h3>Call our Tanzania line.</h3><a class="contact-value" href="tel:+255752154124">+255 752 154 124</a></article><article class="contact-card"><span class="eyebrow">Uganda</span><h3>Call our Uganda line.</h3><a class="contact-value" href="tel:+256775164494">+256 775 164 494</a></article></div><p class="route-caveat">These are contact numbers for safari enquiries. Owner profiles, booking terms and operator credentials are being confirmed; itineraries remain sample ideas until details are agreed.</p></div></section></main>`;
 let contactHtml = await read('faqs.html');
 contactHtml = contactHtml.replace(/<main>[\s\S]*?<\/main>/,contactContent).replace('data-page="faqs"','data-page="contact"');
 await write('contact.html',addSeo(contactHtml,'contact.html'));
