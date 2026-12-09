@@ -64,7 +64,7 @@ if (slideshow && !reducedMotion) {
     'tanzania-migration-licensed.jpg', 'kilimanjaro-landscape-licensed.jpg',
     'masai-mara-lions-licensed.jpg', 'kilimanjaro-elephants-licensed.jpg',
     'uganda-bwindi-gorilla-licensed.jpg', 'rwanda-volcanoes-gorillas-licensed.jpg',
-    'burundi-lake-tanganyika-licensed.jpg', 'south-africa-kruger-leopard-licensed.jpg'
+    'burundi-lake-tanganyika.jpg', 'south-africa-kruger-leopard-licensed.jpg'
   ];
   let index = 0;
   let active = slideshow.querySelector('[data-hero-image]');
