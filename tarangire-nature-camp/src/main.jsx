@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { site } from './data.jsx';
 import { bookingApiConfigured, sendBookingRequest } from './bookingApi.js';
+import { trackContactLink } from './marketing.js';
 import './styles.css';
 
 const Arrow = ({ diagonal = false }) => <svg aria-hidden="true" viewBox="0 0 20 20" className="arrow-icon">{diagonal ? <path d="M5 15 15 5M6 5h9v9" /> : <path d="M3 10h13m-5-5 5 5-5 5" />}</svg>;
@@ -11,14 +12,14 @@ function Brand({ light = false }) {
   return <a className={`brand${light ? ' brand--light' : ''}`} href="/" aria-label={`${site.name} home`}><span className="brand-mark" aria-hidden="true"><span>{site.brandMark}</span></span><span className="brand-wordmark">{site.brand}<span>{site.brandLine}</span></span></a>;
 }
 
-function Header() {
+function Header({ pathname }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const closeOnEscape = (event) => event.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, []);
-  return <header className="site-header"><div className="header-inner"><Brand /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => label === 'Destinations' ? <details className="nav-dropdown" key={label}><summary aria-current={window.location.pathname.startsWith(href) ? 'page' : undefined}>{label}</summary><div className="nav-dropdown-menu"><a href={href} onClick={() => setOpen(false)}>All Destinations</a>{site.destinations.map(([name, destinationHref]) => <a key={name} href={destinationHref} onClick={() => setOpen(false)}>{name}</a>)}</div></details> : <a key={label} href={href} aria-current={window.location.pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/contact" onClick={() => setOpen(false)}>Plan Your Safari <Arrow /></a></nav></div></header>;
+  return <header className="site-header"><div className="header-inner"><Brand /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => label === 'Destinations' ? <details className="nav-dropdown" key={label}><summary aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</summary><div className="nav-dropdown-menu"><a href={href} onClick={() => setOpen(false)}>All Destinations</a>{site.destinations.map(([name, destinationHref]) => <a key={name} href={destinationHref} onClick={() => setOpen(false)}>{name}</a>)}</div></details> : <a key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/contact" onClick={() => setOpen(false)}>Plan Your Safari <Arrow /></a></nav></div></header>;
 }
 
 function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false }) {
@@ -312,25 +313,40 @@ function DetailsPage({ page, pageKey }) {
     </>
   );
 }
-const routeMap = {
+export const routeMap = {
   '/': 'home', '/properties': 'properties', '/experiences': 'experiences', '/gallery': 'gallery',
   '/blog': 'blog', '/plan-your-trip': 'plan-your-trip', '/contact': 'contact',
   '/camp-information': 'camp-information', '/faqs': 'faqs', '/about': 'about',
   '/conservation': 'conservation', '/destinations': 'destinations', '/special-offers': 'offers',
 };
 
-function App() {
-  const normalizedPath = window.location.pathname.replace(/\/$/, '') || '/';
+export function App({ pathname = window.location.pathname } = {}) {
+  const normalizedPath = pathname.replace(/\/$/, '') || '/';
   const pageKey = routeMap[normalizedPath] ?? (site.destinationPages?.[normalizedPath] ? 'destination' : '404');
   const page = site.destinationPages?.[normalizedPath] ?? site.pages[pageKey];
   useEffect(() => {
-    document.title = pageKey === 'home' ? site.title : `${page?.title ?? 'Page not found'} | ${site.name}`;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', page?.lede ?? site.description);
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${site.domain}${normalizedPath === '/' ? '/' : normalizedPath}`);
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', pageKey === 'home' ? site.title : `${page?.title ?? 'Page not found'} | ${site.name}`);
+    const title = pageKey === 'home' ? site.title : `${page?.title ?? 'Page not found'} | ${site.name}`;
+    const description = page?.lede ?? site.description;
+    const canonical = `${site.domain}${normalizedPath === '/' ? '/' : `${normalizedPath}/`}`;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
     document.documentElement.dataset.site = site.id;
   }, [page, pageKey]);
-  return <><a className="skip-link" href="#main-content">Skip to content</a><span id="top" /><Header />{pageKey === 'home' ? <HomePage /> : page ? <DetailsPage page={page} pageKey={pageKey} /> : <main className="not-found content-width"><h1 className="serif-heading">Page not found</h1><a href="/">Return home <Arrow /></a></main>}<Footer /><a className="mobile-plan-cta" href={pageKey === 'plan-your-trip' ? '/contact' : '/plan-your-trip'}>{pageKey === 'plan-your-trip' ? 'Send an enquiry' : 'Plan your safari'} <Arrow /></a></>;
+  useEffect(() => {
+    document.addEventListener('click', trackContactLink);
+    return () => document.removeEventListener('click', trackContactLink);
+  }, []);
+  return <><a className="skip-link" href="#main-content">Skip to content</a><span id="top" /><Header pathname={normalizedPath} />{pageKey === 'home' ? <HomePage /> : page ? <DetailsPage page={page} pageKey={pageKey} /> : <main className="not-found content-width"><h1 className="serif-heading">Page not found</h1><a href="/">Return home <Arrow /></a></main>}<Footer /><a className="mobile-plan-cta" href={pageKey === 'plan-your-trip' ? '/contact' : '/plan-your-trip'}>{pageKey === 'plan-your-trip' ? 'Send an enquiry' : 'Plan your safari'} <Arrow /></a></>;
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+if (typeof document !== 'undefined') {
+  const root = document.getElementById('root');
+  if (root.hasChildNodes()) hydrateRoot(root, <App />);
+  else createRoot(root).render(<App />);
+}
