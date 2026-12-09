@@ -12,9 +12,9 @@ The code-level SEO foundation is in place. These steps still need external accou
 
 ## Before Google Ads
 
-- Add the verified business owner/name, business email and any relevant operator or local licensing credentials. Do not advertise confirmed departures, permits, accommodation, inclusions, prices or availability until verified.
-- Confirm the intended lead path. The current trip-brief form only creates a copyable browser-local brief; it does not deliver enquiries.
-- Connect a secure enquiry handler to the confirmed recipient or CRM, and update the privacy notice to describe actual collection and retention.
+- Add the verified business owner/name and any relevant operator or local licensing credentials. The supplied contact email is sam@lodgebridge.com. Do not advertise confirmed departures, permits, accommodation, inclusions, prices or availability until verified.
+- The trip-brief form now prepares a draft email link to sam@lodgebridge.com; the visitor must open their mail app and send it. This is a useful handoff but does not provide server-side delivery or reliable conversion measurement.
+- For dependable lead capture, connect a secure enquiry handler to the business inbox or CRM, then update the privacy notice to explain the actual collection and retention.
 - Create the Google Ads conversion action and configure conversion tracking only after the account IDs and consent approach are known. No Google Ads or analytics tags are currently installed.
 - If advertising to regions requiring consent for advertising cookies or personal-data use, configure the appropriate consent controls before enabling conversion or remarketing tags.
 - Use the custom domain in the ad's final URL and display URL after DNS is active. Ensure each ad lands on the relevant, working destination page.
@@ -25,6 +25,6 @@ The code-level SEO foundation is in place. These steps still need external accou
 - Unique page titles and descriptions, self-referencing canonical URLs, Open Graph and social-card metadata.
 - `WebSite`, `WebPage`, homepage `Organization` and breadcrumb JSON-LD using only verified brand and page details.
 - `robots.txt`, a custom-domain `sitemap.xml`, and a crawlable multi-page HTML structure.
-- A public privacy/data-use page describing the current local-only form and click-to-load video, with business contact details explicitly pending.
+- A public privacy/data-use page describing the mailto handoff and click-to-load video; current business contact details are published, while owner and operator information remain pending.
 
 Technical setup improves crawlability and landing-page clarity but cannot guarantee search ranking, indexing, ad approval or campaign results.

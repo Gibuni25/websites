@@ -31,17 +31,19 @@ if (brief) {
       `Reply to: ${data.get('email')}`
     ].join('\n');
     const status = document.querySelector('#brief-status');
-    if (status) status.textContent = 'Your brief is ready to copy. It has not been sent or saved.';
+    if (status) status.textContent = 'Your email draft is ready. Review it and press send in your email app, or copy the brief.';
     let preview = document.querySelector('#brief-preview');
     if (!preview) {
       preview = document.createElement('div');
       preview.id = 'brief-preview';
       preview.className = 'brief-preview';
-      preview.innerHTML = '<label for="brief-copy">Your trip brief</label><textarea id="brief-copy" readonly rows="6"></textarea><button class="btnline" type="button" id="copy-brief">Copy brief</button>';
+      preview.innerHTML = '<label for="brief-copy">Your trip brief</label><textarea id="brief-copy" readonly rows="6"></textarea><div class="brief-actions"><a class="btnline" id="email-brief" href="mailto:sam@lodgebridge.com">Email this brief</a><button class="btnline" type="button" id="copy-brief">Copy brief</button></div>';
       brief.insertAdjacentElement('afterend', preview);
     }
     const output = preview.querySelector('#brief-copy');
     output.value = summary;
+    const emailLink = preview.querySelector('#email-brief');
+    emailLink.href = `mailto:sam@lodgebridge.com?subject=${encodeURIComponent('Safari Bridge Quest trip brief')}&body=${encodeURIComponent(summary)}`;
     preview.hidden = false;
     preview.querySelector('#copy-brief').onclick = async () => {
       output.select();

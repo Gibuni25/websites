@@ -9,6 +9,7 @@ A responsive, multi-page safari planning site built as a lightweight static webs
 - `places.html` — destination overview
 - `approach.html` — planning approach and verified details marked pending
 - `faqs.html` — safari planning questions and current route caveats
+- `contact.html` — tap-to-call Kenya, Tanzania and Uganda numbers plus the enquiries email
 - `privacy.html` — factual notice of current form, video, analytics and advertising behavior
 - `credits.html` — photo attributions, licenses and travel research sources
 - `tanzania.html`, `kenya.html`, `uganda.html`, `rwanda.html`, `burundi.html`, `south-africa.html` — independent destination itinerary pages
@@ -16,7 +17,7 @@ A responsive, multi-page safari planning site built as a lightweight static webs
 
 ## Build and preview
 
-Run `node scripts/build-site.mjs`, then serve `dist/` with a static web server. No runtime framework or package installation is needed. The homepage trip-brief form currently produces a copyable brief in the visitor's browser; it does not send or store the form details.
+Run `node scripts/build-site.mjs`, then serve `dist/` with a static web server. No runtime framework or package installation is needed. The homepage form prepares a mailto draft addressed to `sam@lodgebridge.com` and provides a copy option; the visitor reviews and sends the message in their own email app. The site itself does not transmit or store form details.
 
 The public hosted Site is <https://safaribridgequest.alldaybizz.chatgpt.site>. The canonical SEO domain is `https://safaribridgequest.com`; its attached DNS and SSL validation are still pending. See [`SEO-ADS-LAUNCH-CHECKLIST.md`](SEO-ADS-LAUNCH-CHECKLIST.md) for steps that need verified business details or external account access.
 
@@ -26,7 +27,7 @@ Page titles, descriptions, canonical URLs, social sharing metadata and JSON-LD a
 
 Routes are original sample outlines based on public destination and itinerary research, including [Yellow Zebra Safaris](https://yellowzebrasafaris.com/trips/), [Tanzania Specialist](https://tanzania-specialist.com/itineraries/8-days-tanzania-holiday-a-very-complete-safari-wildebeest-migration/), [Lion King Adventures](https://lionkingadventures.com/6-day-highlights-luxury-crater-serengeti-tarangire/), and [Leopard Tours](https://www.leopard-tours.com/). No affiliation is implied. Itineraries are inspiration, not confirmed bookable packages, prices, availability, permits or guaranteed wildlife sightings. Burundi is visibly held for current local safety and access verification.
 
-Owner identity, business email, verified operator credentials and genuine reviews remain pending. No analytics or advertising tags are installed. Add lead delivery, conversion measurement and any required consent controls only after the business contact, destination URL and privacy details are confirmed.
+The contact email and three regional phone numbers have been supplied. Owner identity, booking terms, verified operator credentials and genuine reviews remain pending. No analytics or advertising tags are installed. A server-side enquiry handler, conversion measurement and any required consent controls still need setup before running paid campaigns.
 
 ## Media
 
