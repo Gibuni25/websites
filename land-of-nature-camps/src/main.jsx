@@ -77,7 +77,7 @@ function Footer() {
           <a href={site.footer.parentUrl}>{site.footer.parentLabel} <Arrow diagonal /></a>
           <a href={site.footer.collectionUrl}>{site.footer.collectionLabel} <Arrow diagonal /></a>
           <span className="footer-label footer-label--gap">Contact</span>
-          <a href="/plan-your-trip">Check Availability</a><a href={`tel:${site.phone}`}>{site.phone}</a>
+          <a href="/plan-your-trip">Check Availability</a>
           <a href={site.domain} target="_blank" rel="noreferrer">{site.domain.replace('https://', '')} <Arrow diagonal /></a>
           <span className="footer-label footer-label--gap">Stay Connected</span>
           <p>{site.footer.journalLine}</p>
@@ -294,13 +294,13 @@ function DetailsPage({ page, pageKey }) {
         {pageKey === 'contact' && (
           <section className="content-width contact-page">
             <div><SectionHeading eyebrow="Enquiry Form" title="Send Us an Enquiry" lede="Tell us about your preferred dates and safari plans. Our team will reply with availability and next steps." /><SiteForm /></div>
-            <aside className="contact-details"><h2 className="serif-heading">Contact Details</h2><dl><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd><dt>Phone</dt><dd><a href={`tel:${site.phone}`}>{site.phone}</a></dd><dt>Location</dt><dd>{site.location}</dd></dl><h3>Prefer to Chat?</h3><a href={`https://wa.me/${site.phone.replace(/\D/g, '')}`}>Chat on WhatsApp <Arrow diagonal /></a>{page.quote && <blockquote>“{page.quote}”</blockquote>}</aside>
+            <aside className="contact-details"><h2 className="serif-heading">Contact Details</h2><dl><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd><dt>Location</dt><dd>{site.location}</dd></dl>{page.quote && <blockquote>“{page.quote}”</blockquote>}</aside>
           </section>
         )}
         {pageKey === 'plan-your-trip' && (
           <section className="content-width trip-page">
             <div><SectionHeading eyebrow="Availability Request" title="Check Availability" lede="Share your preferred dates and group details. Our team will confirm availability; this form does not create an instant booking." /><PlanForm /></div>
-            <aside className="contact-details"><h2 className="serif-heading">Prefer Another Way?</h2><p>You can also reach us directly.</p><a href="/contact">Contact Page <Arrow /></a><p><a href={`https://wa.me/${site.phone.replace(/\D/g, '')}`}>WhatsApp <Arrow diagonal /></a></p></aside>
+            <aside className="contact-details"><h2 className="serif-heading">Prefer Another Way?</h2><p>You can also reach us directly.</p><a href={`mailto:${site.email}`}>Email our team <Arrow diagonal /></a></aside>
           </section>
         )}
         {pageKey === 'travel-trade' && <section className="content-width trade-enquiry"><SectionHeading eyebrow="Travel Trade" title="Start a Partner Conversation" lede="For rates, contracting, group allocations or partner resources, contact our reservations team." /><a className="button button--dark" href={`mailto:${site.email}?subject=${encodeURIComponent('Travel trade enquiry — Land of Nature Camp')}`}>Email the Travel Trade Team <Arrow diagonal /></a><p>Confidential tariffs are shared directly with approved partners.</p></section>}

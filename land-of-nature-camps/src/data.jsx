@@ -8,7 +8,6 @@ export const site = {
   name: 'Land of Nature Camp Serengeti',
   domain: 'https://landofnaturecamps.com',
   email: 'res@landofnaturecamp.com',
-  phone: '+255700000000',
   location: 'Central Serengeti, Tanzania',
   title: 'Land of Nature Camp | Closer to Nature. Closer to Africa.',
   description: 'Authentic wilderness, thoughtful comfort and genuine Tanzanian hospitality at Land of Nature Camp in the Central Serengeti.',
@@ -193,10 +192,8 @@ export const site = {
       sections: [
         ['Enquiry Form', 'Send Us an Enquiry', "Tell us about your ideal safari and we'll create a personalised itinerary for you."],
         ['Contact Details', 'Email', 'res@landofnaturecamp.com'],
-        ['Contact Details', 'Phone', '+255700000000'],
         ['Contact Details', 'Location', 'Central Serengeti, Tanzania'],
         ['Contact Details', 'Response Time', 'We respond within 24 hours'],
-        ['Prefer to Chat?', '', 'Chat on WhatsApp'],
       ],
       quote: "The best safari starts with a conversation. Tell us what moves you, and we'll find the wild places that match.",
     },

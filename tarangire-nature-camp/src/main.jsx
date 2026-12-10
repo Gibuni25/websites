@@ -77,7 +77,7 @@ function Footer() {
           <a href={site.footer.parentUrl}>{site.footer.parentLabel} <Arrow diagonal /></a>
           <a href={site.footer.collectionUrl}>{site.footer.collectionLabel} <Arrow diagonal /></a>
           <span className="footer-label footer-label--gap">Contact</span>
-          <a href="/contact">Plan Your Safari</a><a href={`tel:${site.phone}`}>{site.phone}</a>
+          <a href="/contact">Plan Your Safari</a>
           <a href={site.domain} target="_blank" rel="noreferrer">{site.domain.replace('https://', '')} <Arrow diagonal /></a>
           <span className="footer-label footer-label--gap">Stay Connected</span>
           <p>{site.footer.journalLine}</p>
@@ -294,13 +294,13 @@ function DetailsPage({ page, pageKey }) {
         {pageKey === 'contact' && (
           <section className="content-width contact-page">
             <div><SectionHeading eyebrow="Enquiry Form" title="Send Us an Enquiry" lede="Tell us about your ideal safari and we'll create a personalised itinerary for you." /><SiteForm /></div>
-            <aside className="contact-details"><h2 className="serif-heading">Contact Details</h2><dl><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd><dt>Phone</dt><dd><a href={`tel:${site.phone}`}>{site.phone}</a></dd><dt>Location</dt><dd>{site.location}</dd><dt>Response Time</dt><dd>We respond within 24 hours</dd></dl><h3>Prefer to Chat?</h3><a href={`https://wa.me/${site.phone.replace(/\D/g, '')}`}>Chat on WhatsApp <Arrow diagonal /></a>{page.quote && <blockquote>“{page.quote}”</blockquote>}</aside>
+            <aside className="contact-details"><h2 className="serif-heading">Contact Details</h2><dl><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd><dt>Location</dt><dd>{site.location}</dd><dt>Response Time</dt><dd>We respond within 24 hours</dd></dl>{page.quote && <blockquote>“{page.quote}”</blockquote>}</aside>
           </section>
         )}
         {pageKey === 'plan-your-trip' && (
           <section className="content-width trip-page">
             <div><SectionHeading eyebrow="Begin Your Journey" title="Plan Your Safari" lede="Answer a few questions and we'll craft a personalised itinerary. We respond within 24 hours." /><PlanForm /></div>
-            <aside className="contact-details"><h2 className="serif-heading">Prefer Another Way?</h2><p>You can also reach us directly.</p><a href="/contact">Contact Page <Arrow /></a><p><a href={`https://wa.me/${site.phone.replace(/\D/g, '')}`}>WhatsApp <Arrow diagonal /></a></p></aside>
+            <aside className="contact-details"><h2 className="serif-heading">Prefer Another Way?</h2><p>You can also reach us directly.</p><a href={`mailto:${site.email}`}>Email our team <Arrow diagonal /></a></aside>
           </section>
         )}
         {showSections && <section className="content-width details-sections">{page.sections?.map(([eyebrow, title, body], index) => <article className="details-section" key={`${eyebrow}-${title}-${index}`}><span className="eyebrow">{eyebrow}</span>{title && <h2 className="serif-heading">{title}</h2>}<div className="details-body">{formatBody(body)}</div></article>)}</section>}

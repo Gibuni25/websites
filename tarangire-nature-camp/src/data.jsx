@@ -8,7 +8,6 @@ export const site = {
   name: 'Tarangire Nature Camp',
   domain: 'https://tarangirenaturecamp.com',
   email: 'reservations@tarangirenaturecamp.com',
-  phone: '+255700000000',
   location: 'Tarangire National Park, Tanzania',
   title: 'Tarangire Nature Camp | Safari Among Elephants and Ancient Baobabs',
   description: 'Discover Tarangire National Park from our riverside safari camp. Famous for the largest elephant herds in Tanzania, 550+ bird species, and iconic baobab landscapes. Only two hours from Arusha.',
@@ -192,10 +191,8 @@ export const site = {
       sections: [
         ['Enquiry Form', 'Send Us an Enquiry', "Tell us about your ideal safari and we'll create a personalised itinerary for you."],
         ['Contact Details', 'Email', 'reservations@tarangirenaturecamp.com'],
-        ['Contact Details', 'Phone', '+255700000000'],
         ['Contact Details', 'Location', 'Tarangire National Park, Tanzania'],
         ['Contact Details', 'Response Time', 'We respond within 24 hours'],
-        ['Prefer to Chat?', '', 'Chat on WhatsApp'],
       ],
       quote: "The best safari starts with a conversation. Tell us what moves you, and we'll find the wild places that match.",
     },
