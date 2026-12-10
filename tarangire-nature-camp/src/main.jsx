@@ -11,9 +11,13 @@ const image = (src, alt, props = {}) => <img src={src} alt={alt} {...props} />;
 function Brand({ light = false }) {
   return <a className={`brand brand--tarangire${light ? ' brand--light' : ''}`} href="/" aria-label={`${site.name} home`}>
     <svg className="brand-emblem brand-emblem--tarangire" aria-hidden="true" viewBox="0 0 180 62" fill="currentColor">
-      <path d="M22 25c4-8 13-12 23-10 4-9 15-12 24-5 7-8 20-8 26 1 10-5 21-1 24 8 10-1 19 4 21 12-10 5-21 4-30 1-11 6-24 5-33 1-12 6-25 5-35 1-9 4-20 3-29-1-9 1-16-2-21-4Z" />
-      <path d="M78 27h9c-1 8-2 14 1 20l10 10H83l-1-9-7 9H58l14-13c7-6 8-11 6-17Z" />
-      <path d="M101 48c1-5 5-8 11-8h8c4 0 7 2 8 6l1 3h8c3 0 5 2 5 5v4h-5v-4h-3v5h-4v-5h-8v5h-4v-5h-8v5h-4v-5h-6Zm17-8c4 0 6 2 6 5v2h-3v-2c0-2-1-3-3-3Zm31 8c1-5 5-8 10-8h7c4 0 7 2 8 6l1 3h1c3 0 5 2 5 5v4h-5v-4h-3v5h-4v-5h-7v5h-4v-5h-8v5h-4v-6Z" />
+      <g fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M13 32 72 8c5-2 10-2 15 0l65 25" />
+        <path d="M10 34h160" />
+        <path d="M25 34v17m130-17v17M34 35v14m23-14v14m23-14v14m23-14v14m23-14v14" />
+        <path d="M25 51h130M20 56h140M31 51v5m118-5v5" />
+        <path d="M72 11h15" strokeWidth="1.5" />
+      </g>
     </svg>
     <span className="brand-wordmark">{site.brand}<span>{site.brandLine}</span></span>
   </a>;
