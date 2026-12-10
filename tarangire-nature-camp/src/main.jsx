@@ -11,15 +11,22 @@ const image = (src, alt, props = {}) => <img src={src} alt={alt} {...props} />;
 function Brand({ light = false }) {
   return <a className={`brand brand--tarangire${light ? ' brand--light' : ''}`} href="/" aria-label={`${site.name} home`}>
     <svg className="brand-emblem brand-emblem--tarangire" aria-hidden="true" viewBox="0 0 180 62" fill="currentColor">
-      <g fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M13 32 72 8c5-2 10-2 15 0l65 25" />
-        <path d="M10 34h160" />
-        <path d="M25 34v17m130-17v17M34 35v14m23-14v14m23-14v14m23-14v14m23-14v14" />
-        <path d="M25 51h130M20 56h140M31 51v5m118-5v5" />
-        <path d="M72 11h15" strokeWidth="1.5" />
+      <path d="M8 55c19-2 31-7 39-16 8-8 17-7 26-3s17 2 24-7 17-8 26-3 17 4 26-5 16-11 25-14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+        <path d="m15 45 13-8 14 7-14 9Z" /><path d="M28 37v16" />
+        <path d="m48 33 12-7 13 6-13 8Z" /><path d="M60 26v14" />
+        <path d="m85 27 12-8 13 6-13 9Z" /><path d="M97 19v15" />
+        <path d="m120 23 12-8 13 5-12 9Z" /><path d="M132 15v14" />
+        <path d="m148 13 11-8 12 4-11 9Z" /><path d="M159 5v13" />
       </g>
-    </svg>
-    <span className="brand-wordmark">{site.brand}<span>{site.brandLine}</span></span>
+      <g fill="currentColor">
+        <circle cx="11" cy="31" r="1.8" /><circle cx="17" cy="27" r="1.8" /><circle cx="22" cy="31" r="1.8" />
+        <circle cx="46" cy="17" r="1.8" /><circle cx="52" cy="14" r="1.8" /><circle cx="57" cy="18" r="1.8" />
+        <circle cx="72" cy="50" r="1.8" /><circle cx="78" cy="47" r="1.8" /><circle cx="83" cy="51" r="1.8" />
+        <circle cx="113" cy="43" r="1.8" /><circle cx="119" cy="40" r="1.8" /><circle cx="124" cy="44" r="1.8" />
+        <circle cx="162" cy="33" r="1.8" /><circle cx="168" cy="30" r="1.8" /><circle cx="173" cy="34" r="1.8" />
+      </g>
+    </svg>    <span className="brand-wordmark">{site.brand}<span>{site.brandLine}</span></span>
   </a>;
 }
 
