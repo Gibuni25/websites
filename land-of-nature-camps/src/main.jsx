@@ -68,7 +68,7 @@ function Footer() {
         <div>
           <span className="footer-label">Discover</span>
           <a href="/blog">Travel Journal</a><a href="/plan-your-trip">Plan Your Trip</a>
-          <a href="/camp-information">Camp Information</a><a href="/destinations">Destinations</a>
+          <a href="/camp-information">Camp Information</a><a href="/dining">Dining</a><a href="/destinations">Destinations</a>
           {site.destinations.map(([name, href]) => <a className="footer-sub-link" href={href} key={name}>{name}</a>)}
           <a href="/faqs">FAQs</a><a href="/about">About Us</a><a href="/conservation">Conservation</a>
         </div>
@@ -104,6 +104,9 @@ function Stats({ entries }) {
 
 function HomePage() {
   const home = site.home;
+  const diningSection = site.pages['camp-information'].sections.find(([eyebrow, title]) => /dining/i.test(`${eyebrow} ${title}`));
+  const storySection = site.pages.about.sections.find(([eyebrow]) => /founder|story/i.test(eyebrow));
+  const offer = site.pages.offers.sections?.[0];
   return <>
     <Hero eyebrow={home.eyebrow} title={home.heading} lede={home.lede} />
     <main className="home-page" id="main-content">
@@ -120,11 +123,17 @@ function HomePage() {
         <div className="content-width feature-row">{home.qualities.map(([title, text]) => <article className="feature-item" key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
       <section className="stay-section section-pad"><div className="content-width"><SectionHeading eyebrow={home.accommodationEyebrow} title={home.accommodationTitle} /><div className="room-grid">{home.rooms.map(([title, capacity, photo]) => <a className="room-card" key={title} href="/camp-information">{image(photo, title, { loading: 'lazy' })}<span className="room-card-copy"><span className="room-capacity">{capacity}</span><strong>{title}</strong></span></a>)}</div></div></section>
+      <section className="home-editorial section-pad"><div className="content-width"><SectionHeading eyebrow="Life at Camp" title="More than a place to stay" /><div className="home-editorial-grid">
+        <article className="home-editorial-card home-editorial-card--dining"><span className="eyebrow">Dining</span><h3>{diningSection?.[1] || 'A Taste of Tanzania'}</h3><p>{diningSection?.[2]?.split('\n')[0] || 'Discover the dining experience at camp.'}</p><a className="underlined-link" href="/dining">Explore dining <Arrow /></a></article>
+        <article className="home-editorial-card"><span className="eyebrow">Our Story</span><h3>{site.pages.about.title}</h3><p>{storySection?.[2]?.split('\n')[0] || site.pages.about.lede}</p><a className="underlined-link" href="/about">Meet the camp <Arrow /></a></article>
+        <article className="home-editorial-card"><span className="eyebrow">Our Impact</span><h3>{site.pages.conservation.title}</h3><p>{site.pages.conservation.lede}</p><a className="underlined-link" href="/conservation">Read our impact story <Arrow /></a></article>
+      </div></div></section>
       <section className="migration-section section-pad"><div className="content-width migration-grid"><div><SectionHeading eyebrow={home.migrationEyebrow} title={home.migrationTitle} lede={home.migrationText} />{home.migrationLink && <a className="underlined-link" href={home.migrationHref}>{home.migrationLink} <Arrow /></a>}</div><div className="season-list">{home.migration.map((season) => { const [label, months, title, description] = season.length === 4 ? season : [null, season[0], season[1], season[2]]; return <article className="season-item" key={months}><span>{label ? `${label} · ${months}` : months}</span><div><h3>{title}</h3><p>{description}</p></div></article>; })}</div></div></section>
       <section className="experience-section section-pad"><div className="content-width"><SectionHeading eyebrow="Experiences" title={home.experiencesTitle} lede={home.experiencesIntro} /><div className="experience-grid">{home.experiences.map(([title, text], index) => <article className="experience-card" key={title}><span className="experience-index">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p><a href="/experiences">Learn more <Arrow /></a></article>)}</div><a className="underlined-link" href="/experiences">View All Experiences <Arrow /></a></div></section>
       <section className="best-time-section section-pad"><div className="content-width"><SectionHeading eyebrow="Best Time to Visit" title={home.bestTimeTitle} /><div className="best-time-grid">{home.seasons.map(([title, months, tag, text]) => <article key={title}><span className="eyebrow">{title}</span><h3>{months}</h3><strong>{tag}</strong><p>{text}</p></article>)}</div></div></section>
       <section className="plan-section section-pad"><div className="content-width"><SectionHeading eyebrow="Before You Go" title="Plan Your Safari" lede={home.planCopy} /><div className="plan-card-grid">{home.planLinks.map(([title, text, url]) => <a className="plan-card" href={url} key={title}><span className="eyebrow">{title}</span><p>{text}</p><span className="plan-link">{title} <Arrow /></span></a>)}</div></div></section>
       <section className="reviews-section section-pad"><div className="content-width"><SectionHeading eyebrow="Guest Reviews" title="Stories from the Wild" lede="Hear from travellers who have experienced the magic firsthand."/><div className="review-grid">{home.reviews.map(([quote, name, country]) => <blockquote key={name}><span aria-label="Five stars">★★★★★</span><p>“{quote}”</p><footer>{name}<small>{country}</small></footer></blockquote>)}</div></div></section>
+      {offer && <section className="offers-preview section-pad"><div className="content-width offers-preview-inner"><div><span className="eyebrow">Seasonal Offers</span><h2 className="serif-heading">{offer[0]}</h2><p>{offer[2]}</p></div><a className="button button--dark" href="/special-offers">Explore current offers <Arrow /></a></div></section>}
       <section className="journal-section section-pad"><div className="content-width"><div className="section-heading section-heading--split"><SectionHeading eyebrow="From the Journal" title="Safari Stories & Travel Guides"/><a className="underlined-link" href="/blog">Read the Journal <Arrow /></a></div><div className="journal-grid">{home.journal.map(([date, title, text]) => <a href="/blog" className="journal-card" key={title}><span>{date}</span><h3>{title}</h3><p>{text}</p><strong>Read more <Arrow /></strong></a>)}</div></div></section>
       <section className="closing-section"><div className="content-width closing-inner"><span className="eyebrow eyebrow--light">Begin Your Journey</span><h2 className="serif-heading">{home.closingTitle}</h2><p>{home.closingText}</p><div className="hero-actions"><a href="/plan-your-trip" className="button button--gold">Check Availability <Arrow /></a><a href="/properties" className="hero-text-button">Explore the Camp <Arrow /></a></div></div></section>
     </main>
@@ -303,33 +312,41 @@ function DetailsPage({ page, pageKey }) {
             <aside className="contact-details"><h2 className="serif-heading">Prefer Another Way?</h2><p>You can also reach us directly.</p><a href={`mailto:${site.email}`}>Email our team <Arrow diagonal /></a></aside>
           </section>
         )}
-        {pageKey === 'travel-trade' && <section className="content-width trade-enquiry"><SectionHeading eyebrow="Travel Trade" title="Start a Partner Conversation" lede="For rates, contracting, group allocations or partner resources, contact our reservations team." /><a className="button button--dark" href={`mailto:${site.email}?subject=${encodeURIComponent('Travel trade enquiry — Land of Nature Camp')}`}>Email the Travel Trade Team <Arrow diagonal /></a><p>Confidential tariffs are shared directly with approved partners.</p></section>}
+        {pageKey === 'travel-trade' && <section className="content-width trade-enquiry"><SectionHeading eyebrow="Travel Trade" title={page.title} lede={page.lede} /><a className="button button--dark" href={`mailto:${site.email}?subject=${encodeURIComponent(`Travel trade enquiry — ${site.name}`)}`}>Email the Travel Trade Team <Arrow diagonal /></a><p>Confidential tariffs and current terms are handled directly with approved partners.</p></section>}
         {showSections && <section className="content-width details-sections">{page.sections?.map(([eyebrow, title, body], index) => <article className="details-section" key={`${eyebrow}-${title}-${index}`}><span className="eyebrow">{eyebrow}</span>{title && <h2 className="serif-heading">{title}</h2>}<div className="details-body">{formatBody(body)}</div></article>)}</section>}
         {page.faqs && (
           <section className="content-width faq-list">{page.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><div>{formatBody(answer)}</div></details>)}<h2 className="serif-heading">Still Have Questions?</h2><h3>We're Happy to Help</h3><p>Our team is available to answer any additional questions about your safari.</p><a className="underlined-link" href="/contact">Contact Us <Arrow /></a></section>
         )}
-        {pageKey === 'experiences' && <section className="content-width experience-detail-list"><SearchableList label="Experiences" pageSize={4} items={experiences.map(([title, text], index) => ({ title, text, index, searchText: `${title} ${text}` }))} renderItem={(experience) => <article key={experience.title}><span className="experience-index">{String(experience.index + 1).padStart(2, '0')} · 1 day</span><h2>{experience.title}</h2><p>{experience.text}</p><a className="underlined-link" href="/plan-your-trip">Ask about this experience <Arrow /></a></article>} /></section>}
+        {pageKey === 'experiences' && <section className="content-width experience-detail-list"><p className="experience-note">Experience timing, age requirements, costs, permits and availability vary. Please confirm details with our team before travel.</p><SearchableList label="Experiences" pageSize={4} items={experiences.map(([title, text], index) => ({ title, text, index, searchText: `${title} ${text}` }))} renderItem={(experience) => <article key={experience.title}><span className="experience-index">{String(experience.index + 1).padStart(2, '0')} · Experience</span><h2>{experience.title}</h2><p>{experience.text}</p><a className="underlined-link" href="/plan-your-trip">Ask about this experience <Arrow /></a></article>} /></section>}
         <section className="closing-strip"><div className="content-width"><span className="eyebrow">Begin Your Journey</span><h2 className="serif-heading">{site.home.closingTitle}</h2><p>{site.home.closingText}</p><a className="button button--gold" href="/contact">Enquire Now <Arrow /></a></div></section>
       </main>
     </>
   );
 }
 export const routeMap = {
-  '/': 'home', '/properties': 'properties', '/experiences': 'experiences', '/gallery': 'gallery',
+  '/': 'home', '/properties': 'properties', '/experiences': 'experiences', '/dining': 'dining', '/gallery': 'gallery',
   '/blog': 'blog', '/plan-your-trip': 'plan-your-trip', '/contact': 'contact',
   '/camp-information': 'camp-information', '/faqs': 'faqs', '/about': 'about',
   '/conservation': 'conservation', '/destinations': 'destinations', '/special-offers': 'offers',
   '/travel-trade': 'travel-trade',
 };
 
-export function App({ pathname = window.location.pathname } = {}) {
+export function resolvePage(pathname) {
   const normalizedPath = pathname.replace(/\/$/, '') || '/';
   const pageKey = routeMap[normalizedPath] ?? (site.destinationPages?.[normalizedPath] ? 'destination' : '404');
-  const page = site.destinationPages?.[normalizedPath] ?? site.pages[pageKey];
+  const diningSection = site.pages['camp-information'].sections.find(([eyebrow, title]) => /dining/i.test(eyebrow + ' ' + title));
+  const diningPage = diningSection ? { eyebrow: 'Dining', title: 'Dining at ' + site.name, lede: diningSection[2].split('\n')[0], sections: [diningSection] } : null;
+  const page = normalizedPath === '/dining' ? diningPage : site.destinationPages?.[normalizedPath] ?? site.pages[pageKey];
+  return { normalizedPath, pageKey, page };
+}
+
+export function App({ pathname = window.location.pathname } = {}) {
+  const { normalizedPath, pageKey, page } = resolvePage(pathname);
   useEffect(() => {
     const title = pageKey === 'home' ? site.title : `${page?.title ?? 'Page not found'} | ${site.name}`;
     const description = page?.lede ?? site.description;
     const canonical = `${site.domain}${normalizedPath === '/' ? '/' : `${normalizedPath}/`}`;
+    document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);

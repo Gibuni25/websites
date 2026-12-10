@@ -13,8 +13,9 @@ export const site = {
   description: 'Discover Tarangire National Park from our riverside safari camp. Famous for the largest elephant herds in Tanzania, 550+ bird species, and iconic baobab landscapes. Only two hours from Arusha.',
   heroImage: `${media}/94/conversions/01KTPN02R3V9SN3S5BPK2519DV-hd.webp`,
   navigation: [
-    ['Home', '/'], ['Collection', '/properties'], ['Experiences', '/experiences'],
-    ['Gallery', '/gallery'], ['Journal', '/blog'], ['Plan Your Trip', '/plan-your-trip'], ['Destinations', '/destinations'],
+    ['Home', '/'], ['The Camp', '/properties'], ['Experiences', '/experiences'],
+    ['Our Story', '/about'], ['Our Impact', '/conservation'], ['Offers', '/special-offers'],
+    ['Travel Trade', '/travel-trade'], ['Journal', '/blog'], ['Contact', '/contact'],
   ],
   destinations: [['Arusha National Park', '/arusha-national-park'], ['Lake Manyara National Park', '/lake-manyara-national-park'], ['Tarangire National Park', '/tarangire-national-park']],
   home: {
@@ -24,8 +25,8 @@ export const site = {
     experiencesTitle: 'Experiences in Tarangire',
     bestTimeTitle: 'When to Visit Tarangire',
     eyebrow: 'Tarangire National Park, Tanzania',
-    heading: 'Tarangire Nature Camp — Where Elephants Roam Among Ancient Baobabs',
-    lede: "An intimate riverside camp in one of Tanzania's most wildlife-rich national parks — fewer crowds, bigger herds, older trees.",
+    heading: 'Stay Wild. Feel at Home.',
+    lede: "An intimate riverside camp among Tarangire's ancient baobabs and elephant country, with genuine Tanzanian hospitality.",
     quote: 'Ancient baobabs, gentle giants, and a wilderness that whispers timeless stories.',
     introduction: "Tarangire Nature Camp is perched along the banks of the Tarangire River in the shadow of ancient baobab trees that have stood for over a thousand years. Tarangire National Park is home to the largest elephant population of any park in northern Tanzania, with herds of up to 300 gathering along the river during the dry season. Over 550 bird species fill the canopy, making this one of Africa's premier birding destinations.\nOur camp is your gateway to a quieter, deeper safari where the pace is set by wandering elephants and the golden light of the East African savannah.",
     stats: [['3,000+', 'Elephants in Dry Season'], ['550+', 'Bird Species'], ['8', 'Safari Experiences']],
@@ -183,6 +184,15 @@ export const site = {
         ['Community Engagement', '', 'The Maasai and other pastoral communities surrounding Tarangire are essential partners in conservation. When these communities see tangible benefits from the tourism that wildlife generates, they become its most effective protectors. We employ the majority of our staff from local villages, providing stable income, professional training, and career development. We fund education scholarships for children from communities adjacent to the park and contribute to village health clinics.\nOur cultural village visit programme generates direct income for participating communities and fosters understanding between visitors and local people.'],
         ['Sustainable Operations', '', 'Tarangire Nature Camp operates on solar power, uses wood-fire heated water for bucket showers, and has eliminated single-use plastics from all operations. Food is sourced from local markets and our own camp garden. Waste water is treated naturally, and solid waste is sorted, recycled where possible, and disposed of responsibly. Our camp structures are designed to be fully removable, ensuring that if the camp ever closes, the riverbank can return to its natural state.\nWe believe that the privilege of operating in one of Africa’s most beautiful parks carries an obligation to leave no trace.'],
         ['Travel With Purpose', 'Safari That Gives Back', 'Every stay supports conservation and the communities who protect these wild places. Come be part of it.'],
+      ],
+    },
+    'travel-trade': {
+      eyebrow: 'Travel Trade', title: 'Partner with Tarangire Nature Camp',
+      lede: 'We welcome enquiries from tour operators and travel advisors planning stays in Tarangire National Park.',
+      sections: [
+        ['Partner Enquiries', 'Speak with Our Team', 'Contact our reservations team about availability, group enquiries and current partner terms.'],
+        ['Trade Resources', 'Request Camp Information', 'Ask our team about current fact sheets, room configurations, access details, family information and approved imagery.'],
+        ['Confidential Terms', 'Shared Directly', 'Current tariffs and booking terms are handled directly with approved partners.'],
       ],
     },
     contact: {
