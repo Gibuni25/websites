@@ -12,6 +12,11 @@ export const site = {
   title: 'Land of Nature Camp | Stay Wild. Feel at Home.',
   description: 'Stay wild and feel at home at Land of Nature Camp in Tanzania’s Central Serengeti, with authentic wilderness and genuine Tanzanian hospitality.',
   heroImage: `${media}/4/conversions/01KTMK18B8T6J1VDTSZ73QH897-hd.webp`,
+  heroImages: [
+    `${media}/4/conversions/01KTMK18B8T6J1VDTSZ73QH897-hd.webp`,
+    `${media}/5/conversions/01KTMK18CGG2326Y1C3H19SJX8-hd.webp`,
+    `${media}/6/conversions/01KTMK18DFD5SRESPK3SKNGAR6-hd.webp`,
+  ],
   navigation: [
     ['The Camp', '/properties'], ['Destinations', '/destinations'], ['Experiences', '/experiences'],
     ['Plan Your Safari', '/plan-your-trip'], ['About Us', '/about'],
@@ -39,9 +44,9 @@ export const site = {
       ['Expert Guides', 'Our guides grew up in communities bordering the Serengeti. They track predators across the golden grasslands with remarkable skill.'],
     ],
     rooms: [
-      ['Serengeti Family Safari Tent', 'Up to 4 guests', `${media}/103/conversions/01KTQ5ZQZWHNK5BFGZKXCEBSDT-medium.webp`],
-      ['Serengeti Double Safari Tent', 'Up to 2 guests', `${media}/105/conversions/01KTQ6GJJS1XWD0A215NM67C4T-medium.webp`],
-      ['Serengeti Twin Safari Tent', 'Up to 2 guests', `${media}/117/conversions/01KTRRNB6QJSA0JPYWNVA2Y8EC-medium.webp`],
+      ['Serengeti Family Safari Tent', 'Up to 4 guests', `${media}/103/conversions/01KTQ5ZQZWHNK5BFGZKXCEBSDT-hd.webp`],
+      ['Serengeti Double Safari Tent', 'Up to 2 guests', `${media}/105/conversions/01KTQ6GJJS1XWD0A215NM67C4T-hd.webp`],
+      ['Serengeti Twin Safari Tent', 'Up to 2 guests', `${media}/117/conversions/01KTRRNB6QJSA0JPYWNVA2Y8EC-hd.webp`],
     ],
     migrationTitle: 'A Journey Shaped by Season',
     migrationText: 'Around 1.5 million wildebeest and 200,000 zebra move through the Serengeti-Mara ecosystem in search of fresh grazing. The herds’ location changes through the year. The famous Mara and Grumeti river crossings take place in the north and west, beyond a convenient day trip from a Central Serengeti base.',

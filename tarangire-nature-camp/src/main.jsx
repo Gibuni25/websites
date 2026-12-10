@@ -14,33 +14,60 @@ function Brand({ light = false }) {
 
 function Header({ pathname }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const closeOnEscape = (event) => event.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    const updateScrollState = () => setScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('scroll', updateScrollState);
+    };
   }, []);
-  return <header className="site-header"><div className="header-inner"><Brand /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => label === 'Destinations' ? <details className="nav-dropdown" key={label}><summary aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</summary><div className="nav-dropdown-menu"><a href={href} onClick={() => setOpen(false)}>All Destinations</a>{site.destinations.map(([name, destinationHref]) => <a key={name} href={destinationHref} onClick={() => setOpen(false)}>{name}</a>)}</div></details> : <a key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/plan-your-trip" onClick={() => setOpen(false)}>Check Availability <Arrow /></a></nav></div></header>;
+  const overlay = pathname === '/';
+  return <header className={`site-header${overlay ? ' site-header--overlay' : ''}${overlay && scrolled ? ' site-header--scrolled' : ''}`}><div className="header-inner"><Brand /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => label === 'Destinations' ? <details className="nav-dropdown" key={label}><summary aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</summary><div className="nav-dropdown-menu"><a href={href} onClick={() => setOpen(false)}>All Destinations</a>{site.destinations.map(([name, destinationHref]) => <a key={name} href={destinationHref} onClick={() => setOpen(false)}>{name}</a>)}</div></details> : <a key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/plan-your-trip" onClick={() => setOpen(false)}>Check Availability <Arrow /></a></nav></div></header>;
 }
 
 function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false }) {
+  const sampleStyle = !compact;
+  const heroPhotos = sampleStyle && site.heroImages?.length ? site.heroImages : [photo];
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [photosPaused, setPhotosPaused] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    if (compact || photosPaused || heroPhotos.length < 2) return undefined;
+    const timer = window.setInterval(() => setPhotoIndex((index) => (index + 1) % heroPhotos.length), 8000);
+    return () => window.clearInterval(timer);
+  }, [compact, heroPhotos.length, photosPaused]);
+  const currentPhoto = heroPhotos[photoIndex % heroPhotos.length] ?? photo;
   const feature = site.home.stats[0];
-  return <section className={`hero${compact ? ' hero--compact' : ' hero--home'}`} style={{ '--hero-image': `url("${photo}")` }}>
+  return <section className={`hero${compact ? ' hero--compact' : ' hero--home'}${sampleStyle ? ' hero--sample' : ''}`}>
+    <div key={currentPhoto} className="hero-photo" aria-hidden="true" style={{ backgroundImage: `url("${currentPhoto}")` }} />
     <div className="hero-shade" />
-    <div className="hero-layout content-width">
-      <div className="hero-copy">
+    <div className={`hero-layout content-width${sampleStyle ? ' hero-layout--sample' : ''}`}>
+      <div className={`hero-copy${sampleStyle ? ' hero-copy--sample' : ''}`}>
         <span className="eyebrow eyebrow--light">{eyebrow}</span>
         <h1 id="page-title" className="hero-title">{title}</h1>
+        {sampleStyle && <span className="hero-title-rule" aria-hidden="true" />}
         {lede && <p>{lede}</p>}
-        <div className="hero-actions"><a href="/contact" className="button button--gold">Plan Your Safari <Arrow /></a>{!compact && <a href="/properties" className="hero-text-button">Explore the Camp <Arrow /></a>}</div>
+        <div className="hero-actions">{sampleStyle ? <><a href="/properties" className="button button--gold">Explore the Camp <Arrow /></a><a href="/contact" className="button button--outline">Plan Your Safari <Arrow /></a></> : <><a href="/contact" className="button button--gold">Plan Your Safari <Arrow /></a>{!compact && <a href="/properties" className="hero-text-button">Explore the Camp <Arrow /></a>}</>}</div>
       </div>
-      {!compact && <aside className="hero-feature" aria-label={`${feature[0]} ${feature[1]}`}>
+      {!compact && !sampleStyle && <aside className="hero-feature" aria-label={`${feature[0]} ${feature[1]}`}>
         <span className="hero-feature-label">{site.name}</span>
         <strong>{feature[0]}</strong>
         <span>{feature[1]}</span>
         <span className="hero-feature-location">{site.location}</span>
       </aside>}
     </div>
-    {!compact && <span className="hero-caption">{site.location}</span>}
+    {sampleStyle && <a className="hero-scroll hero-scroll--sample" href="#main-content"><svg aria-hidden="true" viewBox="0 0 24 36"><rect x="4" y="2" width="16" height="27" rx="8" /><path d="M12 8v6" /></svg><span>Scroll to Discover</span></a>}
+    {sampleStyle && heroPhotos.length > 1 && <div className="hero-carousel-controls" role="group" aria-label="Homepage photo controls">
+      <button type="button" className="hero-carousel-arrow" aria-label="Show previous photo" onClick={() => setPhotoIndex((index) => (index - 1 + heroPhotos.length) % heroPhotos.length)}><Arrow diagonal /></button>
+      <span aria-hidden="true">{String(photoIndex + 1).padStart(2, '0')} / {String(heroPhotos.length).padStart(2, '0')}</span>
+      <button type="button" className="hero-carousel-arrow" aria-label={photosPaused ? 'Play automatic photo rotation' : 'Pause automatic photo rotation'} onClick={() => setPhotosPaused((paused) => !paused)}>{photosPaused ? <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4l9 6-9 6z" /></svg> : <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10m6-10v10" /></svg>}</button>
+      <button type="button" className="hero-carousel-arrow" aria-label="Show next photo" onClick={() => setPhotoIndex((index) => (index + 1) % heroPhotos.length)}><Arrow /></button>
+    </div>}
+    {!compact && !sampleStyle && <span className="hero-caption">{site.location}</span>}
   </section>;
 }
 

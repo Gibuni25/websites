@@ -12,10 +12,15 @@ export const site = {
   title: 'Tarangire Nature Camp | Safari Among Elephants and Ancient Baobabs',
   description: 'Discover Tarangire National Park from our riverside safari camp. Famous for the largest elephant herds in Tanzania, 550+ bird species, and iconic baobab landscapes. Only two hours from Arusha.',
   heroImage: `${media}/94/conversions/01KTPN02R3V9SN3S5BPK2519DV-hd.webp`,
+  heroImages: [
+    `${media}/94/conversions/01KTPN02R3V9SN3S5BPK2519DV-hd.webp`,
+    `${media}/93/conversions/01KTPGHTN1WWHMC514N3H0CA8C-hd.webp`,
+    `${media}/73/conversions/01KTNHVSH40MN80A8ZM3B20PGM-hd.webp`,
+    `${media}/74/conversions/01KTNHVSK0C0QWQK5269JC4V3W-hd.webp`,
+  ],
   navigation: [
-    ['Home', '/'], ['The Camp', '/properties'], ['Experiences', '/experiences'],
-    ['Our Story', '/about'], ['Our Impact', '/conservation'], ['Offers', '/special-offers'],
-    ['Travel Trade', '/travel-trade'], ['Journal', '/blog'], ['Contact', '/contact'],
+    ['The Camp', '/properties'], ['Destinations', '/destinations'], ['Experiences', '/experiences'],
+    ['Plan Your Safari', '/plan-your-trip'], ['About Us', '/about'],
   ],
   destinations: [['Arusha National Park', '/arusha-national-park'], ['Lake Manyara National Park', '/lake-manyara-national-park'], ['Tarangire National Park', '/tarangire-national-park']],
   home: {
@@ -38,9 +43,9 @@ export const site = {
       ['Expert Guides', 'Our Tanzanian guides grew up in these landscapes. They read the bush like a book and know every elephant by name.'],
     ],
     rooms: [
-      ['Tarangire Family Safari Tent', 'Up to 4 guests', `${media}/111/conversions/01KTRJSEBM2DQRNB1ZVNSWHHV1-medium.webp`],
-      ['Tarangire Double Safari Tent', 'Up to 2 guests', `${media}/112/conversions/01KTRJVCF4G17629T7N7H8HGE1-medium.webp`],
-      ['Tarangire Twin Safari Tent', 'Up to 2 guests', `${media}/113/conversions/01KTRJX1A30Z0KH93WDBMTAXM4-medium.webp`],
+      ['Tarangire Family Safari Tent', 'Up to 4 guests', `${media}/111/conversions/01KTRJSEBM2DQRNB1ZVNSWHHV1-hd.webp`],
+      ['Tarangire Double Safari Tent', 'Up to 2 guests', `${media}/112/conversions/01KTRJVCF4G17629T7N7H8HGE1-hd.webp`],
+      ['Tarangire Twin Safari Tent', 'Up to 2 guests', `${media}/113/conversions/01KTRJX1A30Z0KH93WDBMTAXM4-hd.webp`],
     ],
     migrationTitle: 'When to Visit Tarangire',
     migrationText: "Tarangire rewards visitors year-round, but the character of the park shifts dramatically between wet and dry seasons.",
