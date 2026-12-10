@@ -16,6 +16,8 @@ export const site = {
     `${media}/4/conversions/01KTMK18B8T6J1VDTSZ73QH897-hd.webp`,
     `${media}/5/conversions/01KTMK18CGG2326Y1C3H19SJX8-hd.webp`,
     `${media}/6/conversions/01KTMK18DFD5SRESPK3SKNGAR6-hd.webp`,
+    // Clean generated recreation of the brief's illustrative scene; replace with licensed camp photography when available.
+    '/homepage-brief-sunset.jpg',
   ],
   navigation: [
     ['The Camp', '/properties'], ['Destinations', '/destinations'], ['Experiences', '/experiences'],

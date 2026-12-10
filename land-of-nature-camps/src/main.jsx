@@ -11,12 +11,7 @@ const image = (src, alt, props = {}) => <img src={src} alt={alt} {...props} />;
 function Brand({ light = false }) {
   const landBrand = site.id === 'land-of-nature';
   return <a className={`brand${light ? ' brand--light' : ''}${landBrand ? ' brand--land' : ''}`} href="/" aria-label={`${site.name} home`}>
-    {landBrand ? <svg className="brand-emblem" aria-hidden="true" viewBox="0 0 180 68" fill="currentColor">
-      <path d="m7 29 12-8 15-2 8-8 15 1 10-7 14 3 10-5 15 5 12-1 9 8 14 1 10 7 15 3 7 8-17 1-10-3-13 5-14-4-13 5-15-4-14 5-15-4-14 4-14-5-14 2-12-4-11 1Z" />
-      <path d="M89 25h4c-1 8-2 14 2 20l7 8-6 1-6-7-5 8-6-1 8-11c4-6 3-12 2-18Z" />
-      <path d="M115 48c1-5 5-8 10-8h6c3 0 5 2 6 5l1 2h7c2 0 4 2 4 4v4h-4v-3h-3v4h-4v-4h-7v4h-4v-4h-7v4h-4v-6Zm13-8c3 0 5 2 5 5v2h-3v-2c0-2-1-3-3-3Zm22 8c1-4 4-6 8-6h5c3 0 5 2 6 4l1 2h4c2 0 3 2 3 4v3h-3v-3h-2v3h-4v-3h-6v3h-4v-3h-6v3h-4v-5Zm11-6c3 0 4 2 4 4v2h-3v-2c0-1 0-2-1-2Zm-37-1c2 0 3 1 4 3l1 3h-3l-1-2c0-1-1-2-2-2Z" />
-    </svg> : <span className="brand-mark" aria-hidden="true"><span>{site.brandMark}</span></span>}
-    <span className="brand-wordmark">{landBrand ? 'LAND OF NATURE' : site.brand}<span>{landBrand ? 'CAMPS & LODGES' : site.brandLine}</span></span>
+    {landBrand ? <img className="brand-logo--land" src={light ? '/land-of-nature-logo.png' : '/land-of-nature-logo-dark.png'} alt="" /> : <><span className="brand-mark" aria-hidden="true"><span>{site.brandMark}</span></span><span className="brand-wordmark">{site.brand}<span>{site.brandLine}</span></span></>}
   </a>;
 }
 
@@ -35,7 +30,7 @@ function Header({ pathname }) {
     };
   }, []);
   const overlay = pathname === '/';
-  return <header className={`site-header${overlay ? ' site-header--overlay' : ''}${overlay && scrolled ? ' site-header--scrolled' : ''}`}><div className="header-inner"><Brand /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => <a key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/plan-your-trip" onClick={() => setOpen(false)}>Check Availability <Arrow /></a></nav></div></header>;
+  return <header className={`site-header${overlay ? ' site-header--overlay' : ''}${overlay && scrolled ? ' site-header--scrolled' : ''}`}><div className="header-inner"><Brand light={overlay && !scrolled} /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => <a key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/plan-your-trip" onClick={() => setOpen(false)}>Check Availability <Arrow /></a></nav></div></header>;
 }
 
 function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false }) {
