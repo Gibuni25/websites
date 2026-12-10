@@ -13,9 +13,8 @@ export const site = {
   description: 'Stay wild and feel at home at Land of Nature Camp in Tanzania’s Central Serengeti, with authentic wilderness and genuine Tanzanian hospitality.',
   heroImage: `${media}/4/conversions/01KTMK18B8T6J1VDTSZ73QH897-hd.webp`,
   navigation: [
-    ['Home', '/'], ['The Camp', '/properties'], ['Experiences', '/experiences'],
-    ['Our Story', '/about'], ['Our Impact', '/conservation'], ['Offers', '/special-offers'],
-    ['Travel Trade', '/travel-trade'], ['Journal', '/blog'], ['Contact', '/contact'],
+    ['The Camp', '/properties'], ['Destinations', '/destinations'], ['Experiences', '/experiences'],
+    ['Plan Your Safari', '/plan-your-trip'], ['About Us', '/about'],
   ],
   destinations: [['Ngorongoro Crater', '/ngorongoro-crater'], ['Olduvai Gorge', '/olduvai-gorge'], ['Serengeti National Park', '/serengeti-national-park']],
   home: {

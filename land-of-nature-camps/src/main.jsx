@@ -14,33 +14,44 @@ function Brand({ light = false }) {
 
 function Header({ pathname }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const closeOnEscape = (event) => event.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    const updateScrollState = () => setScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('scroll', updateScrollState);
+    };
   }, []);
-  return <header className="site-header"><div className="header-inner"><Brand /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => <a key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/plan-your-trip" onClick={() => setOpen(false)}>Check Availability <Arrow /></a></nav></div></header>;
+  const overlay = site.id === 'land-of-nature' && pathname === '/';
+  return <header className={`site-header${overlay ? ' site-header--overlay' : ''}${overlay && scrolled ? ' site-header--scrolled' : ''}`}><div className="header-inner"><Brand /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => <a key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/plan-your-trip" onClick={() => setOpen(false)}>Check Availability <Arrow /></a></nav></div></header>;
 }
 
 function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false }) {
+  const sampleStyle = site.id === 'land-of-nature' && !compact;
   const feature = site.home.stats[0];
-  return <section className={`hero${compact ? ' hero--compact' : ' hero--home'}`} style={{ '--hero-image': `url("${photo}")` }}>
+  return <section className={`hero${compact ? ' hero--compact' : ' hero--home'}${sampleStyle ? ' hero--sample' : ''}`} style={{ '--hero-image': `url("${photo}")` }}>
     <div className="hero-shade" />
-    <div className="hero-layout content-width">
-      <div className="hero-copy">
+    <div className={`hero-layout content-width${sampleStyle ? ' hero-layout--sample' : ''}`}>
+      <div className={`hero-copy${sampleStyle ? ' hero-copy--sample' : ''}`}>
         <span className="eyebrow eyebrow--light">{eyebrow}</span>
         <h1 id="page-title" className="hero-title">{title}</h1>
+        {sampleStyle && <span className="hero-title-rule" aria-hidden="true" />}
         {lede && <p>{lede}</p>}
-        <div className="hero-actions"><a href="/plan-your-trip" className="button button--gold">Check Availability <Arrow /></a>{!compact && <a href="/properties" className="hero-text-button">Explore the Camp <Arrow /></a>}</div>
+        <div className="hero-actions">{sampleStyle ? <><a href="/properties" className="button button--gold">Explore the Camp <Arrow /></a><a href="/plan-your-trip" className="button button--outline">Plan Your Safari <Arrow /></a></> : <><a href="/plan-your-trip" className="button button--gold">Check Availability <Arrow /></a>{!compact && <a href="/properties" className="hero-text-button">Explore the Camp <Arrow /></a>}</>}</div>
       </div>
-      {!compact && <aside className="hero-feature" aria-label={`${feature[0]} ${feature[1]}`}>
+      {!compact && !sampleStyle && <aside className="hero-feature" aria-label={`${feature[0]} ${feature[1]}`}>
         <span className="hero-feature-label">{site.name}</span>
         <strong>{feature[0]}</strong>
         <span>{feature[1]}</span>
         <span className="hero-feature-location">{site.location}</span>
       </aside>}
     </div>
-    {!compact && <span className="hero-caption">{site.location}</span>}
+    {sampleStyle && <a className="hero-scroll hero-scroll--sample" href="#main-content"><svg aria-hidden="true" viewBox="0 0 24 36"><rect x="4" y="2" width="16" height="27" rx="8" /><path d="M12 8v6" /></svg><span>Scroll to Discover</span></a>}
+    {!compact && !sampleStyle && <span className="hero-caption">{site.location}</span>}
   </section>;
 }
 

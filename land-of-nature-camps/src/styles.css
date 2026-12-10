@@ -873,3 +873,59 @@ html[data-site="tarangire-nature-camp"] .home-page .closing-section::after { bor
   .home-page .journal-card { min-height: 0; }
   .home-page .closing-section { padding-block: 76px; }
 }
+
+/* Land of Nature's homepage follows the centered photographic composition in the supplied brief. */
+.site-header--overlay { position: absolute; inset: 0 0 auto; background: linear-gradient(180deg, rgba(18, 24, 18, .57), transparent); border-bottom-color: rgba(255,255,255,.18); backdrop-filter: none; }
+.site-header--overlay .brand, .site-header--overlay .main-nav { color: white; }
+.site-header--overlay .brand-mark { border: 1px solid rgba(255,255,255,.48); background: rgba(28,43,31,.72); color: var(--sand); box-shadow: none; }
+.site-header--overlay .main-nav > a:hover, .site-header--overlay .main-nav > a[aria-current="page"] { color: var(--sand); }
+.site-header--overlay .main-nav .nav-cta { border-color: var(--sand); color: white; }
+.site-header--overlay .main-nav .nav-cta:hover { background: var(--sand); color: var(--forest); }
+.site-header--overlay.site-header--scrolled { position: fixed; background: rgba(246,242,233,.97); border-bottom-color: var(--line); backdrop-filter: blur(16px); }
+.site-header--overlay.site-header--scrolled .brand, .site-header--overlay.site-header--scrolled .main-nav { color: var(--forest); }
+.site-header--overlay.site-header--scrolled .main-nav .nav-cta { color: var(--forest); }
+.hero--sample { min-height: 100svh; max-height: none; background-position: center 54%; }
+.hero--sample .hero-shade { background: linear-gradient(90deg, rgba(22,27,20,.54), rgba(22,27,20,.24) 50%, rgba(22,27,20,.18)), linear-gradient(0deg, rgba(16,24,17,.54), rgba(16,24,17,.08) 60%, rgba(16,24,17,.2)); }
+.hero-layout--sample { display: flex; justify-content: center; padding-top: 82px; }
+.hero-copy--sample { max-width: 1080px; padding-block: 115px 100px; text-align: center; }
+.hero-copy--sample .eyebrow { justify-content: center; letter-spacing: .28em; }
+.hero-copy--sample .eyebrow::before { display: none; }
+.hero-copy--sample .hero-title { max-width: none; margin: 22px 0 7px; font-size: clamp(3.6rem, 6.6vw, 6.3rem); line-height: .98; letter-spacing: -.045em; }
+.hero-title-rule { display: block; width: 94px; height: 2px; margin: 21px auto 24px; background: var(--sand); }
+.hero-copy--sample > p { max-width: 660px; margin-inline: auto; font-size: clamp(1rem, 1.4vw, 1.22rem); line-height: 1.65; }
+.hero-copy--sample .hero-actions { justify-content: center; gap: 16px; margin-top: 30px; }
+.hero-copy--sample .button { min-height: 54px; padding-inline: 24px; }
+.hero-copy--sample .button--gold { background: var(--sand); color: #282b23; }
+.hero-copy--sample .button--outline { border-color: rgba(255,255,255,.88); background: rgba(20,28,21,.16); color: white; }
+.hero-copy--sample .button--outline:hover { background: white; color: var(--forest); }
+.hero-scroll--sample { position: absolute; right: 0; bottom: 25px; left: 0; z-index: 1; display: flex; width: fit-content; align-items: center; flex-direction: column; gap: 9px; margin-inline: auto; color: rgba(255,255,255,.86); font-size: .62rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+.hero-scroll--sample svg { width: 20px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.hero-scroll--sample span { width: auto; height: auto; background: transparent; }
+@media (max-width: 1100px) {
+  .site-header--overlay.site-header--scrolled { position: fixed; background: rgba(246,242,233,.97); border-bottom-color: var(--line); backdrop-filter: blur(16px); }
+  .site-header--overlay.site-header--scrolled .brand { color: var(--forest); }
+  .site-header--overlay.site-header--scrolled .menu-toggle { border-color: rgba(255,255,255,.55); }
+  .site-header--overlay.site-header--scrolled .menu-toggle span { background: var(--forest); }
+}
+@media (max-width: 700px) {
+  .site-header--overlay { position: absolute; }
+  .site-header--overlay .menu-toggle { border-color: rgba(255,255,255,.6); }
+  .site-header--overlay .menu-toggle span { background: white; }
+  .site-header--overlay .main-nav { color: var(--ink); }
+  .site-header--overlay .main-nav .nav-cta { color: var(--forest); }
+  .hero--sample { min-height: 100svh; min-height: max(720px, 100svh); align-items: center; }
+  .hero--sample .hero-shade { background: linear-gradient(0deg, rgba(14,23,17,.72), rgba(14,23,17,.25) 65%, rgba(14,23,17,.45)); }
+  .hero-layout--sample { align-items: center; padding-top: 62px; }
+  .hero-copy--sample { padding-block: 110px 84px; }
+  .hero-copy--sample .eyebrow { font-size: .57rem; letter-spacing: .2em; }
+  .hero-copy--sample .hero-title { margin-top: 19px; font-size: clamp(3.15rem, 12vw, 4.6rem); line-height: 1; }
+  .hero-title-rule { margin-block: 18px 20px; }
+  .hero-copy--sample > p { max-width: 410px; font-size: .92rem; }
+  .hero-copy--sample .hero-actions { align-items: stretch; flex-direction: column; gap: 11px; margin-top: 25px; }
+  .hero-copy--sample .button { width: 100%; }
+  .hero-scroll--sample { bottom: 17px; font-size: .54rem; }
+  .site-header--overlay.site-header--scrolled { position: fixed; }
+  .site-header--overlay.site-header--scrolled .main-nav { color: var(--ink); }
+  .site-header--overlay.site-header--scrolled .menu-toggle { border-color: var(--line); }
+  .site-header--overlay.site-header--scrolled .menu-toggle span { background: var(--forest); }
+}
