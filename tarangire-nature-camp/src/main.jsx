@@ -9,7 +9,13 @@ const Arrow = ({ diagonal = false }) => <svg aria-hidden="true" viewBox="0 0 20 
 const image = (src, alt, props = {}) => <img src={src} alt={alt} {...props} />;
 
 function Brand({ light = false }) {
-  return <a className={`brand${light ? ' brand--light' : ''}`} href="/" aria-label={`${site.name} home`}><span className="brand-mark" aria-hidden="true"><span>{site.brandMark}</span></span><span className="brand-wordmark">{site.brand}<span>{site.brandLine}</span></span></a>;
+  return <a className={`brand${light ? ' brand--light' : ''}`} href="/" aria-label={`${site.name} home`}><svg className="brand-mark brand-mark--tarangire" aria-hidden="true" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" strokeWidth="1.3" />
+    <path fill="currentColor" d="M9 23c3-5 8-7 14-5 2-6 7-8 12-4 4-6 11-6 14 0 6-2 11 2 12 7-4 2-8 2-12 0-4 4-9 4-14 2-5 3-9 3-13 1-5 2-9 1-13-1Z" />
+    <path fill="currentColor" d="M29 23h5c0 6-1 10 1 14l4 7H25l5-7c2-4 1-8-1-14Z" />
+    <path fill="currentColor" d="M38 41c1-3 4-5 8-5h4c3 0 5 2 6 4l1 2h2c2 0 3 2 3 4v3h-3v-2h-2v4h-3v-4h-5v4h-3v-4h-5l1-6Zm9-5c2 0 3 1 4 3l1 2h-3l-1-2c0-1-1-2-2-2Z" />
+    <path d="M16 51h34" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+  </svg><span className="brand-wordmark">{site.brand}<span>{site.brandLine}</span></span></a>;
 }
 
 function Header({ pathname }) {
