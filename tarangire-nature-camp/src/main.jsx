@@ -11,23 +11,18 @@ const image = (src, alt, props = {}) => <img src={src} alt={alt} {...props} />;
 function Brand({ light = false }) {
   return <a className={`brand brand--tarangire${light ? ' brand--light' : ''}`} href="/" aria-label={`${site.name} home`}>
     <svg className="brand-emblem brand-emblem--tarangire" aria-hidden="true" viewBox="0 0 180 62" fill="currentColor">
-      <path d="M7 56c14-2 22-9 30-17 9-9 18-10 27-3 8 7 15 15 24 13 10-2 15-12 22-20 7-8 15-13 24-9 8 3 11 11 20 13 8 2 15-3 20-10 3-5 5-10 6-16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-      <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <g transform="rotate(-25 22 42)"><rect x="15" y="38" width="14" height="8" rx="1.2" /><path d="M15 42h14M22 46v2.5" /></g>
-        <g transform="rotate(-16 53 27)"><rect x="46" y="23" width="14" height="8" rx="1.2" /><path d="M46 27h14M53 31v2.5" /></g>
-        <g transform="rotate(18 80 51)"><rect x="73" y="47" width="14" height="8" rx="1.2" /><path d="M73 51h14M80 55v2.5" /></g>
-        <g transform="rotate(-18 115 17)"><rect x="108" y="13" width="14" height="8" rx="1.2" /><path d="M108 17h14M115 21v2.5" /></g>
-        <g transform="rotate(18 151 37)"><rect x="144" y="33" width="14" height="8" rx="1.2" /><path d="M144 37h14M151 41v2.5" /></g>
+      <g fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 49c9-8 13-17 12-27m-1 15-9-9m10 3 8-10m-8 10 10 1M14 22c4-1 7-3 10-7 3 4 7 6 12 7-3 7-7 10-12 10s-9-3-10-10Z" />
+        <path d="M168 50c-8-8-11-17-10-27m1 15 8-9m-9 3-7-9m7 9-9 1m20-11c-4-1-7-3-10-7-3 4-7 6-11 7 2 7 6 10 11 10s8-3 10-10Z" />
+        <path d="M47 31c11-10 25-17 42-23 18 6 32 13 44 23l-4 3c-12-8-25-14-40-19-15 5-29 11-40 19l-2-3Z" />
+        <path d="M55 32c10 5 21 8 34 8s24-3 35-8v15H55V32Z" />
+        <path d="M55 32c11 5 22 7 34 7s24-2 35-7M62 36v18m54-18v18M55 48h69M50 54h79m-71-1 5 4h53l5-4" />
+        <path d="M66 37h13v10H66zm25 0h13v17H91zm25 0h13v10h-13z" />
+        <path d="M72 37v10m25-10v17m25-17v10M86 54v4m8-4v4" />
+        <path d="M7 58h166M39 58l4-7 3 7m87 0 4-7 3 7M19 58l3-5 2 5m133 0 3-5 2 5" />
       </g>
-      <g fill="currentColor">
-        <circle cx="8" cy="34" r="1.7" /><circle cx="13" cy="30" r="1.7" /><circle cx="18" cy="34" r="1.7" />
-        <circle cx="39" cy="15" r="1.7" /><circle cx="44" cy="12" r="1.7" /><circle cx="49" cy="16" r="1.7" />
-        <circle cx="66" cy="51" r="1.7" /><circle cx="70" cy="47" r="1.7" /><circle cx="75" cy="51" r="1.7" />
-        <circle cx="97" cy="25" r="1.7" /><circle cx="101" cy="21" r="1.7" /><circle cx="106" cy="25" r="1.7" />
-        <circle cx="130" cy="48" r="1.7" /><circle cx="135" cy="44" r="1.7" /><circle cx="140" cy="48" r="1.7" />
-        <circle cx="166" cy="42" r="1.7" /><circle cx="171" cy="38" r="1.7" /><circle cx="176" cy="42" r="1.7" />
-      </g>
-    </svg>   <span className="brand-wordmark">{site.brand}<span>{site.brandLine}</span></span>
+    </svg>
+    <span className="brand-wordmark">{site.brand}<span>{site.brandLine}</span></span>
   </a>;
 }
 
