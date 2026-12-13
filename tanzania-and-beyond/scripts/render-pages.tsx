@@ -12,7 +12,7 @@ const metadata: Record<string, [string, string]> = {
   '/safaris': ['Safari Journeys', 'Compare wildlife, family, beach and trekking safari journeys across East Africa.'],
   '/discover': ['Discover East Africa', 'Explore East African destinations, activities, safari camps and practical travel information.'],
   '/destinations': ['Safari Destinations', 'Explore parks, mountains and the Indian Ocean coast in Tanzania, Kenya, Rwanda and Uganda.'],
-  '/stays': ['Hotels and Safari Camps', 'Explore our safari camps in the Serengeti and Tarangire and find accommodation for your route.'],
+  '/stays': ['Where to Stay in East Africa', 'Explore safari camps, lodges, highland stays and coastal hotels across Tanzania, Kenya, Rwanda and Uganda, selected for your route and budget.'],
   '/activities': ['Safari Activities', 'Explore East African game drives, birding, mountain trekking and beach escapes.'],
   '/travel-info': ['Travel Information', 'Read practical guidance on entry, travel health, insurance and packing for an East African safari.'],
   '/reviews': ['Guest Reviews', 'Find guest feedback and review profiles for Tanzania & Beyond.'],

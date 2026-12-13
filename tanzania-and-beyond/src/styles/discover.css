@@ -226,3 +226,5 @@ img.company-photo-wide{max-height:490px}
 .travel-info-faq details[open] summary svg{transform:rotate(180deg)}
 
 .activity-sources{margin-top:23px}
+
+.accommodation-choice>h2{margin:24px 0 12px}.accommodation-choice>p{max-width:75ch}.accommodation-options{margin-top:24px}.accommodation-options .page-panel{height:100%;box-sizing:border-box}.accommodation-options h3{margin-top:0}.accommodation-options p{margin-bottom:0}

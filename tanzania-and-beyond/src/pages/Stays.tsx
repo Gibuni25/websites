@@ -12,7 +12,7 @@ const staysCopy = {
     eyebrow: 'Accommodation',
     title: 'Safari camps & hotels',
     description: 'Stay under canvas in one of our camps or pair your safari with a lodge or beach hotel selected for your route.',
-    ownCamps: 'Our safari camps',
+    ownCamps: 'Two signature safari camps',
     viewCamp: 'Explore the camp',
     viewStays: 'Explore all stays',
     campChoice: 'Choose a safari camp',
@@ -32,7 +32,7 @@ const staysCopy = {
     eyebrow: 'Alojamiento',
     title: 'Campamentos y hoteles',
     description: 'Duerme en uno de nuestros campamentos o combina tu safari con un lodge o un hotel de playa seleccionado para tu ruta.',
-    ownCamps: 'Nuestros campamentos de safari',
+    ownCamps: 'Dos campamentos de safari exclusivos',
     viewCamp: 'Conocer el campamento',
     viewStays: 'Ver todos los alojamientos',
     campChoice: 'Elegir un campamento de safari',
@@ -72,6 +72,7 @@ export function StayPreview({ language }: { language: Language }) {
           <a className="button button-green" href={getCampPath(camp.id)}>{text.viewCamp}</a>
         </div></div>
       </article>)}</div>
+      <div className="company-actions"><a className="button button-outline" href="/stays">{reviewCopy.nav.camps}</a></div>
     </div>
   </section>;
 }
@@ -81,9 +82,19 @@ export function StaysPage({ language }: { language: Language }) {
   return <>
     <section className="container page-space" aria-labelledby="stays-page-title">
       <header className="page-intro"><span className="eyebrow"><span />{text.eyebrow}</span>
-        <h1 id="stays-page-title">{reviewCopy.camps.title}</h1><p>{reviewCopy.camps.description}</p></header>
+        <h1 id="stays-page-title">{reviewCopy.nav.camps}</h1><p>{reviewCopy.camps.description}</p></header>
+      <section className="accommodation-choice" aria-labelledby="accommodation-choice-title">
+        <h2 id="accommodation-choice-title">{reviewCopy.camps.tailored}</h2>
+        <p>{reviewCopy.camps.tailoredDescription}</p>
+        <div className="company-equal-grid accommodation-options">{[
+          ['Safari lodges & tented camps', 'Choose a lodge or tented camp around your wildlife interests, travel dates and preferred comfort. We plan stays across Tanzania and Kenya as well as the rest of your East African route.'],
+          ['Forest & highland stays', 'For Rwanda and Uganda, we help select a base around your trekking plans, access to the forest and the pace of your journey. Activity permits and accommodation are confirmed separately.'],
+          ['Coastal hotels & beach stays', 'Combine wildlife with time on Zanzibar’s coast. Tell us whether you prefer a quiet beach, time in Stone Town or a mix of both.'],
+          ['A stay that suits you', 'Share your budget, party size, children’s ages, accessibility needs and preferred facilities. Your personalised proposal confirms the named properties, room arrangements and availability.'],
+        ].map(([title, description]) => <article className="page-panel" key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
+      </section>
       <section className="camp-showcase" aria-labelledby="owned-camps-title">
-        <h2 id="owned-camps-title">{text.ownCamps}</h2>
+        <h2 id="owned-camps-title">{text.ownCamps}</h2><p>Tanzania &amp; Beyond owns Land of Nature Camp in the Serengeti and Tarangire Nature Camp. Both are options within a wider accommodation portfolio; your safari can use other suitable properties.</p>
         <div className="lodging-grid camp-grid">
           {camps.map(camp => <article className="lodging-card" key={camp.id}>
             <CampPhoto camp={camp} language={language} />
@@ -94,20 +105,6 @@ export function StaysPage({ language }: { language: Language }) {
           </article>)}
         </div>
       </section>
-    </section>
-    <section className="stays hotel-showcase" aria-labelledby="partner-hotels-title">
-      <div className="container stays-layout">
-        <div className="stay-photo"><img src="/media/safari-tent-interior.webp" width="1200" height="800"
-          loading="lazy" alt={text.tentAlt} /></div>
-        <div className="stay-copy">
-          <h2 id="partner-hotels-title">{reviewCopy.camps.tailored}</h2><p>{reviewCopy.camps.tailoredDescription}</p>
-          <dl className="hotel-categories">
-            {text.categories.map(category => <div className="hotel-category" key={category.title}>
-              <dt>{category.title}</dt><dd>{category.description}</dd>
-            </div>)}
-          </dl>
-        </div>
-      </div>
     </section>
     <PlanBanner copy={ui[language]} />
   </>;
