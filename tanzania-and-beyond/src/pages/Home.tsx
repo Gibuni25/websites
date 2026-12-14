@@ -65,7 +65,7 @@ export function HomePage({ language, safariOptions, onFilm, onEnquiry, whatsapp,
       </div>
       <div className="brand-pillars">
         {aboutUpdate[language].reasons.map(([title, description], index) => <article className="page-panel reason-photo-card" key={title}>
-          <img src={['/media/guest-guided-walk-1600.webp', '/media/guest-cultural-visit-1600.webp', companyPhotos.fleet.src, '/media/safari-tent-interior.webp', '/media/guest-family-wildlife-1600.webp', '/media/guest-coffee-roasting-1600.webp'][index]} alt={title} width="800" height="540" loading="lazy" />
+          <img src={['/media/guest-guided-walk-1600.webp', '/media/guest-cultural-visit-1600.webp', companyPhotos.fleet.src, '/media/safari-tent-interior.webp', '/media/guest-family-wildlife-1600.webp', '/media/guest-coffee-roasting-1600.webp'][index]} alt={title} width="800" height="450" loading="lazy" />
           <div><h3>{title}</h3><p>{description}</p></div>
         </article>)}
       </div>

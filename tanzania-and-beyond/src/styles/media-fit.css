@@ -48,3 +48,12 @@ img.itinerary-image,img.company-photo {
 .natural-photo-sample img[src*="safari-roof-guests"]{object-position:50% 55%}
 .natural-photo-sample .scenery-card strong,
 .natural-photo-sample .discovery-shortcut strong{position:static;display:block}
+
+/* Homepage: Why Travel With Us uses the same wide landscape treatment. */
+.home-company .reason-photo-card img{
+  display:block;width:100%;height:auto!important;min-height:0;max-height:none;
+  aspect-ratio:16/9!important;object-fit:cover!important;flex:none;
+  transform:none!important;transition:none;
+}
+.home-company .reason-photo-card img[src*="guest-guided-walk"]{object-position:50% 85%}
+.home-company .reason-photo-card img[src*="guest-coffee-roasting"]{object-position:50% 45%}
