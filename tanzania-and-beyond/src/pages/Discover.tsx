@@ -19,12 +19,10 @@ const discoverySections = [
 const featuredPlaces = iconicDestinationIds;
 const countryOrder = Object.keys(countries) as Country[];
 
-function DiscoverShortcuts({ language, naturalPhotos = false }: { language: Language; naturalPhotos?: boolean }) {
+function DiscoverShortcuts({ language }: { language: Language }) {
   const copy = discoverCopy[language];
   return <div className="discovery-shortcuts">{discoverySections.map(item => {
-    const photo = naturalPhotos && item.key === 'destinations'
-      ? { image: 'free-elephant-family-1600.webp', width: 1600, height: 1071 }
-      : item;
+    const photo = item;
     return <a key={item.href} href={item.href} className="discovery-shortcut">
       <img src={'/media/' + photo.image} width={photo.width} height={photo.height}
         alt={item.key === 'activities' ? 'Full safari vehicle with guests viewing wildlife through the raised roof' : item.key === 'travel' ? 'Abeid Amani Karume International Airport, Zanzibar, Tanzania' : ''} loading="lazy" />
@@ -38,7 +36,7 @@ export function ExplorePreview({ language }: { language: Language }) {
   return <section className="discover-preview natural-photo-sample">
     <div className="container page-space">
       <div className="page-intro"><h2>{copy.discover}</h2><p>{copy.discoverIntro}</p></div>
-      <DiscoverShortcuts language={language} naturalPhotos />
+      <DiscoverShortcuts language={language} />
     </div>
   </section>;
 }

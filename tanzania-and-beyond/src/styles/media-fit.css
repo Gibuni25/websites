@@ -30,8 +30,8 @@ img.itinerary-image,img.company-photo {
 @media(max-width:800px){.fleet-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.fleet-photo-grid{grid-template-columns:1fr}.scenery-card{height:auto}}
 
-/* Homepage sample: the image itself sets its height. No forced frame, crop,
-   letterboxing or enlargement to fill a box. Other sections are unchanged. */
+/* Homepage trial: consistent wide landscape frames. Image width is unchanged;
+   only excess height is cropped, with subject-aware focal positions and no zoom. */
 .natural-photo-sample .scenery-grid,
 .natural-photo-sample .discovery-shortcuts{align-items:start}
 .natural-photo-sample .scenery-card,
@@ -39,9 +39,12 @@ img.itinerary-image,img.company-photo {
 .natural-photo-sample .scenery-card img,
 .natural-photo-sample .discovery-shortcut img{
   display:block;position:static;width:100%;max-width:100%;height:auto!important;
-  min-height:0;max-height:none;aspect-ratio:auto!important;
-  object-fit:contain!important;object-position:center!important;
-  transform:none!important;transition:none;background:transparent;
+  min-height:0;max-height:none;aspect-ratio:16/9!important;
+  object-fit:cover!important;transform:none!important;transition:none;
 }
+.natural-photo-sample img[src*="kilimanjaro-elephant-scene"]{object-position:50% 30%}
+.natural-photo-sample img[src*="mount-kenya-region-rhino"]{object-position:50% 58%}
+.natural-photo-sample img[src*="young-gorilla"]{object-position:50% 45%}
+.natural-photo-sample img[src*="safari-roof-guests"]{object-position:50% 55%}
 .natural-photo-sample .scenery-card strong,
 .natural-photo-sample .discovery-shortcut strong{position:static;display:block}
