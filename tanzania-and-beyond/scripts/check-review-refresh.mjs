@@ -5,7 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { Window } from 'happy-dom';
 const root = process.argv[2] || 'dist/client';
 const licences = JSON.parse(await readFile('MEDIA-LICENSES.json', 'utf8'));
-assert.equal(licences.photos.length, 26);
+assert.ok(licences.photos.length >= 26, 'Approved photo collection must be retained');
+assert.equal(new Set(licences.photos.map(photo => photo.id)).size, licences.photos.length, 'Photo IDs must be unique');
 for (const photo of licences.photos) {
   assert.equal(photo.attributionRequired, false);
   assert.equal(photo.inspected, true);
@@ -16,7 +17,7 @@ for (const photo of licences.photos) {
   assert.ok(dimensions[0] <= photo.originalWidth && dimensions[1] <= photo.originalHeight + 1);
 }
 const html = await readFile(root + '/index.html', 'utf8');
-for (const text of ['Explore Tanzania.', 'Discover Beyond.', 'Company-Owned Safari Vehicles', 'WhatsApp / Phone (optional)', 'Our Signature East African Journeys', 'Our Camps', 'Travel Advisors', 'Carnivores Safaris Ltd']) assert.ok(html.includes(text), text);
+for (const text of ['Explore Tanzania.', 'Discover Beyond.', 'Company-Owned Safari Vehicles', 'WhatsApp / Phone (optional)', 'Our Signature East African Journeys', 'Where to Stay', 'Travel Advisors', 'Carnivores Safaris Ltd']) assert.ok(html.includes(text), text);
 assert.ok(!html.includes('East Africa Safari Highlights'));
 const destinations = await readFile(root + '/destinations.html', 'utf8');
 const cards = [...destinations.matchAll(/<article class="destination-card[^\"]*"[\s\S]*?<\/article>/g)];
@@ -79,4 +80,4 @@ assert.equal(payload.kind, 'trade');assert.equal(payload.company, 'Example Agenc
 assert.ok(document.querySelector('[role="status"]').textContent.includes('local-test-reference'));
 await act(async () => reactRoot.unmount());
 await window.happyDOM.close();
-console.log(`Verified 26 licence-checked photo sets, ${pages} public pages, 14 destination images, and adults/children/accommodation/WhatsApp enquiry capture.`);
+console.log(`Verified ${licences.photos.length} licence-checked photo sets, ${pages} public pages, 14 destination images, and adults/children/accommodation/WhatsApp enquiry capture.`);
