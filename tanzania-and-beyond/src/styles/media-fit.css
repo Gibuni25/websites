@@ -29,3 +29,19 @@ img.itinerary-image,img.company-photo {
 .page-backdrop-image,.travel-airport-image{object-fit:cover!important}
 @media(max-width:800px){.fleet-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.fleet-photo-grid{grid-template-columns:1fr}.scenery-card{height:auto}}
+
+/* Homepage sample: the image itself sets its height. No forced frame, crop,
+   letterboxing or enlargement to fill a box. Other sections are unchanged. */
+.natural-photo-sample .scenery-grid,
+.natural-photo-sample .discovery-shortcuts{align-items:start}
+.natural-photo-sample .scenery-card,
+.natural-photo-sample .discovery-shortcut{height:auto;min-height:0;display:block}
+.natural-photo-sample .scenery-card img,
+.natural-photo-sample .discovery-shortcut img{
+  display:block;position:static;width:100%;max-width:100%;height:auto!important;
+  min-height:0;max-height:none;aspect-ratio:auto!important;
+  object-fit:contain!important;object-position:center!important;
+  transform:none!important;transition:none;background:transparent;
+}
+.natural-photo-sample .scenery-card strong,
+.natural-photo-sample .discovery-shortcut strong{position:static;display:block}
