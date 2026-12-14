@@ -24,5 +24,7 @@ for (const file of files) {
   assert.ok(Number(dimensions) >= (file.includes('crowned-crane') ? 1080 : 1600), file);
 }
 const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'json', root + '/media/free-safari-film.mp4'], { encoding: 'utf8' }));
-assert.equal(probe.streams[0].width, 1920); assert.equal(probe.streams[0].height, 1080);
-console.log(`Verified ${checked} local media references, 19 supplied photos at 1600px and one at its native 1080px width, responsive alternatives and Full HD video.`);
+assert.equal(probe.streams[0].width, 3840); assert.equal(probe.streams[0].height, 2160);
+const mobileProbe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'json', root + '/media/free-safari-film-mobile.mp4'], { encoding: 'utf8' }));
+assert.equal(mobileProbe.streams[0].width, 1920); assert.equal(mobileProbe.streams[0].height, 1080);
+console.log(`Verified ${checked} local media references, 19 supplied photos at 1600px and one at its native 1080px width, responsive alternatives, native 4K desktop and Full HD mobile video.`);

@@ -13,8 +13,8 @@ import { stockPhoto, stockDestinations } from '../stock-media';
 const discoverySections = [
   { href: '/destinations', key: 'destinations', image: 'serengeti-camp-aerial.webp' },
   { href: '/stays', key: 'stays', image: 'safari-tent-interior.webp' },
-  { href: '/activities', key: 'activities', image: 'fleet-zebras.webp' },
-  { href: '/travel-info', key: 'travel', image: 'camp-river-landscape.webp' },
+  { href: '/activities', key: 'activities', image: 'free-safari-roof-guests-1600.webp' },
+  { href: '/travel-info', key: 'travel', image: 'free-zanzibar-airport-1600.webp' },
 ] as const;
 const featuredPlaces = iconicDestinationIds;
 const countryOrder = Object.keys(countries) as Country[];
@@ -22,7 +22,7 @@ const countryOrder = Object.keys(countries) as Country[];
 function DiscoverShortcuts({ language }: { language: Language }) {
   const copy = discoverCopy[language];
   return <div className="discovery-shortcuts">{discoverySections.map(item => <a key={item.href} href={item.href} className="discovery-shortcut">
-    <img src={'/media/' + item.image} width="640" height="450" alt="" loading="lazy" />
+    <img src={'/media/' + item.image} width="640" height="450" alt={item.key === 'activities' ? 'Full safari vehicle with guests viewing wildlife through the raised roof' : item.key === 'travel' ? 'Abeid Amani Karume International Airport, Zanzibar, Tanzania' : ''} loading="lazy" />
     <strong>{copy[item.key]}</strong>
   </a>)}</div>;
 }

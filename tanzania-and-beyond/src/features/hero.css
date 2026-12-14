@@ -1,7 +1,7 @@
 .hero-video {
   opacity: 0;
   pointer-events: none;
-  filter: brightness(.92);
+  filter: none;
   transition: opacity .35s ease;
 }
 

@@ -9,7 +9,7 @@ export const activityPhotos: Record<string, Photo> = {
   'stone-town': stockPhoto('stone-town-walk'), 'spice-farms': stockPhoto('fresh-nutmeg'),
   snorkelling: stockPhoto('zanzibar-snorkelling'), jozani: stockPhoto('jozani-colobus'),
   primates: stockPhoto('young-gorilla'),
-  'game-drives': stockPhoto('guided-game-drive'),
+  'game-drives': stockPhoto('safari-roof-guests'),
   migration: photo('migration-herds', 'Large wildebeest herds gathering along a river', 'Grandes manadas de ñus junto a un río'),
   photography: stockPhoto('cheetah-family-kenya'),
   birding: photo('crowned-crane', 'Crowned crane in green grass', 'Grulla coronada entre la hierba'),

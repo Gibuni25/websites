@@ -1,4 +1,3 @@
-// Selected attribution-optional photos; provenance is also included in MEDIA-LICENSES.json.
 export const stockMedia = [
   {
     "id": "lioness-cub",
@@ -491,6 +490,63 @@ export const stockMedia = [
     "file": "free-ngorongoro-rhino-1600.webp",
     "smallFile": "free-ngorongoro-rhino-800.webp",
     "fullFile": "free-ngorongoro-rhino-original.webp",
+    "inspected": true
+  },
+  {
+    "id": "kilimanjaro-elephant-scene",
+    "sourceId": 26924191,
+    "provider": "Pexels",
+    "author": "Kévin et Laurianne Langlais",
+    "sourcePage": "https://www.pexels.com/photo/elephant-family-on-savannah-26924191/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "attributionRequired": false,
+    "originalWidth": 5099,
+    "originalHeight": 3399,
+    "location": "Kilimanjaro backdrop; viewpoint not independently geolocated",
+    "locationEvidence": "A herd of African elephants walking on savannah with Mount Kilimanjaro in the background.",
+    "description": "A herd of African elephants walking on savannah with Mount Kilimanjaro in the background.",
+    "recommendedUse": "Homepage wildlife-led Kilimanjaro scene; do not claim taken inside Kilimanjaro National Park",
+    "file": "free-kilimanjaro-elephant-scene-1600.webp",
+    "smallFile": "free-kilimanjaro-elephant-scene-800.webp",
+    "fullFile": "free-kilimanjaro-elephant-scene-original.webp",
+    "inspected": true
+  },
+  {
+    "id": "mount-kenya-region-rhino",
+    "sourceId": 7189247,
+    "provider": "Pexels",
+    "author": "Nirav Shah",
+    "sourcePage": "https://www.pexels.com/photo/a-rhinoceros-on-brown-grass-7189247/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "attributionRequired": false,
+    "originalWidth": 2862,
+    "originalHeight": 1829,
+    "location": "Nanyuki, Kenya, per publisher caption",
+    "locationEvidence": "A solitary rhinoceros grazing in the vast savanna of Nanyuki, Kenya. A glimpse of African wildlife.",
+    "description": "A solitary rhinoceros grazing in the vast savanna of Nanyuki, Kenya. A glimpse of African wildlife.",
+    "recommendedUse": "Mount Kenya REGION wildlife; mountain peak is not shown",
+    "file": "free-mount-kenya-region-rhino-1600.webp",
+    "smallFile": "free-mount-kenya-region-rhino-800.webp",
+    "fullFile": "free-mount-kenya-region-rhino-original.webp",
+    "inspected": true
+  },
+  {
+    "id": "safari-roof-guests",
+    "sourceId": 35725716,
+    "provider": "Pexels",
+    "author": "Ramy Photographer",
+    "sourcePage": "https://www.pexels.com/photo/safari-tourists-in-green-jeep-exploring-african-savanna-35725716/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "attributionRequired": false,
+    "originalWidth": 5760,
+    "originalHeight": 3840,
+    "location": "African safari; precise location not independently verified",
+    "locationEvidence": "Tourists on a wildlife safari in a green jeep, exploring the vast African savanna under a clear sky.",
+    "description": "Tourists on a wildlife safari in a green jeep, exploring the vast African savanna under a clear sky.",
+    "recommendedUse": "Illustrative guided safari: full vehicle, guests at raised roof, wildlife behind; not claimed to be company vehicle or guests",
+    "file": "free-safari-roof-guests-1600.webp",
+    "smallFile": "free-safari-roof-guests-800.webp",
+    "fullFile": "free-safari-roof-guests-original.webp",
     "inspected": true
   }
 ];

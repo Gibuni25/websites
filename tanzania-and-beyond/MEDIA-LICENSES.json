@@ -492,20 +492,79 @@
       "smallFile": "free-ngorongoro-rhino-800.webp",
       "fullFile": "free-ngorongoro-rhino-original.webp",
       "inspected": true
+    },
+    {
+      "id": "kilimanjaro-elephant-scene",
+      "sourceId": 26924191,
+      "provider": "Pexels",
+      "author": "Kévin et Laurianne Langlais",
+      "sourcePage": "https://www.pexels.com/photo/elephant-family-on-savannah-26924191/",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "attributionRequired": false,
+      "originalWidth": 5099,
+      "originalHeight": 3399,
+      "location": "Kilimanjaro backdrop; viewpoint not independently geolocated",
+      "locationEvidence": "A herd of African elephants walking on savannah with Mount Kilimanjaro in the background.",
+      "description": "A herd of African elephants walking on savannah with Mount Kilimanjaro in the background.",
+      "recommendedUse": "Homepage wildlife-led Kilimanjaro scene; do not claim taken inside Kilimanjaro National Park",
+      "file": "free-kilimanjaro-elephant-scene-1600.webp",
+      "smallFile": "free-kilimanjaro-elephant-scene-800.webp",
+      "fullFile": "free-kilimanjaro-elephant-scene-original.webp",
+      "inspected": true
+    },
+    {
+      "id": "mount-kenya-region-rhino",
+      "sourceId": 7189247,
+      "provider": "Pexels",
+      "author": "Nirav Shah",
+      "sourcePage": "https://www.pexels.com/photo/a-rhinoceros-on-brown-grass-7189247/",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "attributionRequired": false,
+      "originalWidth": 2862,
+      "originalHeight": 1829,
+      "location": "Nanyuki, Kenya, per publisher caption",
+      "locationEvidence": "A solitary rhinoceros grazing in the vast savanna of Nanyuki, Kenya. A glimpse of African wildlife.",
+      "description": "A solitary rhinoceros grazing in the vast savanna of Nanyuki, Kenya. A glimpse of African wildlife.",
+      "recommendedUse": "Mount Kenya REGION wildlife; mountain peak is not shown",
+      "file": "free-mount-kenya-region-rhino-1600.webp",
+      "smallFile": "free-mount-kenya-region-rhino-800.webp",
+      "fullFile": "free-mount-kenya-region-rhino-original.webp",
+      "inspected": true
+    },
+    {
+      "id": "safari-roof-guests",
+      "sourceId": 35725716,
+      "provider": "Pexels",
+      "author": "Ramy Photographer",
+      "sourcePage": "https://www.pexels.com/photo/safari-tourists-in-green-jeep-exploring-african-savanna-35725716/",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "attributionRequired": false,
+      "originalWidth": 5760,
+      "originalHeight": 3840,
+      "location": "African safari; precise location not independently verified",
+      "locationEvidence": "Tourists on a wildlife safari in a green jeep, exploring the vast African savanna under a clear sky.",
+      "description": "Tourists on a wildlife safari in a green jeep, exploring the vast African savanna under a clear sky.",
+      "recommendedUse": "Illustrative guided safari: full vehicle, guests at raised roof, wildlife behind; not claimed to be company vehicle or guests",
+      "file": "free-safari-roof-guests-1600.webp",
+      "smallFile": "free-safari-roof-guests-800.webp",
+      "fullFile": "free-safari-roof-guests-original.webp",
+      "inspected": true
     }
   ],
   "video": {
-    "checked_on": "2026-11-25",
+    "checked_on": "2026-12-14",
     "film": {
       "file": "free-safari-film.mp4",
       "poster": "free-safari-film-poster.webp",
-      "width": 1920,
-      "height": 1080,
-      "duration": 25,
+      "width": 3840,
+      "height": 2160,
+      "duration": 18,
       "audio": false,
       "upscaled": false,
-      "four_k": false,
-      "note": "Three genuine wildlife clips: elephant families in Kenya/Uganda and wild giraffe in Nairobi National Park. Giraffe original is4K; mixedfilmoutput intentionallyFullHD to avoidupscaling lower-res sources."
+      "four_k": true,
+      "note": "Native 4K giraffe footage from Nairobi National Park, encoded without upscaling. Desktop 3840x2160; mobile 1920x1080. This replaces the previous mixed Full-HD montage.",
+      "mobile_width": 1920,
+      "mobile_height": 1080
     },
     "sources": [
       {
@@ -529,7 +588,8 @@
         "used_segment_seconds": [
           1,
           10
-        ]
+        ],
+        "used_in_current_film": false
       },
       {
         "id": "30389544",
@@ -552,7 +612,8 @@
         "used_segment_seconds": [
           0,
           7
-        ]
+        ],
+        "used_in_current_film": true
       },
       {
         "id": "31223127",
@@ -575,12 +636,43 @@
         "used_segment_seconds": [
           20,
           29
-        ]
+        ],
+        "used_in_current_film": false
       }
     ],
     "activity_gaps": {
       "canoeing_lake_manyara": "No verified attribution-free actual Lake Manyara canoeing photo found. Zanzibar kayak photo19357947 is geographically inappropriate and not used.",
       "canopy_walk_lake_manyara": "No verified attribution-free actual Lake Manyara canopy-walk photograph found. Do not use elephant/landscape as activity depiction."
     }
+  },
+  "companyFleetDecember2026": {
+    "sourceFolder": "https://drive.google.com/drive/folders/18mUYl3jT1TW0-hQQLmHLLCvOuy_-IBuv",
+    "providedBy": "User, for company website use",
+    "files": [
+      {
+        "originalName": "IMG_8170.jpg",
+        "driveFileId": "1fXYpDMP51YUvwLUWJQ24y4BZXkRpCUpF"
+      },
+      {
+        "originalName": "IMG_8297.jpg",
+        "driveFileId": "1niF_QavvFK6AsgUcf4cfDio_Cbh_HWs7"
+      },
+      {
+        "originalName": "IMG_8135.jpg",
+        "driveFileId": "1btV4r6GRN3tTyTLZjMAeJ2G2d5_Z5XDT"
+      },
+      {
+        "originalName": "IMG_8022.jpg",
+        "driveFileId": "1c_qtshkwWqDe08VTZfLK4goUgwnc7fsV"
+      },
+      {
+        "originalName": "IMG_8196.jpg",
+        "driveFileId": "1WoT_vBnnQ9agLSnw5zsuzHxV6nXZI5mc"
+      },
+      {
+        "originalName": "IMG_8263.jpg",
+        "driveFileId": "1aWjm-eIWo7o5aWIUyEZAupPbg6LMgYFk"
+      }
+    ]
   }
 }
