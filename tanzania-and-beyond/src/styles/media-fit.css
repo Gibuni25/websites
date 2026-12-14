@@ -1,17 +1,47 @@
-/* Content photographs retain the full frame inside consistent card dimensions.
-   Decorative hero/video and page backdrops remain immersive backgrounds. */
+/* Uniform landscape photo frames. Cover crops proportionally; never stretch or
+   apply hover enlargement. Logos and portraits keep their own aspect ratios. */
 :is(.card-image,.stay-photo,.destination-photo,.destination-detail-photo,.detail-image,.activity-gallery-grid,.camp-gallery-grid,.reason-photo-card,.summit-shore-card,.signature-extension,.home-ape-highlight,.home-ape-photo,.discovery-shortcut,.journey-image) img,
 img.itinerary-image,img.company-photo {
-  object-fit:contain!important;object-position:center!important;transform:none!important;background:#e9e5db;
+  object-fit:cover!important;transform:none!important;
 }
-:is(.card-image,.stay-photo,.destination-photo,.home-ape-photo,.journey-image){background:#e9e5db}
-.scenery-card{height:auto;display:grid;grid-template-rows:auto auto;align-items:stretch;background:#e9e5db}
-.scenery-card img{position:static;z-index:auto;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;object-position:center;background:#e9e5db}
+:is(.card-image,.stay-photo,.destination-photo,.discovery-shortcut,.camp-gallery-grid,.signature-extension,.summit-shore-card,.reason-photo-card) img{
+  aspect-ratio:3/2;
+}
+/* Keep the full vehicle and raised roof within a shallow, consistent crop. */
+.discovery-shortcut img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-position:center}
+.discovery-shortcut img[src*="safari-roof-guests"]{object-position:50% 55%}
+.discovery-shortcut img[src*="zanzibar-airport"]{object-position:50% 57%}
+.scenery-card{height:auto;display:grid;grid-template-rows:auto auto;align-items:stretch;background:#283521}
+.scenery-card img{position:static;z-index:auto;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;transform:none}
+.scenery-card img[src*="kilimanjaro-elephant-scene"]{object-position:50% 45%}
+.scenery-card img[src*="mount-kenya-region-rhino"]{object-position:50% 58%}
+.scenery-card img[src*="young-gorilla"]{object-position:50% 45%}
 .scenery-card::after{display:none}
 .scenery-card strong{background:#283521;display:block}
+/* A fixed photo ratio avoids stretching the image to match long descriptions. */
+.iconic-destination-grid .destination-photo{min-height:0;aspect-ratio:3/2;align-self:start}
 .fleet-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
-.fleet-photo-grid a{display:flex;align-items:center;background:#e9e5db;border-radius:8px;overflow:hidden}
-.fleet-photo-grid img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;transform:none}
+.fleet-photo-grid a{display:block;border-radius:8px;overflow:hidden}
+.fleet-photo-grid img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;transform:none}
+.company-photo-wide{aspect-ratio:3/2;height:auto!important;max-height:none!important;object-position:center}
+/* Full-photo gallery links retain their natural image proportions. */
+.activity-gallery-grid img{height:auto;aspect-ratio:auto;object-fit:contain!important}
+.page-backdrop-image,.travel-airport-image{object-fit:cover!important}
 @media(max-width:800px){.fleet-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.fleet-photo-grid{grid-template-columns:1fr}.scenery-card{height:auto}}
-.page-backdrop-image,.travel-airport-image{object-fit:contain!important;object-position:center!important;background:#26351d}
+
+/* Homepage sample: the image itself sets its height. No forced frame, crop,
+   letterboxing or enlargement to fill a box. Other sections are unchanged. */
+.natural-photo-sample .scenery-grid,
+.natural-photo-sample .discovery-shortcuts{align-items:start}
+.natural-photo-sample .scenery-card,
+.natural-photo-sample .discovery-shortcut{height:auto;min-height:0;display:block}
+.natural-photo-sample .scenery-card img,
+.natural-photo-sample .discovery-shortcut img{
+  display:block;position:static;width:100%;max-width:100%;height:auto!important;
+  min-height:0;max-height:none;aspect-ratio:auto!important;
+  object-fit:contain!important;object-position:center!important;
+  transform:none!important;transition:none;background:transparent;
+}
+.natural-photo-sample .scenery-card strong,
+.natural-photo-sample .discovery-shortcut strong{position:static;display:block}

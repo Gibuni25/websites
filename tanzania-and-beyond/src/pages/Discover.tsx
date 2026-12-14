@@ -11,28 +11,34 @@ import { activityPhotos, mediaSources, safariGallery } from '../supplied-media';
 import { stockPhoto, stockDestinations } from '../stock-media';
 
 const discoverySections = [
-  { href: '/destinations', key: 'destinations', image: 'serengeti-camp-aerial.webp' },
-  { href: '/stays', key: 'stays', image: 'safari-tent-interior.webp' },
-  { href: '/activities', key: 'activities', image: 'free-safari-roof-guests-1600.webp' },
-  { href: '/travel-info', key: 'travel', image: 'free-zanzibar-airport-1600.webp' },
+  { href: '/destinations', key: 'destinations', image: 'serengeti-camp-aerial.webp', width: 1350, height: 760 },
+  { href: '/stays', key: 'stays', image: 'safari-tent-interior.webp', width: 1200, height: 800 },
+  { href: '/activities', key: 'activities', image: 'free-safari-roof-guests-1600.webp', width: 1600, height: 1067 },
+  { href: '/travel-info', key: 'travel', image: 'free-zanzibar-airport-1600.webp', width: 1600, height: 1067 },
 ] as const;
 const featuredPlaces = iconicDestinationIds;
 const countryOrder = Object.keys(countries) as Country[];
 
-function DiscoverShortcuts({ language }: { language: Language }) {
+function DiscoverShortcuts({ language, naturalPhotos = false }: { language: Language; naturalPhotos?: boolean }) {
   const copy = discoverCopy[language];
-  return <div className="discovery-shortcuts">{discoverySections.map(item => <a key={item.href} href={item.href} className="discovery-shortcut">
-    <img src={'/media/' + item.image} width="640" height="450" alt={item.key === 'activities' ? 'Full safari vehicle with guests viewing wildlife through the raised roof' : item.key === 'travel' ? 'Abeid Amani Karume International Airport, Zanzibar, Tanzania' : ''} loading="lazy" />
-    <strong>{copy[item.key]}</strong>
-  </a>)}</div>;
+  return <div className="discovery-shortcuts">{discoverySections.map(item => {
+    const photo = naturalPhotos && item.key === 'destinations'
+      ? { image: 'free-elephant-family-1600.webp', width: 1600, height: 1071 }
+      : item;
+    return <a key={item.href} href={item.href} className="discovery-shortcut">
+      <img src={'/media/' + photo.image} width={photo.width} height={photo.height}
+        alt={item.key === 'activities' ? 'Full safari vehicle with guests viewing wildlife through the raised roof' : item.key === 'travel' ? 'Abeid Amani Karume International Airport, Zanzibar, Tanzania' : ''} loading="lazy" />
+      <strong>{copy[item.key]}</strong>
+    </a>;
+  })}</div>;
 }
 
 export function ExplorePreview({ language }: { language: Language }) {
   const copy = discoverCopy[language];
-  return <section className="discover-preview">
+  return <section className="discover-preview natural-photo-sample">
     <div className="container page-space">
       <div className="page-intro"><h2>{copy.discover}</h2><p>{copy.discoverIntro}</p></div>
-      <DiscoverShortcuts language={language} />
+      <DiscoverShortcuts language={language} naturalPhotos />
     </div>
   </section>;
 }
