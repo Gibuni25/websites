@@ -26,17 +26,16 @@ function replaceMeta(html, pattern, key, value) {
 }
 
 try {
-  const [{ App, routeMap }, { site }] = await Promise.all([
+  const [{ App, routeMap, resolvePage }, { site }] = await Promise.all([
     server.ssrLoadModule('/src/main.jsx'),
     server.ssrLoadModule('/src/data.jsx'),
   ]);
   const template = await readFile(path.join(outputDirectory, 'index.html'), 'utf8');
-  const paths = [...new Set([...Object.keys(routeMap), ...Object.keys(site.destinationPages ?? {})])];
+  const paths = [...new Set([...Object.keys(routeMap), ...Object.keys(site.destinationPages ?? {}), ...Object.keys(site.storyPages ?? {})])];
 
   for (const pathname of paths) {
     const normalizedPath = pathname.replace(/\/$/, '') || '/';
-    const pageKey = routeMap[normalizedPath] ?? 'destination';
-    const page = site.destinationPages?.[normalizedPath] ?? site.pages[pageKey];
+    const { pageKey, page } = resolvePage(normalizedPath);
     const title = pageKey === 'home' ? site.title : `${page?.title ?? 'Page not found'} | ${site.name}`;
     const description = page?.lede ?? site.description;
     const canonical = `${site.domain}${normalizedPath === '/' ? '/' : `${normalizedPath}/`}`;

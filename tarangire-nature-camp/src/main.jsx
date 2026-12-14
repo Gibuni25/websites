@@ -8,39 +8,91 @@ import './styles.css';
 const Arrow = ({ diagonal = false }) => <svg aria-hidden="true" viewBox="0 0 20 20" className="arrow-icon">{diagonal ? <path d="M5 15 15 5M6 5h9v9" /> : <path d="M3 10h13m-5-5 5 5-5 5" />}</svg>;
 const image = (src, alt, props = {}) => <img src={src} alt={alt} {...props} />;
 
+const pageImageRoutes = ['/properties', '/experiences', '/dining', '/gallery', '/blog', '/plan-your-trip', '/contact', '/camp-information', '/faqs', '/about', '/conservation', '/destinations', '/special-offers', '/travel-trade', ...Object.keys(site.storyPages ?? {}), ...site.destinations.map(([, href]) => href)];
+const imageIdentity = (src) => src.replace(/-(?:hd|medium)\.webp(?:\?.*)?$/, '');
+const pagePhotos = [...new Map([...site.gallery.images, ...(site.heroImages ?? [])].map((src) => [imageIdentity(src), src.replace('-medium.webp', '-hd.webp')])).values()];
+const homepagePhotos = [...new Map([...pagePhotos, ...(site.heroImages ?? [])].map((src) => [imageIdentity(src), src])).values()];
+const pagePhoto = (pathname) => {
+  const index = pageImageRoutes.indexOf(pathname);
+  return index < 0 ? site.heroImage : pagePhotos[index % pagePhotos.length] ?? site.heroImage;
+};
+const storyPathByTitle = Object.fromEntries(Object.entries(site.storyPages ?? {}).map(([pathname, story]) => [story.title, pathname]));
+
 function Brand({ light = false }) {
-  return <a className={`brand${light ? ' brand--light' : ''}`} href="/" aria-label={`${site.name} home`}><span className="brand-mark" aria-hidden="true"><span>{site.brandMark}</span></span><span className="brand-wordmark">{site.brand}<span>{site.brandLine}</span></span></a>;
+  return <a className={`brand brand--tarangire${light ? ' brand--light' : ''}`} href="/" aria-label={`${site.name} home`}>
+    <img className="brand-logo--tarangire" src="/tarangire-nature-camp-logo.png" alt="" />
+    <svg className="brand-emblem brand-emblem--tarangire" aria-hidden="true" viewBox="0 0 180 62" fill="currentColor">
+      <g fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 49c9-8 13-17 12-27m-1 15-9-9m10 3 8-10m-8 10 10 1M14 22c4-1 7-3 10-7 3 4 7 6 12 7-3 7-7 10-12 10s-9-3-10-10Z" />
+        <path d="M168 50c-8-8-11-17-10-27m1 15 8-9m-9 3-7-9m7 9-9 1m20-11c-4-1-7-3-10-7-3 4-7 6-11 7 2 7 6 10 11 10s8-3 10-10Z" />
+        <path d="M47 31c11-10 25-17 42-23 18 6 32 13 44 23l-4 3c-12-8-25-14-40-19-15 5-29 11-40 19l-2-3Z" />
+        <path d="M55 32c10 5 21 8 34 8s24-3 35-8v15H55V32Z" />
+        <path d="M55 32c11 5 22 7 34 7s24-2 35-7M62 36v18m54-18v18M55 48h69M50 54h79m-71-1 5 4h53l5-4" />
+        <path d="M66 37h13v10H66zm25 0h13v17H91zm25 0h13v10h-13z" />
+        <path d="M72 37v10m25-10v17m25-17v10M86 54v4m8-4v4" />
+        <path d="M7 58h166M39 58l4-7 3 7m87 0 4-7 3 7M19 58l3-5 2 5m133 0 3-5 2 5" />
+      </g>
+    </svg>
+    <span className="brand-wordmark">{site.brand}<span>{site.brandLine}</span></span>
+  </a>;
 }
 
 function Header({ pathname }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const closeOnEscape = (event) => event.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    const updateScrollState = () => setScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('scroll', updateScrollState);
+    };
   }, []);
-  return <header className="site-header"><div className="header-inner"><Brand /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => label === 'Destinations' ? <details className="nav-dropdown" key={label}><summary aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</summary><div className="nav-dropdown-menu"><a href={href} onClick={() => setOpen(false)}>All Destinations</a>{site.destinations.map(([name, destinationHref]) => <a key={name} href={destinationHref} onClick={() => setOpen(false)}>{name}</a>)}</div></details> : <a key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/contact" onClick={() => setOpen(false)}>Plan Your Safari <Arrow /></a></nav></div></header>;
+  const overlay = true;
+  return <header className={`site-header${overlay ? ' site-header--overlay' : ''}${overlay && scrolled ? ' site-header--scrolled' : ''}`}><div className="header-inner"><Brand /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => label === 'Destinations' ? <details className="nav-dropdown" key={label}><summary aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</summary><div className="nav-dropdown-menu"><a href={href} onClick={() => setOpen(false)}>All Destinations</a>{site.destinations.map(([name, destinationHref]) => <a key={name} href={destinationHref} onClick={() => setOpen(false)}>{name}</a>)}</div></details> : <a key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/plan-your-trip" onClick={() => setOpen(false)}>Check Availability <Arrow /></a></nav></div></header>;
 }
 
 function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false }) {
+  const sampleStyle = !compact;
+  const heroPhotos = sampleStyle ? homepagePhotos : [photo];
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [photosPaused, setPhotosPaused] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    if (compact || photosPaused || heroPhotos.length < 2) return undefined;
+    const timer = window.setInterval(() => setPhotoIndex((index) => (index + 1) % heroPhotos.length), 8000);
+    return () => window.clearInterval(timer);
+  }, [compact, heroPhotos.length, photosPaused]);
+  const currentPhoto = heroPhotos[photoIndex % heroPhotos.length] ?? photo;
   const feature = site.home.stats[0];
-  return <section className={`hero${compact ? ' hero--compact' : ' hero--home'}`} style={{ '--hero-image': `url("${photo}")` }}>
+  return <section className={`hero${compact ? ' hero--compact' : ' hero--home'}${sampleStyle ? ' hero--sample' : ''}`}>
+    <div key={currentPhoto} className="hero-photo" aria-hidden="true" style={{ backgroundImage: `url("${currentPhoto}")` }} />
     <div className="hero-shade" />
-    <div className="hero-layout content-width">
-      <div className="hero-copy">
+    <div className={`hero-layout content-width${sampleStyle ? ' hero-layout--sample' : ''}`}>
+      <div className={`hero-copy${sampleStyle ? ' hero-copy--sample' : ''}`}>
         <span className="eyebrow eyebrow--light">{eyebrow}</span>
         <h1 id="page-title" className="hero-title">{title}</h1>
+        {sampleStyle && <span className="hero-title-rule" aria-hidden="true" />}
         {lede && <p>{lede}</p>}
-        <div className="hero-actions"><a href="/contact" className="button button--gold">Plan Your Safari <Arrow /></a>{!compact && <a href="/properties" className="hero-text-button">Explore the Camp <Arrow /></a>}</div>
+        <div className="hero-actions">{sampleStyle ? <><a href="/properties" className="button button--gold">Explore the Camp <Arrow /></a><a href="/contact" className="button button--outline">Plan Your Safari <Arrow /></a></> : <><a href="/contact" className="button button--gold">Plan Your Safari <Arrow /></a>{!compact && <a href="/properties" className="hero-text-button">Explore the Camp <Arrow /></a>}</>}</div>
       </div>
-      {!compact && <aside className="hero-feature" aria-label={`${feature[0]} ${feature[1]}`}>
+      {!compact && !sampleStyle && <aside className="hero-feature" aria-label={`${feature[0]} ${feature[1]}`}>
         <span className="hero-feature-label">{site.name}</span>
         <strong>{feature[0]}</strong>
         <span>{feature[1]}</span>
         <span className="hero-feature-location">{site.location}</span>
       </aside>}
     </div>
-    {!compact && <span className="hero-caption">{site.location}</span>}
+    {sampleStyle && <a className="hero-scroll hero-scroll--sample" href="#main-content"><svg aria-hidden="true" viewBox="0 0 24 36"><rect x="4" y="2" width="16" height="27" rx="8" /><path d="M12 8v6" /></svg><span>Scroll to Discover</span></a>}
+    {sampleStyle && heroPhotos.length > 1 && <div className="hero-carousel-controls" role="group" aria-label="Homepage photo controls">
+      <button type="button" className="hero-carousel-arrow" aria-label="Show previous photo" onClick={() => setPhotoIndex((index) => (index - 1 + heroPhotos.length) % heroPhotos.length)}><Arrow diagonal /></button>
+      <span aria-hidden="true">{String(photoIndex + 1).padStart(2, '0')} / {String(heroPhotos.length).padStart(2, '0')}</span>
+      <button type="button" className="hero-carousel-arrow" aria-label={photosPaused ? 'Play automatic photo rotation' : 'Pause automatic photo rotation'} onClick={() => setPhotosPaused((paused) => !paused)}>{photosPaused ? <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4l9 6-9 6z" /></svg> : <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10m6-10v10" /></svg>}</button>
+      <button type="button" className="hero-carousel-arrow" aria-label="Show next photo" onClick={() => setPhotoIndex((index) => (index + 1) % heroPhotos.length)}><Arrow /></button>
+    </div>}
+    {!compact && !sampleStyle && <span className="hero-caption">{site.location}</span>}
   </section>;
 }
 
@@ -68,7 +120,7 @@ function Footer() {
         <div>
           <span className="footer-label">Discover</span>
           <a href="/blog">Travel Journal</a><a href="/plan-your-trip">Plan Your Trip</a>
-          <a href="/camp-information">Camp Information</a><a href="/destinations">Destinations</a>
+          <a href="/camp-information">Camp Information</a><a href="/dining">Dining</a><a href="/destinations">Destinations</a>
           {site.destinations.map(([name, href]) => <a className="footer-sub-link" href={href} key={name}>{name}</a>)}
           <a href="/faqs">FAQs</a><a href="/about">About Us</a><a href="/conservation">Conservation</a>
         </div>
@@ -77,7 +129,7 @@ function Footer() {
           <a href={site.footer.parentUrl}>{site.footer.parentLabel} <Arrow diagonal /></a>
           <a href={site.footer.collectionUrl}>{site.footer.collectionLabel} <Arrow diagonal /></a>
           <span className="footer-label footer-label--gap">Contact</span>
-          <a href="/contact">Plan Your Safari</a><a href={`tel:${site.phone}`}>{site.phone}</a>
+          <a href="/contact">Plan Your Safari</a>
           <a href={site.domain} target="_blank" rel="noreferrer">{site.domain.replace('https://', '')} <Arrow diagonal /></a>
           <span className="footer-label footer-label--gap">Stay Connected</span>
           <p>{site.footer.journalLine}</p>
@@ -104,6 +156,9 @@ function Stats({ entries }) {
 
 function HomePage() {
   const home = site.home;
+  const diningSection = site.pages['camp-information'].sections.find(([eyebrow, title]) => /dining/i.test(`${eyebrow} ${title}`));
+  const storySection = site.pages.about.sections.find(([eyebrow]) => /founder|story/i.test(eyebrow));
+  const offer = site.pages.offers.sections?.[0];
   return <>
     <Hero eyebrow={home.eyebrow} title={home.heading} lede={home.lede} />
     <main className="home-page" id="main-content">
@@ -120,12 +175,18 @@ function HomePage() {
         <div className="content-width feature-row">{home.qualities.map(([title, text]) => <article className="feature-item" key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
       <section className="stay-section section-pad"><div className="content-width"><SectionHeading eyebrow={home.accommodationEyebrow} title={home.accommodationTitle} /><div className="room-grid">{home.rooms.map(([title, capacity, photo]) => <a className="room-card" key={title} href="/camp-information">{image(photo, title, { loading: 'lazy' })}<span className="room-card-copy"><span className="room-capacity">{capacity}</span><strong>{title}</strong></span></a>)}</div></div></section>
+      <section className="home-editorial section-pad"><div className="content-width"><SectionHeading eyebrow="Life at Camp" title="More than a place to stay" /><div className="home-editorial-grid">
+        <article className="home-editorial-card home-editorial-card--dining"><span className="eyebrow">Dining</span><h3>{diningSection?.[1] || 'A Taste of Tanzania'}</h3><p>{diningSection?.[2]?.split('\n')[0] || 'Discover the dining experience at camp.'}</p><a className="underlined-link" href="/dining">Explore dining <Arrow /></a></article>
+        <article className="home-editorial-card"><span className="eyebrow">Our Story</span><h3>{site.pages.about.title}</h3><p>{storySection?.[2]?.split('\n')[0] || site.pages.about.lede}</p><a className="underlined-link" href="/about">Meet the camp <Arrow /></a></article>
+        <article className="home-editorial-card"><span className="eyebrow">Our Impact</span><h3>{site.pages.conservation.title}</h3><p>{site.pages.conservation.lede}</p><a className="underlined-link" href="/conservation">Read our impact story <Arrow /></a></article>
+      </div></div></section>
       <section className="migration-section section-pad"><div className="content-width migration-grid"><div><SectionHeading eyebrow={home.migrationEyebrow} title={home.migrationTitle} lede={home.migrationText} />{home.migrationLink && <a className="underlined-link" href={home.migrationHref}>{home.migrationLink} <Arrow /></a>}</div><div className="season-list">{home.migration.map((season) => { const [label, months, title, description] = season.length === 4 ? season : [null, season[0], season[1], season[2]]; return <article className="season-item" key={months}><span>{label ? `${label} · ${months}` : months}</span><div><h3>{title}</h3><p>{description}</p></div></article>; })}</div></div></section>
-      <section className="experience-section section-pad"><div className="content-width"><SectionHeading eyebrow="Experiences" title={home.experiencesTitle} lede={home.experiencesIntro} /><div className="experience-grid">{home.experiences.map(([title, text], index) => <article className="experience-card" key={title}><span className="experience-index">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p><a href="/experiences">Learn more <Arrow /></a></article>)}</div><a className="underlined-link" href="/experiences">View All Experiences <Arrow /></a></div></section>
+      <section className="experience-section section-pad"><div className="content-width"><SectionHeading eyebrow="Experiences" title={home.experiencesTitle} lede={home.experiencesIntro} /><div className="experience-grid">{home.experiences.map(([title, text], index) => <article className="experience-card" key={title}><span className="experience-index">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p><a href={storyPathByTitle[title] ?? '/experiences'}>Learn more <Arrow /></a></article>)}</div><a className="underlined-link" href="/experiences">View All Experiences <Arrow /></a></div></section>
       <section className="best-time-section section-pad"><div className="content-width"><SectionHeading eyebrow="Best Time to Visit" title={home.bestTimeTitle} /><div className="best-time-grid">{home.seasons.map(([title, months, tag, text]) => <article key={title}><span className="eyebrow">{title}</span><h3>{months}</h3><strong>{tag}</strong><p>{text}</p></article>)}</div></div></section>
       <section className="plan-section section-pad"><div className="content-width"><SectionHeading eyebrow="Before You Go" title="Plan Your Safari" lede={home.planCopy} /><div className="plan-card-grid">{home.planLinks.map(([title, text, url]) => <a className="plan-card" href={url} key={title}><span className="eyebrow">{title}</span><p>{text}</p><span className="plan-link">{title} <Arrow /></span></a>)}</div></div></section>
       <section className="reviews-section section-pad"><div className="content-width"><SectionHeading eyebrow="Guest Reviews" title="Stories from the Wild" lede="Hear from travellers who have experienced the magic firsthand."/><div className="review-grid">{home.reviews.map(([quote, name, country]) => <blockquote key={name}><span aria-label="Five stars">★★★★★</span><p>“{quote}”</p><footer>{name}<small>{country}</small></footer></blockquote>)}</div></div></section>
-      <section className="journal-section section-pad"><div className="content-width"><div className="section-heading section-heading--split"><SectionHeading eyebrow="From the Journal" title="Safari Stories & Travel Guides"/><a className="underlined-link" href="/blog">Read the Journal <Arrow /></a></div><div className="journal-grid">{home.journal.map(([date, title, text]) => <a href="/blog" className="journal-card" key={title}><span>{date}</span><h3>{title}</h3><p>{text}</p><strong>Read more <Arrow /></strong></a>)}</div></div></section>
+      {offer && <section className="offers-preview section-pad"><div className="content-width offers-preview-inner"><div><span className="eyebrow">Seasonal Offers</span><h2 className="serif-heading">{offer[0]}</h2><p>{offer[2]}</p></div><a className="button button--dark" href="/special-offers">Explore current offers <Arrow /></a></div></section>}
+      <section className="journal-section section-pad"><div className="content-width"><div className="section-heading section-heading--split"><SectionHeading eyebrow="From the Journal" title="Safari Stories & Travel Guides"/><a className="underlined-link" href="/blog">Read the Journal <Arrow /></a></div><div className="journal-grid">{home.journal.map(([date, title, text]) => <a href={storyPathByTitle[title] ?? '/blog'} className="journal-card" key={title}><span>{date}</span><h3>{title}</h3><p>{text}</p><strong>Read more <Arrow /></strong></a>)}</div></div></section>
       <section className="closing-section"><div className="content-width closing-inner"><span className="eyebrow eyebrow--light">Begin Your Journey</span><h2 className="serif-heading">{home.closingTitle}</h2><p>{home.closingText}</p><div className="hero-actions"><a href="/contact" className="button button--gold">Enquire Now <Arrow /></a><a href="/properties" className="hero-text-button">Explore the Camp <Arrow /></a></div></div></section>
     </main>
   </>;
@@ -268,15 +329,18 @@ function PlanForm() {
   </div>;
 }
 
-function DetailsPage({ page, pageKey }) {
+function DetailsPage({ page, pageKey, pathname }) {
   const experiences = page.experiences ?? site.home.experiences;
   const showSections = !['gallery', 'blog', 'contact', 'plan-your-trip'].includes(pageKey);
   return (
     <>
-      <Hero compact eyebrow={page.eyebrow} title={page.title} lede={page.lede} photo={pageKey === 'gallery' ? site.gallery.images[0] : site.heroImage} />
+      <Hero compact eyebrow={page.eyebrow} title={page.title} lede={page.lede} photo={page.photo ?? pagePhoto(pathname)} />
       <main id="main-content">
         <nav className="breadcrumbs content-width" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{page.eyebrow || page.title}</span></nav>
         <PageIntro page={page} />
+        {pageKey === 'story' && (page.date || page.readTime) && <div className="content-width story-meta"><span>{page.date}</span><span>{page.readTime}</span></div>}
+        {pageKey === 'properties' && <section className="content-width property-feature"><a className="property-feature-card" href="/properties/tarangire-nature-camp-property">{image(site.heroImage, `${site.name} beside the Tarangire River`, { loading: 'lazy' })}<span><span className="eyebrow">Featured Camp · Tarangire National Park</span><strong>{site.name}</strong><span>{site.pages.properties.lede}</span><span className="underlined-link">Explore the camp <Arrow /></span></span></a></section>}
+        {page.gallery && <section className="content-width gallery-page property-gallery"><div className="gallery-toolbar"><span>Through the Lens</span><span>{page.galleryCount} photographs</span></div><div className="gallery-grid">{site.gallery.images.slice(0, page.galleryCount).map((src, index) => <a key={`${src}-${index}`} href={src} target="_blank" rel="noreferrer" aria-label={`Open camp photograph ${index + 1}`}>{image(src, `${site.name} camp photograph ${index + 1}`, { loading: 'lazy' })}</a>)}</div></section>}
         {pageKey === 'gallery' && (
           <section className="content-width gallery-page">
             <div className="gallery-toolbar"><span>Collection</span><span>{site.gallery.count} photographs</span></div>
@@ -288,42 +352,50 @@ function DetailsPage({ page, pageKey }) {
         {pageKey === 'blog' && (
           <section className="content-width journal-page">
             <span className="eyebrow">Travel Journal</span>
-            <SearchableList label="Stories" pageSize={2} items={site.home.journal.map(([date, title, text]) => ({ date, title, text, searchText: `${date} ${title} ${text}` }))} renderItem={(story) => <article className="journal-card" key={story.title}><span>{story.date}</span><h2>{story.title}</h2><p>{story.text}</p><a href="/contact">Plan a trip inspired by this story <Arrow /></a></article>} />
+            <SearchableList label="Stories" pageSize={2} items={Object.entries(site.storyPages ?? {}).filter(([href]) => href.startsWith('/blog/')).map(([href, story]) => ({ href, date: story.date ?? story.eyebrow, title: story.title, text: story.lede, searchText: `${story.date ?? story.eyebrow} ${story.title} ${story.lede}` }))} renderItem={(story) => <article className="journal-card" key={story.title}><span>{story.date}</span><h2>{story.title}</h2><p>{story.text}</p><a href={story.href}>Read this story <Arrow /></a></article>} />
           </section>
         )}
         {pageKey === 'contact' && (
           <section className="content-width contact-page">
             <div><SectionHeading eyebrow="Enquiry Form" title="Send Us an Enquiry" lede="Tell us about your ideal safari and we'll create a personalised itinerary for you." /><SiteForm /></div>
-            <aside className="contact-details"><h2 className="serif-heading">Contact Details</h2><dl><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd><dt>Phone</dt><dd><a href={`tel:${site.phone}`}>{site.phone}</a></dd><dt>Location</dt><dd>{site.location}</dd><dt>Response Time</dt><dd>We respond within 24 hours</dd></dl><h3>Prefer to Chat?</h3><a href={`https://wa.me/${site.phone.replace(/\D/g, '')}`}>Chat on WhatsApp <Arrow diagonal /></a>{page.quote && <blockquote>“{page.quote}”</blockquote>}</aside>
+            <aside className="contact-details"><h2 className="serif-heading">Contact Details</h2><dl><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd><dt>Location</dt><dd>{site.location}</dd><dt>Response Time</dt><dd>We respond within 24 hours</dd></dl>{page.quote && <blockquote>“{page.quote}”</blockquote>}</aside>
           </section>
         )}
         {pageKey === 'plan-your-trip' && (
           <section className="content-width trip-page">
             <div><SectionHeading eyebrow="Begin Your Journey" title="Plan Your Safari" lede="Answer a few questions and we'll craft a personalised itinerary. We respond within 24 hours." /><PlanForm /></div>
-            <aside className="contact-details"><h2 className="serif-heading">Prefer Another Way?</h2><p>You can also reach us directly.</p><a href="/contact">Contact Page <Arrow /></a><p><a href={`https://wa.me/${site.phone.replace(/\D/g, '')}`}>WhatsApp <Arrow diagonal /></a></p></aside>
+            <aside className="contact-details"><h2 className="serif-heading">Prefer Another Way?</h2><p>You can also reach us directly.</p><a href={`mailto:${site.email}`}>Email our team <Arrow diagonal /></a></aside>
           </section>
         )}
         {showSections && <section className="content-width details-sections">{page.sections?.map(([eyebrow, title, body], index) => <article className="details-section" key={`${eyebrow}-${title}-${index}`}><span className="eyebrow">{eyebrow}</span>{title && <h2 className="serif-heading">{title}</h2>}<div className="details-body">{formatBody(body)}</div></article>)}</section>}
         {page.faqs && (
           <section className="content-width faq-list">{page.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><div>{formatBody(answer)}</div></details>)}<h2 className="serif-heading">Still Have Questions?</h2><h3>We're Happy to Help</h3><p>Our team is available to answer any additional questions about your safari.</p><a className="underlined-link" href="/contact">Contact Us <Arrow /></a></section>
         )}
-        {pageKey === 'experiences' && <section className="content-width experience-detail-list"><SearchableList label="Experiences" pageSize={4} items={experiences.map(([title, text], index) => ({ title, text, index, searchText: `${title} ${text}` }))} renderItem={(experience) => <article key={experience.title}><span className="experience-index">{String(experience.index + 1).padStart(2, '0')} · 1 day</span><h2>{experience.title}</h2><p>{experience.text}</p><a className="underlined-link" href="/plan-your-trip">Ask about this experience <Arrow /></a></article>} /></section>}
+        {pageKey === 'travel-trade' && <section className="content-width trade-enquiry"><SectionHeading eyebrow="Travel Trade" title={page.title} lede={page.lede} /><a className="button button--dark" href={`mailto:${site.email}?subject=${encodeURIComponent(`Travel trade enquiry — ${site.name}`)}`}>Email the Travel Trade Team <Arrow diagonal /></a><p>Confidential tariffs and current terms are handled directly with approved partners.</p></section>}
+        {pageKey === 'experiences' && <section className="content-width experience-detail-list"><p className="experience-note">Experience timing, age requirements, costs, permits and availability vary. Please confirm details with our team before travel.</p><SearchableList label="Experiences" pageSize={4} items={experiences.map(([title, text], index) => ({ title, text, index, href: storyPathByTitle[title], searchText: `${title} ${text}` }))} renderItem={(experience) => <article key={experience.title}><span className="experience-index">{String(experience.index + 1).padStart(2, '0')} · Experience</span><h2>{experience.title}</h2><p>{experience.text}</p><a className="underlined-link" href={experience.href ?? '/plan-your-trip'}>{experience.href ? 'Discover this experience' : 'Ask about this experience'} <Arrow /></a></article>} /></section>}
         <section className="closing-strip"><div className="content-width"><span className="eyebrow">Begin Your Journey</span><h2 className="serif-heading">{site.home.closingTitle}</h2><p>{site.home.closingText}</p><a className="button button--gold" href="/contact">Enquire Now <Arrow /></a></div></section>
       </main>
     </>
   );
 }
 export const routeMap = {
-  '/': 'home', '/properties': 'properties', '/experiences': 'experiences', '/gallery': 'gallery',
+  '/': 'home', '/properties': 'properties', '/experiences': 'experiences', '/dining': 'dining', '/gallery': 'gallery',
   '/blog': 'blog', '/plan-your-trip': 'plan-your-trip', '/contact': 'contact',
   '/camp-information': 'camp-information', '/faqs': 'faqs', '/about': 'about',
-  '/conservation': 'conservation', '/destinations': 'destinations', '/special-offers': 'offers',
+  '/conservation': 'conservation', '/destinations': 'destinations', '/special-offers': 'offers', '/travel-trade': 'travel-trade',
 };
 
-export function App({ pathname = window.location.pathname } = {}) {
+export function resolvePage(pathname) {
   const normalizedPath = pathname.replace(/\/$/, '') || '/';
-  const pageKey = routeMap[normalizedPath] ?? (site.destinationPages?.[normalizedPath] ? 'destination' : '404');
-  const page = site.destinationPages?.[normalizedPath] ?? site.pages[pageKey];
+  const pageKey = routeMap[normalizedPath] ?? (site.destinationPages?.[normalizedPath] ? 'destination' : site.storyPages?.[normalizedPath] ? 'story' : '404');
+  const diningSection = site.pages['camp-information'].sections.find(([eyebrow, title]) => /dining/i.test(eyebrow + ' ' + title));
+  const diningPage = diningSection ? { eyebrow: 'Dining', title: 'Dining at ' + site.name, lede: diningSection[2].split('\n')[0], sections: [diningSection] } : null;
+  const page = normalizedPath === '/dining' ? diningPage : site.destinationPages?.[normalizedPath] ?? site.storyPages?.[normalizedPath] ?? site.pages[pageKey];
+  return { normalizedPath, pageKey, page };
+}
+
+export function App({ pathname = window.location.pathname } = {}) {
+  const { normalizedPath, pageKey, page } = resolvePage(pathname);
   useEffect(() => {
     const title = pageKey === 'home' ? site.title : `${page?.title ?? 'Page not found'} | ${site.name}`;
     const description = page?.lede ?? site.description;
@@ -342,7 +414,7 @@ export function App({ pathname = window.location.pathname } = {}) {
     document.addEventListener('click', trackContactLink);
     return () => document.removeEventListener('click', trackContactLink);
   }, []);
-  return <><a className="skip-link" href="#main-content">Skip to content</a><span id="top" /><Header pathname={normalizedPath} />{pageKey === 'home' ? <HomePage /> : page ? <DetailsPage page={page} pageKey={pageKey} /> : <main className="not-found content-width"><h1 className="serif-heading">Page not found</h1><a href="/">Return home <Arrow /></a></main>}<Footer /><a className="mobile-plan-cta" href={pageKey === 'plan-your-trip' ? '/contact' : '/plan-your-trip'}>{pageKey === 'plan-your-trip' ? 'Send an enquiry' : 'Plan your safari'} <Arrow /></a></>;
+  return <><a className="skip-link" href="#main-content">Skip to content</a><span id="top" /><Header pathname={normalizedPath} />{pageKey === 'home' ? <HomePage /> : page ? <DetailsPage page={page} pageKey={pageKey} pathname={normalizedPath} /> : <main className="not-found content-width"><h1 className="serif-heading">Page not found</h1><a href="/">Return home <Arrow /></a></main>}<Footer /><a className="mobile-plan-cta" href={pageKey === 'plan-your-trip' ? '/contact' : '/plan-your-trip'}>{pageKey === 'plan-your-trip' ? 'Send an enquiry' : 'Plan your safari'} <Arrow /></a></>;
 }
 
 if (typeof document !== 'undefined') {
