@@ -1,3 +1,4 @@
+import { fleetGallery } from '../fleet-gallery';
 import { isOwnerPreview } from '../build-mode';
 import { CommunityEducation } from '../features/CommunityEducation';
 import { TradeEnquiry } from '../features/TradeEnquiry';
@@ -123,6 +124,12 @@ export function FleetPage({ language }: CompanyPageProps) {
     <CompanyIntro id="fleet-page-title" eyebrow={copy.eyebrow} title={reviewCopy.fleet.title} description={reviewCopy.fleet.description} />
     <p className="fleet-introduction">{copy.description}</p>
     <img className="company-photo company-photo-wide" {...companyPhotos.fleet} alt={copy.photoAlt} fetchPriority="high" />
+    <section className="fleet-gallery-section company-section" aria-labelledby="fleet-gallery-title">
+      <h2 id="fleet-gallery-title">{language === 'es' ? 'Conoce nuestra flota' : 'A closer look at our fleet'}</h2>
+      <div className="fleet-photo-grid">{fleetGallery.slice(1).map(photo => <a key={photo.src} href={photo.full} target="_blank" rel="noreferrer" aria-label={photo.alt}>
+        <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" />
+      </a>)}</div>
+    </section>
     <section className="plan-page-layout company-section" aria-labelledby="fleet-features-title">
       <div className="page-panel">
         <h2 id="fleet-features-title">{copy.design}</h2>

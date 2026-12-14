@@ -8,7 +8,6 @@ export const site = {
   name: 'Land of Nature Camp Serengeti',
   domain: 'https://landofnaturecamps.com',
   email: 'res@landofnaturecamp.com',
-  phone: '+255700000000',
   location: 'Central Serengeti, Tanzania',
   title: 'Land of Nature Camp | Luxury Tented Safari in the Central Serengeti',
   description: 'An intimate tented camp in the heart of the Central Serengeti — front-row access to the Big Five and the Great Wildebeest Migration.',

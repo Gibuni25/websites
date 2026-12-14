@@ -1,23 +1,20 @@
 import type { Language } from '../content';
-import { destinations } from '../discover-data';
-import { stockPhoto, stockDestinations } from '../stock-media';
+import { stockPhoto } from '../stock-media';
 
-const sceneIds = ['kilimanjaro', 'mount-kenya', 'kigali'];
-
+const scenes = [
+  { id: 'kilimanjaro', photo: 'kilimanjaro-elephant-scene', en: 'Kilimanjaro & wildlife', es: 'Kilimanjaro y fauna', alt: 'Elephant family on the savannah with Mount Kilimanjaro in the background' },
+  { id: 'mount-kenya', photo: 'mount-kenya-region-rhino', en: 'Mount Kenya region', es: 'Región del Monte Kenia', alt: 'Rhinoceros in Nanyuki, in the Mount Kenya region; the mountain is not visible' },
+  { id: 'volcanoes', photo: 'young-gorilla', en: 'Rwanda’s mountain gorillas', es: 'Gorilas de montaña de Ruanda', alt: 'Young mountain gorilla among green vegetation in Kinigi, Rwanda' },
+];
 export function SceneryRibbon({ language }: { language: Language }) {
-  return <section className="scenery-ribbon" aria-labelledby="scenery-title">
-    <div className="container">
-      <h2 id="scenery-title">{language === 'es' ? 'Paisajes de África Oriental' : 'Scenes from East Africa'}</h2>
-      <div className="scenery-grid">
-        {sceneIds.map(id => {
-          const scene = destinations.find(place => place.id === id);
-          if (!scene?.image) return null;
-          return <a className="scenery-card" key={id} href={'/destinations/' + id}>
-            <img src={'/media/' + scene.image} width="960" height="640" alt="" loading="lazy" style={{ objectPosition: stockPhoto(stockDestinations[id]).position }} />
-            <strong>{scene.name[language]}</strong>
-          </a>;
-        })}
-      </div>
-    </div>
-  </section>;
+  return <section className="scenery-ribbon" aria-labelledby="scenery-title"><div className="container">
+    <h2 id="scenery-title">{language === 'es' ? 'Paisajes de África Oriental' : 'Scenes from East Africa'}</h2>
+    <div className="scenery-grid">{scenes.map(scene => {
+      const photo = stockPhoto(scene.photo);
+      return <a className="scenery-card" key={scene.id} href={'/destinations/' + scene.id}>
+        <img src={'/media/' + photo.file} srcSet={'/media/' + photo.smallFile + ' 800w, /media/' + photo.file + ' 1600w'} sizes="(max-width:540px) 92vw, 32vw" width="960" height="640" alt={scene.alt} loading="lazy" />
+        <strong>{scene[language]}</strong>
+      </a>;
+    })}</div>
+  </div></section>;
 }

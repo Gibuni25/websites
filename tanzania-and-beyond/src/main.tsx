@@ -11,5 +11,6 @@ import './styles/page-backdrops.css';
 import './styles/operations.css';
 import './styles/languages.css';
 import './styles/review.css';
+import './styles/media-fit.css';
 
 createRoot(document.getElementById('root')!).render(<App />);

@@ -1,0 +1,17 @@
+/* Content photographs retain the full frame inside consistent card dimensions.
+   Decorative hero/video and page backdrops remain immersive backgrounds. */
+:is(.card-image,.stay-photo,.destination-photo,.destination-detail-photo,.detail-image,.activity-gallery-grid,.camp-gallery-grid,.reason-photo-card,.summit-shore-card,.signature-extension,.home-ape-highlight,.home-ape-photo,.discovery-shortcut,.journey-image) img,
+img.itinerary-image,img.company-photo {
+  object-fit:contain!important;object-position:center!important;transform:none!important;background:#e9e5db;
+}
+:is(.card-image,.stay-photo,.destination-photo,.home-ape-photo,.journey-image){background:#e9e5db}
+.scenery-card{height:auto;display:grid;grid-template-rows:auto auto;align-items:stretch;background:#e9e5db}
+.scenery-card img{position:static;z-index:auto;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;object-position:center;background:#e9e5db}
+.scenery-card::after{display:none}
+.scenery-card strong{background:#283521;display:block}
+.fleet-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.fleet-photo-grid a{display:flex;align-items:center;background:#e9e5db;border-radius:8px;overflow:hidden}
+.fleet-photo-grid img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;transform:none}
+@media(max-width:800px){.fleet-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.fleet-photo-grid{grid-template-columns:1fr}.scenery-card{height:auto}}
+.page-backdrop-image,.travel-airport-image{object-fit:contain!important;object-position:center!important;background:#26351d}

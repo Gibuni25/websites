@@ -22,7 +22,7 @@ export const companyPeople = {
 
 export const companyPhotos = {
   founder: { src: '/media/lucas-john-mhina-portrait.webp', width: 342, height: 342 },
-  fleet: { src: '/media/fleet-land-cruisers.webp', width: 1600, height: 816 },
+  fleet: { src: '/media/fleet-december-img-8170-1600.webp', width: 1600, height: 1067 },
   fleetWildlife: { src: '/media/fleet-zebras.webp', width: 850, height: 1133 },
   operations: { src: '/media/nafisa-akida.webp', width: 667, height: 1000 },
   school: { src: '/media/hope-girls-boys-school.webp', width: 1380, height: 920 },

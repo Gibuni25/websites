@@ -1,7 +1,7 @@
 // Approved editorial direction from the November website review.
 // New factual claims about people, school projects or equipment need separate confirmation.
 export const reviewCopy = {
-  nav: { safaris: 'Our Safaris', camps: 'Our Camps', experiences: 'Experiences', advisors: 'Travel Advisors' },
+  nav: { safaris: 'Our Safaris', camps: 'Where to Stay', experiences: 'Experiences', advisors: 'Travel Advisors' },
   tagline: 'Explore Tanzania. Discover Beyond.',
   hero: { title: 'Explore Tanzania.', accent: 'Discover Beyond.',
     promise: 'Exceptional wildlife. Authentic experiences. Unforgettable journeys.',
@@ -11,7 +11,7 @@ export const reviewCopy = {
   credibility: [
     { value: '25+', label: 'Years of Safari Guiding Experience' },
     { value: '20+', label: 'Company-Owned Safari Vehicles' },
-    { value: '2', label: 'Company-Owned Safari Camps' },
+    { value: '2', label: 'Signature Safari Camps' },
     { value: '4', label: 'East African Destinations' },
   ],
   safaris: { title: 'Our Signature East African Journeys',
@@ -24,14 +24,14 @@ export const reviewCopy = {
     arrangementsNote: 'Activities and transfers that require confirmation are arranged by our Safari Specialists. Wildlife sightings and migration river crossings cannot be guaranteed.',
   },
   planner: { phone: 'WhatsApp / Phone (optional)', chat: 'Chat with our Safari Specialists', adults: 'Adults', children: 'Children', accommodation: 'Accommodation preference', comfort: 'Comfort', premium: 'Premium', luxury: 'Luxury', decide: 'Help me choose' },
-  camps: { title: 'Our Safari Camps', description: 'Two company-owned camps. Two remarkable national parks. Explore Land of Nature Camp in the Central Serengeti and Tarangire Nature Camp inside Tarangire National Park.',
+  camps: { title: 'Stay Closer to Nature', description: 'Choose camps, lodges and hotels across Tanzania, Kenya, Rwanda and Uganda to suit your interests, route and budget. Our two signature camps are part of that wider choice.',
     tailored: 'Accommodation selected for your journey',
-    tailoredDescription: 'Beyond our own camps, our Safari Specialists select lodges and coastal stays around your route, travel dates and comfort preferences. Your proposal will name the properties and confirm availability.',
+    tailoredDescription: 'Our Safari Specialists arrange accommodation across East Africa around your preferences, interests and budget. You are not limited to our signature camps. Your proposal will name the properties and confirm availability.',
   },
   advisors: {
     title: 'Your Trusted East African DMC Partner',
     description: 'Tanzania & Beyond is a proudly Tanzanian-owned Destination Management Company, specialising in tailor-made journeys and professional ground-handling services across Tanzania, Kenya, Rwanda and Uganda.',
-    introduction: 'With our founder’s 25+ years of safari guiding experience, our own fleet of more than 20 safari vehicles and two company-owned safari camps, we offer travel advisors and tour operators flexible, personal destination support.',
+    introduction: 'With our founder’s 25+ years of safari guiding experience and our own fleet of more than 20 safari vehicles, we help travel advisors build flexible East African journeys. Accommodation is selected around your clients’ preferences, interests and budget, without a requirement to use our signature camps.',
     servicesTitle: 'Our Travel Trade Services',
     services: ['Tailor-made FIT and private safaris', 'Private groups and special-interest journeys',
       'Gorilla and golden monkey trekking enquiries', 'Kilimanjaro trekking and Zanzibar beach extensions',

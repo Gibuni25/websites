@@ -136,7 +136,7 @@ export const activities = [
 
 export const discoverCopy = {
   en: {
-    discover: 'Discover East Africa', destinations: 'Destinations', stays: 'Our Camps', activities: 'Experiences',
+    discover: 'Discover East Africa', destinations: 'Destinations', stays: 'Where to Stay', activities: 'Experiences',
     travel: 'Travel Information', about: 'About Us', fleet: 'Our safari vehicles', responsible: 'Responsible Travel',
     advisors: 'Travel Advisors', contact: 'Contact', featured: 'Start exploring', explore: 'Explore',
     discoverIntro: 'Find the parks, landscapes, camps and experiences that will shape your journey.',
@@ -146,7 +146,7 @@ export const discoverCopy = {
     planHere: 'Plan a trip here', askActivity: 'Ask about this experience',
   },
   es: {
-    discover: 'Descubre África Oriental', destinations: 'Destinos', stays: 'Hoteles y campamentos', activities: 'Experiencias',
+    discover: 'Descubre África Oriental', destinations: 'Destinos', stays: 'Dónde alojarse', activities: 'Experiencias',
     travel: 'Información de viaje', about: 'Quiénes somos', fleet: 'Nuestros vehículos de safari', responsible: 'Viajes responsables',
     advisors: 'Agentes de viajes', contact: 'Contacto', featured: 'Empieza a explorar', explore: 'Explorar',
     discoverIntro: 'Encuentra los parques, paisajes, campamentos y experiencias que darán forma a tu viaje.',
