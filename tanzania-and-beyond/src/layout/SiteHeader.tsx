@@ -11,7 +11,7 @@ import './discover-menu.css';
 import { iconicDestinationIds } from '../iconic-destinations';
 import { reviewCopy } from '../review-copy';
 
-const discoverPages = new Set<Page['kind']>(['discover', 'destinations', 'destination']);
+const discoverPages = new Set<Page['kind']>(['discover', 'destinations', 'destination', 'country']);
 const aboutPages = new Set<Page['kind']>(['about', 'fleet', 'responsible']);
 
 const menuCopy = {
@@ -32,7 +32,7 @@ function DiscoverMenu({ language, page, open }: { language: Language; page: Page
     <div className="destination-menu-heading"><a className="button button-green destination-menu-button" href="/destinations" aria-current={page === 'destinations' ? 'page' : undefined}>{copy.destinations}</a><span className="destination-menu-legend"><Star size={15} fill="currentColor" aria-hidden="true" />{words.featured}</span></div>
     <div className="destination-menu-countries">
       {(Object.keys(countries) as Array<keyof typeof countries>).map(country => <section className="destination-menu-country" key={country} aria-labelledby={'menu-' + country}>
-        <h3 id={'menu-' + country}><a href={'/destinations#' + country}>{countries[country][language]}</a></h3>
+        <h3 id={'menu-' + country}><a href={'/destinations/' + country}>{countries[country][language]}</a></h3>
         <ul>{destinations.filter(destination => destination.country === country).map(destination => {
           const iconic = iconicDestinationIds.includes(destination.id);
           return <li key={destination.id}><a href={'/destinations/' + destination.id} className={iconic ? 'destination-menu-iconic' : undefined}>
@@ -150,8 +150,8 @@ export function SiteHeader({ language, translation, currency, rates, page, onLan
           </button>
           <DiscoverMenu language={language} page={page} open={discoverOpen} />
         </div>
+        <a href="/activities" aria-current={page === 'activities' || page === 'experience' ? 'page' : undefined}>{reviewCopy.nav.experiences}</a>
         <a href="/stays" aria-current={page === 'stays' || page === 'camp' ? 'page' : undefined}>{reviewCopy.nav.camps}</a>
-        <a href="/activities" aria-current={page === 'activities' ? 'page' : undefined}>{reviewCopy.nav.experiences}</a>
         <a href="/travel-info" aria-current={page === 'travelInfo' ? 'page' : undefined}>{discoverLabels.travel}</a>
         <a href="/about" aria-current={page === 'about' ? 'page' : aboutPages.has(page) ? 'location' : undefined}>{discoverLabels.about}</a>
         <a href="/travel-advisors" aria-current={page === 'advisors' ? 'page' : undefined}>{reviewCopy.nav.advisors}</a>

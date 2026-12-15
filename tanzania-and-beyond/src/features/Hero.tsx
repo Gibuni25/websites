@@ -52,9 +52,9 @@ export function Hero({ language, onFilm }: { language: Language; onFilm: () => v
   const motionLabel = motionLabels[language][playing ? 'pause' : 'play'];
 
   return <section className="hero" aria-labelledby="hero-title">
-    <img className="hero-image" src="/media/free-safari-film-poster.webp" alt="" fetchPriority="high" width="1600" height="900" />
+    <img className="hero-image" src="/media/brief-migration-vehicle-1600.webp" alt="Safari vehicle among migrating herds" fetchPriority="high" width="1600" height="900" />
     <video ref={video} id="hero-video" className="hero-image hero-video" src="/media/free-safari-film.mp4"
-      poster="/media/free-safari-film-poster.webp" preload="none" muted playsInline loop aria-hidden="true" tabIndex={-1}
+      poster="/media/brief-migration-vehicle-1600.webp" preload="none" muted playsInline loop aria-hidden="true" tabIndex={-1}
       data-visible={filmVisible} onPlay={() => setPlaying(true)} onPlaying={() => setFilmVisible(true)}
       onPause={() => setPlaying(false)} onError={() => { setPlaying(false); setFilmVisible(false); }} />
     <div className="container hero-position">

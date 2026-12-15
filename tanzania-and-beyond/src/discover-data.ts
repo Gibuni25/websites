@@ -1,3 +1,5 @@
+import { briefDestinationPhotos } from './brief-media';
+import { additionalDestinations, extraExperiences } from './brief-guides';
 import type { Language } from './content';
 import { stockDestinations, stockPhoto } from './stock-media';
 
@@ -110,8 +112,8 @@ const destinationCatalogue: readonly Destination[] = [
   },
 ];
 
-export const destinations: readonly Destination[] = destinationCatalogue.map(destination => ({ ...destination,
-  image: stockDestinations[destination.id] ? stockPhoto(stockDestinations[destination.id]).file : destination.image,
+export const destinations: readonly Destination[] = [...destinationCatalogue, ...additionalDestinations].map(destination => ({ ...destination,
+  image: stockDestinations[destination.id] ? stockPhoto(stockDestinations[destination.id]).file : briefDestinationPhotos[destination.id]?.file || destination.image,
 }));
 
 export const activities = [
@@ -132,6 +134,7 @@ export const activities = [
   { id: 'canopy', title: localized('Lake Manyara canopy walk', 'Pasarela de copas en Manyara'), category: localized('Forest trekking', 'Senderismo en el bosque'), description: localized('Walk on elevated bridges through part of the forest canopy. Ask about current operating conditions and mobility requirements.', 'Cruza puentes elevados entre las copas del bosque. Consulta las condiciones de apertura y los requisitos de movilidad.') },
   { id: 'zanzibar-experiences', title: localized('Zanzibar', 'Zanzíbar'), category: localized('Indian Ocean', 'Océano Índico'), description: localized('Explore the lanes and harbourfront of this UNESCO World Heritage Site and learn about its Swahili trading history.', 'Recorre las callejuelas y el puerto de este lugar Patrimonio Mundial y aprende sobre su historia comercial suajili.'), additionalDescriptions: [localized('Visit a working farm to see how the island’s spices grow and learn how they are used in local food.', 'Visita una granja en funcionamiento para conocer el cultivo de especias y su uso en la gastronomía local.'), localized('Ask about a guided reef outing, suited to your experience and swimming ability. Sea conditions and local marine rules shape the route.', 'Pregunta por una salida guiada al arrecife según tu experiencia y nivel de natación. La ruta depende de las condiciones del mar y de las normas locales.')] },
   { id: 'jozani', title: localized('Jozani Forest', 'Bosque de Jozani'), category: localized('Forest trekking', 'Senderismo en el bosque'), description: localized('Explore forest and mangrove habitat in Jozani–Chwaka Bay National Park. Its wildlife includes the Zanzibar red colobus.', 'Explora bosques y manglares del Parque Nacional de la Bahía de Jozani–Chwaka, hogar del colobo rojo de Zanzíbar.') },
+  ...extraExperiences,
 ] as const;
 
 export const discoverCopy = {

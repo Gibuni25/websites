@@ -1,11 +1,14 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { renderToString } from 'react-dom/server';
+import { activities } from '../src/discover-data';
+import { countryGuides } from '../src/brief-guides';
 import { App } from '../src/App';
 import { MediaCredits } from '../src/features/MediaCredits';
 import { pagePaths, readPage, unlistedPaths } from '../src/routes';
 
 const metadata: Record<string, [string, string]> = {
+  '/accommodation-enquiry': ['Accommodation Enquiry', 'Contact camp reservations about a stay at Land of Nature Camp or Tarangire Nature Camp.'],
   '/staff': ['Staff Dashboard', 'Tanzania & Beyond staff dashboard.'],
   '/proposal': ['Safari Proposal', 'Tanzania & Beyond safari proposal.'],
   '/': ['East Africa Safaris', 'Plan a private, locally guided safari in Tanzania, Kenya, Rwanda or Uganda with our Arusha team.'],
@@ -26,6 +29,9 @@ const metadata: Record<string, [string, string]> = {
 
 function pageMetadata(path: string): [string, string] {
   const page = readPage(path);
+  if (page.kind === 'country') return [countryGuides[page.country].title, countryGuides[page.country].description];
+  if (page.kind === 'experience') { const activity = activities.find(item => item.id === page.id)!; return [activity.title.en, activity.description.en]; }
+  if (page.kind === 'migration') return ['Great Migration Seasonal Guide', 'Understand the changing seasonal locations of the Serengeti and Maasai Mara migration.'];
   if (page.kind === 'itinerary') return [page.journey.name.en, page.journey.idea.en];
   if (page.kind === 'destination') return [page.destination.name.en, page.destination.summary.en];
   if (page.kind === 'camp') return [page.camp.name, page.camp.copy.en.summary];

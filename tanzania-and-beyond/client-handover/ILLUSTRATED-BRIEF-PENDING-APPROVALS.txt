@@ -1,0 +1,28 @@
+ILLUSTRATED BRIEF — BUSINESS APPROVALS STILL REQUIRED
+15 December 2026
+
+Do not publish these as confirmed policies until the company approves them:
+1. Exact 100% locally owned statistic. The site currently uses qualitative local ownership wording.
+2. Proposed camp/trade relationship policy: no soliciting partner guests; confidential bookings; separate camp/safari reservations; accommodation-only camp marketing; confidential contracted rates; no safari brochures targeting partner guests at camps.
+3. Any new named independent property selection and its facilities, room configurations, accessibility and special activities.
+4. Founder portrait, school photographs and identifiable guest photographs requiring consent. The new gallery does not publish the brief's guest photographer or ElderTreks-branded image.
+5. Current branding/publication clearance for the supplied migration vehicle photograph, used in the review build. Replace it before public launch if it is not cleared.
+6. Approved booking/deposit/cancellation/refund and privacy terms. General travel guidance does not replace these.
+
+MEDIA STILL REQUIRED
+Verified photographs for Akagera, Nyungwe and Queen Elizabeth; genuine night-drive and Manyara canopy photographs; approved original founder/team/community images; a client-approved independent accommodation selection. Existing night/canopy illustrations remain clearly illustrated.
+The requested collection of 40–60 exceptional company originals is not yet supplied. Current images include licensed illustrative stock and company originals; no stock property is represented as a named company property.
+
+OPERATIONS
+Set and test ACCOMMODATION_EMAIL for the separate camp inbox. Without it, labelled accommodation enquiries go to RESERVATIONS_EMAIL. Staff and actual reservation handling must also be separated operationally.
+Tripadvisor live widget, real mail delivery, payments and analytics still require the relevant account details and live tests.
+New translation additions are machine-assisted drafts. Have a fluent reviewer check important commercial, visa and health wording; the written proposal and current official rules govern the actual trip.
+
+GITHUB TO LIVE HOST — REQUIRED HOSTING DETAILS
+1. Confirm DirectAdmin supports a Node.js application with Node 22.13+ (a current supported LTS version is preferred).
+2. Confirm the Node application root OUTSIDE public_html, startup file app.cjs and exact restart command/method.
+3. Ask the host to provide SSH/SFTP deployment access limited to this application and the SSH host-key fingerprint. Do not send passwords or private keys in chat.
+4. Configure the deployment credentials as GitHub repository/environment secrets, and approve a production environment requiring manual approval.
+5. Confirm the persistent database path, backups and whether existing enquiries must be migrated from the old site.
+6. Test on a staging subdomain first, then switch production and keep the previous release for rollback.
+No production deployment workflow is enabled until these host-specific values are verified. Building and pushing source to GitHub does not update Lodgebridge automatically.

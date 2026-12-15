@@ -1,20 +1,24 @@
 import type { Language } from '../content';
 import { stockPhoto } from '../stock-media';
 
-const scenes = [
-  { id: 'kilimanjaro', photo: 'kilimanjaro-elephant-scene', en: 'Kilimanjaro & wildlife', es: 'Kilimanjaro y fauna', alt: 'Elephant family on the savannah with Mount Kilimanjaro in the background' },
-  { id: 'mount-kenya', photo: 'mount-kenya-region-rhino', en: 'Mount Kenya region', es: 'Región del Monte Kenia', alt: 'Rhinoceros in Nanyuki, in the Mount Kenya region; the mountain is not visible' },
-  { id: 'volcanoes', photo: 'young-gorilla', en: 'Rwanda’s mountain gorillas', es: 'Gorilas de montaña de Ruanda', alt: 'Young mountain gorilla among green vegetation in Kinigi, Rwanda' },
+const supplied = [
+  { file: 'brief-migration-vehicle-1600.webp', alt: 'Safari vehicle among zebras and wildebeest' },
+  { file: 'brief-three-cheetahs-1600.webp', alt: 'Three cheetahs together on a grassy rise' },
+];
+const stock = ['kilimanjaro-elephant-scene', 'lioness-cub', 'zanzibar-coast', 'young-gorilla'].map(id => {
+  const photo = stockPhoto(id); return { file: photo.file, alt: photo.alt.en };
+});
+const moments = [...supplied, ...stock,
+  { file: 'tarangire-camp-aerial.webp', alt: 'Golden evening light over Tarangire' },
+  { file: 'guest-balloon-flight-1600.webp', alt: 'A balloon safari above the plains' },
 ];
 export function SceneryRibbon({ language }: { language: Language }) {
-  return <section className="scenery-ribbon natural-photo-sample" aria-labelledby="scenery-title"><div className="container">
-    <h2 id="scenery-title">{language === 'es' ? 'Paisajes de África Oriental' : 'Scenes from East Africa'}</h2>
-    <div className="scenery-grid">{scenes.map(scene => {
-      const photo = stockPhoto(scene.photo);
-      return <a className="scenery-card" key={scene.id} href={'/destinations/' + scene.id}>
-        <img src={'/media/' + photo.file} srcSet={'/media/' + photo.smallFile + ' 800w, /media/' + photo.file + ' 1600w'} sizes="(max-width:540px) 92vw, 32vw" width="1600" height={Math.round(1600 * photo.height / photo.width)} alt={scene.alt} loading="lazy" />
-        <strong>{scene[language]}</strong>
-      </a>;
-    })}</div>
+  return <section className="scenery-ribbon moments-gallery" aria-labelledby="scenery-title"><div className="container">
+    <h2 id="scenery-title">{language === 'es' ? 'Momentos que se quedan contigo' : 'Moments That Stay With You'}</h2>
+    <p>{language === 'es' ? 'La belleza salvaje y los encuentros inolvidables de África Oriental.' : 'The wild beauty, remarkable people and unforgettable encounters that make East Africa unlike anywhere else.'}</p>
+    <div className="moments-grid">{moments.map((photo, index) => <figure key={photo.file} className={index === 0 ? 'moment-lead' : ''}>
+      <a href={'/media/' + photo.file} target="_blank" rel="noreferrer" aria-label={'View full photograph: ' + photo.alt}><img src={'/media/' + photo.file} alt={photo.alt} width="1600" height="1067" loading="lazy" /></a>
+      <figcaption>{photo.alt}</figcaption>
+    </figure>)}</div>
   </div></section>;
 }

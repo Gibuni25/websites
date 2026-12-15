@@ -5,16 +5,17 @@ export interface MailEnv extends StorageEnv {
   RESEND_API_KEY?: string;
   RESEND_FROM_EMAIL?: string;
   RESERVATIONS_EMAIL?: string;
+  ACCOMMODATION_EMAIL?: string;
 }
 
-type Inquiry = { id: string; email: string; language: 'en' | 'es'; trade?: boolean };
+type Inquiry = { id: string; email: string; language: 'en' | 'es'; trade?: boolean; accommodation?: boolean };
 const validEmail = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
 export async function sendInquiryMail(env: MailEnv, inquiry: Inquiry) {
   const from = env.RESEND_FROM_EMAIL?.trim();
   const apiKey = env.RESEND_API_KEY;
   if (!from || !validEmail.test(from) || !apiKey || !env.RATE_LIMIT_SECRET) return;
-  const staff = env.RESERVATIONS_EMAIL?.trim();
+  const staff = (inquiry.accommodation ? env.ACCOMMODATION_EMAIL || env.RESERVATIONS_EMAIL : env.RESERVATIONS_EMAIL)?.trim();
   const db = requireDB(env);
   const receipt = inquiry.language === 'es' ? {
     subject: 'Recibimos tu consulta de safari',
@@ -28,10 +29,11 @@ export async function sendInquiryMail(env: MailEnv, inquiry: Inquiry) {
     receipt.subject = inquiry.language === 'es' ? 'Recibimos tu consulta profesional' : 'We received your travel trade enquiry';
     receipt.text = (inquiry.language === 'es' ? 'Nuestro equipo de colaboraciones revisará tu consulta. Referencia: ' : 'Our travel partnerships team will review your enquiry. Reference: ') + inquiry.id + '.';
   }
+  if (inquiry.accommodation) receipt.subject = inquiry.language === 'es' ? 'Recibimos tu consulta de alojamiento' : 'We received your accommodation enquiry';
   const messages = [
     { kind: 'receipt', to: inquiry.email, ...receipt },
     ...(staff && validEmail.test(staff) ? [{
-      kind: 'alert', to: staff, subject: inquiry.trade ? 'New Tanzania & Beyond travel trade enquiry' : 'New Tanzania & Beyond safari enquiry',
+      kind: 'alert', to: staff, subject: inquiry.accommodation ? 'New Tanzania & Beyond accommodation enquiry' : inquiry.trade ? 'New Tanzania & Beyond travel trade enquiry' : 'New Tanzania & Beyond safari enquiry',
       text: 'Open your Tanzania & Beyond staff dashboard to review enquiry ' + inquiry.id + '.',
     }] : []),
   ];

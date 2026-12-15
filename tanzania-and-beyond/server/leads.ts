@@ -42,8 +42,9 @@ export async function collectLead(request: Request, env: MailEnv, context?: { wa
     ).bind(id, email).run();
     return json({ id, status: 'received' }, 201);
   }
+  const accommodation = payload.kind === 'accommodation';
   const trade = payload.kind === 'trade';
-  if (payload.kind !== 'inquiry' && !trade) {
+  if (payload.kind !== 'inquiry' && !trade && !accommodation) {
     throw new ApiError(400, 'invalid_form', 'Select a valid form.');
   }
 
@@ -52,10 +53,13 @@ export async function collectLead(request: Request, env: MailEnv, context?: { wa
     throw new ApiError(400, 'missing_name', 'Enter your name.');
   }
   const phone = optionalText(payload.phone, 40);
-  const packageId = trade ? 'travel-trade' : optionalText(payload.packageId, 100);
+  if (accommodation && !['land-of-nature-camp', 'tarangire-nature-camp'].includes(String(payload.packageId))) throw new ApiError(400, 'invalid_camp', 'Choose a valid camp.');
+  const packageId = accommodation ? 'accommodation:' + (optionalText(payload.packageId, 80) || 'unspecified') : trade ? 'travel-trade' : optionalText(payload.packageId, 100);
   const travelDate = dateField(payload.travelDate);
   const travelers = travelerCount(payload.travelers);
   let message = optionalText(payload.message, trade ? 2200 : 3000);
+  if (accommodation && (!travelDate || !travelers || !message)) throw new ApiError(400, 'incomplete_accommodation_enquiry', 'Enter an arrival date, guest count and requirements.');
+  if (accommodation) message = 'Accommodation enquiry\n' + (message || '');
   if (trade) {
     const company = optionalText(payload.company, 140);
     const country = optionalText(payload.country, 100);
@@ -76,7 +80,7 @@ export async function collectLead(request: Request, env: MailEnv, context?: { wa
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).bind(id, name, email, phone, packageId, travelDate, travelers, message, payload.marketingConsent === true ? 1 : 0).run();
 
-  const delivery = sendInquiryMail(env, { id, email, language: payload.language === 'es' ? 'es' : 'en', trade })
+  const delivery = sendInquiryMail(env, { id, email, language: payload.language === 'es' ? 'es' : 'en', trade, accommodation })
     .catch(() => console.error('Enquiry email task failed'));
   if (context) context.waitUntil(delivery);
   else await delivery;

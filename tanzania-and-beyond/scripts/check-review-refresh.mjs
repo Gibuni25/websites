@@ -21,8 +21,11 @@ for (const text of ['Explore Tanzania.', 'Discover Beyond.', 'Company-Owned Safa
 assert.ok(!html.includes('East Africa Safari Highlights'));
 const destinations = await readFile(root + '/destinations.html', 'utf8');
 const cards = [...destinations.matchAll(/<article class="destination-card[^\"]*"[\s\S]*?<\/article>/g)];
-assert.equal(cards.length, 14);
-for (const [card] of cards) assert.ok(card.includes('src="/media/free-'), 'Destination does not use the approved free media');
+assert.equal(cards.length, 21);
+for (const [card] of cards) {
+  const pending = ['akagera','nyungwe','queen-elizabeth'].some(id=>card.includes('href="/destinations/'+id+'"'));
+  assert.ok(pending ? !card.includes('<img ') : /src="\/media\/(free-|brief-)/.test(card), 'Destination must use verified media or remain explicitly pending');
+}
 const window = new Window({ url: 'https://example.test' });
 let pages = 0;
 async function scan(dir) {

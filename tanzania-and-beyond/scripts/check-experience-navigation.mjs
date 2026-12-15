@@ -6,7 +6,7 @@ const activities=await readFile(root+'/activities.html','utf8');
 const menu=home.match(/<div class="discover-menu destination-mega-menu"[\s\S]*?class="destination-menu-all"[\s\S]*?<\/div>/)?.[0];
 assert.ok(menu, 'destination dropdown is present');
 assert.equal((menu.match(/class="destination-menu-country"/g)||[]).length,4);
-assert.equal((menu.match(/<li>/g)||[]).length,14);
+assert.equal((menu.match(/<li>/g)||[]).length,21);
 assert.ok(menu.includes('destination-menu-button" href="/destinations"'));
 for(const href of ['/stays','/activities','/travel-advisors']) assert.ok(!menu.includes('href="'+href+'"'));
 assert.ok(home.includes('class="home-ape-photo"'));

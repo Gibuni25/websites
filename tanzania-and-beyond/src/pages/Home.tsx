@@ -52,30 +52,32 @@ export function HomePage({ language, safariOptions, onFilm, onEnquiry, whatsapp,
       </article>)}</div>
     </section>
     <ExplorePreview language={language} />
-    <SceneryRibbon language={language} />
+    
     <section className="container page-space home-company" aria-labelledby="home-company-title">
       <div className="page-intro">
         <div className="home-company-copy">
           <span className="eyebrow"><span />{company.about.eyebrow}</span>
-          <h2 id="home-company-title">{brand.why}</h2>
-          <p>{brand.whyCopy}</p>
+          <h2 id="home-company-title">East Africa Is Our Home. Sharing It Is Our Passion.</h2>
+          <p>With more than 25 years of firsthand safari guiding experience, Tanzania &amp; Beyond brings together deep local knowledge, exceptional guides, carefully crafted journeys and genuine African hospitality. As a locally owned company, we offer a more personal, authentic and meaningful way to discover East Africa.</p>
           <div className="detail-actions"><a className="button button-green" href="/about">{words.about}</a>
             <a className="text-button" href="/fleet">{words.fleet}</a></div>
         </div>
       </div>
       <div className="brand-pillars">
         {aboutUpdate[language].reasons.map(([title, description], index) => <article className="page-panel reason-photo-card" key={title}>
-          <img src={['/media/guest-guided-walk-1600.webp', '/media/guest-cultural-visit-1600.webp', companyPhotos.fleet.src, '/media/safari-tent-interior.webp', '/media/guest-family-wildlife-1600.webp', '/media/guest-coffee-roasting-1600.webp'][index]} alt={title} width="800" height="450" loading="lazy" />
+          <img src={['/media/guest-guided-walk-1600.webp', '/media/guest-cultural-visit-1600.webp', companyPhotos.fleet.src, '/media/guest-guided-walk-1600.webp', '/media/guest-family-wildlife-1600.webp', '/media/guest-coffee-roasting-1600.webp'][index]} alt={title} width="800" height="450" loading="lazy" />
           <div><h3>{title}</h3><p>{description}</p></div>
         </article>)}
       </div>
     </section>
+    <SceneryRibbon language={language} />
     <StayPreview language={language} />
-    <ReviewsPage language={language} options={reviewOptions} embedded />
+    <section className="container page-space founder-feature" aria-labelledby="founder-feature-title"><div className="page-panel"><span className="eyebrow">Meet our founder</span><h2 id="founder-feature-title">Lucas Mhina | Founder & Managing Director</h2><p>With more than 25 years of professional safari guiding experience, Lucas has dedicated his career to sharing East Africa’s extraordinary wildlife, landscapes and cultures with travellers from around the world.</p><p>His passion for tourism extends beyond the wilderness through his commitment to education, community development and creating meaningful opportunities for future generations. His firsthand knowledge of Tanzania was also featured on American public television alongside Joseph Rosendo in Tanzania: Majestic Wildlife and Cultural Gems.</p><div className="detail-actions"><a className="button button-green" href="/about">Meet Our Founder</a><a className="text-button" href="https://www.pbs.org/video/tanzania-majestic-wildlife-and-cultural-gems-yWnu8G/" target="_blank" rel="noreferrer">Watch the PBS programme</a></div></div></section>
     <section className="container page-space home-responsible">
-      <div className="page-intro"><h2>{company.responsible.title}</h2><p>{company.responsible.description}</p>
+      <div className="page-intro"><h2>Beyond Safaris. Building Brighter Futures.</h2><p>{company.responsible.description}</p>
         <a href="/responsible-travel" className="button button-outline">{words.responsible}</a></div>
     </section>
+    <ReviewsPage language={language} options={reviewOptions} embedded />
     <section className="container home-memberships" aria-labelledby="home-memberships-title">
       <div className="page-panel">
         <h2 id="home-memberships-title">{brand.memberships}</h2>

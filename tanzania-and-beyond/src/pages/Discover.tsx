@@ -1,6 +1,8 @@
-import { Binoculars, Compass, MapPin, MoonStar, Trees } from 'lucide-react';
+import { Binoculars, Compass, MapPin, MoonStar, Trees, Heart, Coffee, Sunset, Leaf, GraduationCap } from 'lucide-react';
 import { siteCopy } from '../content';
 import type { Language } from '../content';
+import { briefDestinationPhotos } from '../brief-media';
+import { DestinationPractical } from './Guides';
 import { activities, countries, destinations, discoverCopy } from '../discover-data';
 import type { Country, Destination } from '../discover-data';
 import { PlanBanner } from '../features/PlanBanner';
@@ -11,10 +13,10 @@ import { activityPhotos, mediaSources, safariGallery } from '../supplied-media';
 import { stockPhoto, stockDestinations } from '../stock-media';
 
 const discoverySections = [
-  { href: '/destinations', key: 'destinations', image: 'serengeti-camp-aerial.webp', width: 1350, height: 760 },
+  { href: '/destinations', key: 'destinations', image: 'brief-migration-vehicle-1600.webp', width: 1350, height: 760 },
   { href: '/stays', key: 'stays', image: 'safari-tent-interior.webp', width: 1200, height: 800 },
-  { href: '/activities', key: 'activities', image: 'free-safari-roof-guests-1600.webp', width: 1600, height: 1067 },
-  { href: '/travel-info', key: 'travel', image: 'free-zanzibar-airport-1600.webp', width: 1600, height: 1067 },
+  { href: '/activities', key: 'activities', image: 'brief-elephant-safari-guests-1600.webp', width: 1600, height: 1067 },
+  { href: '/travel-info', key: 'travel', image: 'brief-travel-essentials-1600.webp', width: 1600, height: 1067 },
 ] as const;
 const featuredPlaces = iconicDestinationIds;
 const countryOrder = Object.keys(countries) as Country[];
@@ -25,7 +27,7 @@ function DiscoverShortcuts({ language }: { language: Language }) {
     const photo = item;
     return <a key={item.href} href={item.href} className="discovery-shortcut">
       <img src={'/media/' + photo.image} width={photo.width} height={photo.height}
-        alt={item.key === 'activities' ? 'Full safari vehicle with guests viewing wildlife through the raised roof' : item.key === 'travel' ? 'Abeid Amani Karume International Airport, Zanzibar, Tanzania' : ''} loading="lazy" />
+        alt={item.key === 'activities' ? 'Guests watching elephants from a safari vehicle' : item.key === 'travel' ? 'Travel essentials: map, camera and binoculars' : ''} loading="lazy" />
       <strong>{copy[item.key]}</strong>
     </a>;
   })}</div>;
@@ -64,7 +66,7 @@ function DestinationCard({ destination, language }: { destination: Destination; 
   const copy = discoverCopy[language];
   const href = '/destinations/' + destination.id;
   const stock = stockDestinations[destination.id] ? stockPhoto(stockDestinations[destination.id]) : undefined;
-  const photo = stock ? { ...stock, alt: stock.alt.en } : iconicPhotos[destination.id];
+  const photo = stock ? { ...stock, alt: stock.alt.en } : briefDestinationPhotos[destination.id] || iconicPhotos[destination.id];
   const image = photo?.file || destination.image;
   return <article className={'destination-card' + (destination.image ? ' destination-with-photo' : '')}>
     {image && <a className="destination-photo" href={href} aria-label={destination.name[language]}>
@@ -92,7 +94,7 @@ export function DestinationsPage({ language }: { language: Language }) {
       <a key={country} href={'#' + country}>{countries[country][language]}</a>,
     )}</nav>
     {countryOrder.map(country => <section className="destination-country" key={country} id={country} aria-labelledby={'country-' + country}>
-      <h2 id={'country-' + country}>{countries[country][language]}</h2>
+      <h2 id={'country-' + country}><a href={'/destinations/' + country}>{countries[country][language]}</a></h2>
       <div className="destination-grid">{destinations.filter(item => item.country === country).map(item =>
         <DestinationCard key={item.id} destination={item} language={language} />,
       )}</div>
@@ -103,9 +105,11 @@ export function DestinationsPage({ language }: { language: Language }) {
 export function DestinationDetailPage({ language, destination }: { language: Language; destination: Destination }) {
   const copy = discoverCopy[language];
   const stock = stockDestinations[destination.id] ? stockPhoto(stockDestinations[destination.id]) : undefined;
-  const photo = stock ? { ...stock, alt: stock.alt.en } : iconicPhotos[destination.id];
+  const photo = stock ? { ...stock, alt: stock.alt.en } : briefDestinationPhotos[destination.id] || iconicPhotos[destination.id];
   const image = photo?.file || destination.image;
-  const related = journeys.filter(journey => (journey.destinations as readonly string[]).includes(destination.id));
+  const exactRelated = journeys.filter(journey => (journey.destinations as readonly string[]).includes(destination.id));
+  const countryIds = destinations.filter(item => item.country === destination.country).map(item => item.id);
+  const related = exactRelated.length ? exactRelated : journeys.filter(journey => journey.destinations.some(id => countryIds.includes(id)));
   return <article className="container page-space destination-detail-page" aria-labelledby="destination-title">
     <div className="page-intro">
       <a className="safari-itinerary-back" href={'/destinations#' + destination.country}>{copy.allDestinations}</a>
@@ -130,8 +134,9 @@ export function DestinationDetailPage({ language, destination }: { language: Lan
       <h2 id="destination-why-title">{language === 'es' ? 'Qué hace especial a este destino' : 'What makes this destination special'}</h2>
       <div className="destination-why-grid">{destinationReasons[destination.id][language].map(reason => <div className="page-panel" key={reason}><p>{reason}</p></div>)}</div>
     </section>}
+    <DestinationPractical id={destination.id} country={destination.country} />
     {related.length > 0 && <section className="discover-highlighted" aria-labelledby="destination-journeys">
-      <h2 id="destination-journeys">{language === 'es' ? 'Safaris en este destino' : 'Journeys that visit this destination'}</h2>
+      <h2 id="destination-journeys">{language === 'es' ? 'Safaris en este destino' : (exactRelated.length ? 'Journeys that visit this destination' : 'Journeys to customise for this region')}</h2>
       <ul>{related.map(journey => <li key={journey.id}><a href={'/safaris/' + journey.id}>{journey.name[language]}</a></li>)}</ul>
     </section>}
   </article>;
@@ -146,20 +151,20 @@ export function ActivitiesPage({ language }: { language: Language }) {
         <p>{language === 'es' ? 'Consulta qué actividades se pueden organizar en tus fechas. Las condiciones y los permisos varían según el lugar.' : 'Ask what can be arranged for your dates. Conditions and permits vary by location.'}</p>
       </div>
       <div className="destination-grid">{activities.map(item => {
-        const supplied = activityPhotos[item.id];
-        const illustrated = ['canopy', 'night-drives'].includes(item.id);
+        const supplied = activityPhotos[item.id] || (briefDestinationPhotos[item.id] ? { ...briefDestinationPhotos[item.id], alt: {en: briefDestinationPhotos[item.id].alt, es: briefDestinationPhotos[item.id].alt} } : undefined);
+        const illustrated = ['canopy', 'night-drives', 'honeymoon', 'bush-breakfast', 'sundowners', 'conservation', 'education'].includes(item.id);
         const image = illustrated ? undefined : supplied?.file || ('image' in item ? item.image : undefined);
         const fullSource = image?.startsWith('free-') ? image.replace('-1600.webp', '-original.webp') : image;
-        const ActivityIcon = item.id === 'canopy' ? Trees : MoonStar;
+        const ActivityIcon = ({canopy: Trees, 'night-drives': MoonStar, honeymoon: Heart, 'bush-breakfast': Coffee, sundowners: Sunset, conservation: Leaf, education: GraduationCap} as Record<string, typeof Trees>)[item.id] || Leaf;
         return <article className="destination-card activity-card" id={item.id} key={item.id}>
         {image && <a className="destination-photo" href={'/media/' + fullSource} target="_blank" rel="noreferrer" aria-label={(language === 'es' ? 'Abrir foto: ' : 'Open photo: ') + item.title[language]}><img {...mediaSources(image)} width="1600" height="1067" alt={supplied?.alt[language] || item.title[language]} style={{ objectPosition: supplied?.position }} loading="lazy" decoding="async" /></a>}
         {illustrated && <div className="activity-illustration" data-activity={item.id}><ActivityIcon size={58} strokeWidth={1.2} aria-hidden="true" /><span>{item.category[language]}</span></div>}
         <div className="destination-card-content">
           <span className="eyebrow"><Binoculars size={16} aria-hidden="true" />{item.category[language]}</span>
-          <h2>{item.title[language]}</h2>
+          <h2><a href={'/activities/' + item.id}>{item.title[language]}</a></h2>
           <p>{item.description[language]}</p>
           {'additionalDescriptions' in item && item.additionalDescriptions.map(description => <p key={description.en}>{description[language]}</p>)}
-          <a className="text-button" href={'/plan?activity=' + item.id}>{copy.askActivity}</a>
+          <a className="text-button" href={'/activities/' + item.id}>{language === 'es' ? 'Explorar experiencia' : 'Explore this experience'}</a>
         </div>
       </article>})}</div>
       <section className="activity-gallery" aria-labelledby="activity-gallery-title">

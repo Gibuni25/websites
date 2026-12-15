@@ -1,3 +1,4 @@
+import { practicalTravel, entryAuthorities, monthlyPlanning } from '../travel-practical';
 import { Backpack, CalendarDays, ChevronDown, FileCheck2, HeartPulse, MapPin, ShieldCheck } from 'lucide-react';
 import type { Language } from '../content';
 import { stockPhoto } from '../stock-media';
@@ -274,6 +275,12 @@ export function TravelInfoPage({ language, planHref = '/plan' }: { language: Lan
         </section>;
       })}
     </div>
+    <section className="travel-practical" aria-labelledby="travel-practical-title"><h2 id="travel-practical-title">Planning a comfortable East African journey</h2>
+      <p><a className="button button-outline" href="/pre-departure-guide.pdf" download>Download the pre-departure guide</a> <a className="text-button" href="/migration-guide">Migration seasonal guide</a></p>
+      <section className="page-panel monthly-guide"><h3>Month-by-month safari planning</h3><p>Typical patterns only. Altitude, region and annual rainfall change conditions. Our team will advise on your exact route.</p><div className="monthly-table-wrap"><table><thead><tr><th scope="col">Month</th><th scope="col">Tanzania and Kenya</th><th scope="col">Rwanda and Uganda</th></tr></thead><tbody>{monthlyPlanning.map(([month, plains, forests]) => <tr key={month}><th scope="row">{month}</th><td>{plains}</td><td>{forests}</td></tr>)}</tbody></table></div></section>
+      <div className="travel-info-grid">{practicalTravel.map(topic => <section className="travel-info-card" key={topic.id} id={topic.id}><h3>{topic.title}</h3><p>{topic.text}</p></section>)}</div>
+      <section className="page-panel"><h3>Official entry information for all four countries</h3><p>Entry rules depend on nationality, transit route and travel dates. Check each country’s official requirements before booking and again before departure.</p><ul>{entryAuthorities.map(([name, href]) => <li key={name}><a href={href} target="_blank" rel="noreferrer">{name}: official immigration information</a></li>)}</ul><p>General planning guidance prepared 15 December 2026. Existing entry and health source review dates are shown below; confirm current official rules for your trip.</p></section>
+    </section>
     <section className="travel-info-faq" id="travel-info-faq" aria-labelledby="travel-info-faq-title">
       <h2 id="travel-info-faq-title">{copy.faqTitle}</h2>
       {copy.questions.map(item => <details key={item.question}>

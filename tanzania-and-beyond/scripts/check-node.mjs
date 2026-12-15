@@ -35,12 +35,18 @@ try {
   const tradeResponse = await post('/api/leads', tradeData);
   assert.equal(tradeResponse.status, 201, await tradeResponse.clone().text());
   const tradeId = (await tradeResponse.json()).id;
+  const campData={kind:'accommodation',name:'Camp test',email:'camp-test@example.com',packageId:'land-of-nature-camp',travelDate:'2027-03-15',travelers:2,message:'Three nights, one twin room'};
+  const campResponse=await post('/api/leads',campData);assert.equal(campResponse.status,201,await campResponse.clone().text());
+  const campId=(await campResponse.json()).id;
+  assert.equal((await post('/api/leads',{...campData,packageId:'invalid'})).status,400);
+  assert.equal((await post('/api/leads',{...campData,message:''})).status,400);
   assert.equal((await post('/api/leads', { ...tradeData, company: '' })).status, 400);
   assert.equal((await post('/api/leads', { ...tradeData, companyWebsite: 'javascript:alert(1)' })).status, 400);
   const inbox = await fetch(origin + '/api/staff/leads', { headers: { Authorization: 'Bearer ' + token } });
   assert.equal(inbox.status, 200, await inbox.clone().text());
   const leadRows = (await inbox.json()).leads;
   assert.ok(leadRows.some(lead => lead.id === id));
+  const campLead=leadRows.find(lead=>lead.id===campId);assert.equal(campLead.package_id,'accommodation:land-of-nature-camp');assert.ok(campLead.message.startsWith('Accommodation enquiry'));
   const tradeLead = leadRows.find(lead => lead.id === tradeId);
   assert.equal(tradeLead.package_id, 'travel-trade');
   for (const text of ['Example Travel', 'Germany', 'Trade rates', 'Private family safari proposal']) assert.ok(tradeLead.message.includes(text));

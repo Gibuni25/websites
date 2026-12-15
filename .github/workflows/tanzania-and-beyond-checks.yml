@@ -1,0 +1,33 @@
+name: Tanzania and Beyond checks
+on:
+  push:
+    paths:
+      - 'tanzania-and-beyond/**'
+      - '.github/workflows/tanzania-and-beyond-checks.yml'
+  pull_request:
+    paths:
+      - 'tanzania-and-beyond/**'
+      - '.github/workflows/tanzania-and-beyond-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tanzania-and-beyond
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tanzania-and-beyond/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: node scripts/site.mjs build --public
+      - run: node scripts/check-illustrated-brief.mjs
+      - run: node scripts/check-inquiry-mail.mjs
+      - run: node scripts/check-accommodation-form.mjs
+      - run: node scripts/check-native-languages.mjs

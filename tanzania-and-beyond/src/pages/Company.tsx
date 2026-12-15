@@ -51,6 +51,7 @@ export function AboutPage({ language }: CompanyPageProps) {
       <section className="page-panel company-section" aria-labelledby="about-introduction">
         <h2 id="about-introduction">{update.tagline}</h2>
         {update.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        <p>Our wider tourism portfolio also includes Land of Nature Camps &amp; Lodges, a hospitality brand welcoming guests from Tanzania &amp; Beyond and our valued travel industry partners.</p>
       </section>
       <section className="company-section" aria-labelledby="about-reasons">
         <h2 id="about-reasons">{update.title}</h2>

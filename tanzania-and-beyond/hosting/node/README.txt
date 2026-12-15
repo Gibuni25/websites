@@ -39,3 +39,5 @@ Run node check-configuration.mjs after setting hosting environment variables. It
 LOCAL START
 Set the above environment variables, then run: node app.cjs
 PORT defaults to 3000. Hosting may assign PORT automatically.
+
+ACCOMMODATION_EMAIL: optional dedicated camp reservations inbox. If unset, accommodation enquiries go to RESERVATIONS_EMAIL and are clearly labelled in the dashboard and alerts. Configure and test a separate inbox before claiming operational separation.

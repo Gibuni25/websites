@@ -23,5 +23,10 @@ try {
   globalThis.fetch=async()=>new Response('{}',{status:500});
   await sendInquiryMail(env,{id:'failed',email:'failure@example.com',language:'en'});
   assert.equal((await db.prepare('SELECT status FROM inquiry_mail WHERE inquiry_id=? AND kind=?').bind('failed','receipt').first()).status,'failed');
+  await db.prepare('INSERT INTO safari_inquiries (id,name,email) VALUES (?,?,?)').bind('camp','Camp guest','camp@example.com').run();
+  globalThis.fetch=async (url,options)=>{messages.push(JSON.parse(options.body));return new Response('{}',{status:200});};
+  await sendInquiryMail({...env,ACCOMMODATION_EMAIL:'camps@example.com'},{id:'camp',email:'camp@example.com',language:'en',accommodation:true});
+  assert.equal(messages.at(-1).to[0],'camps@example.com');
+  assert.ok(messages.at(-1).subject.includes('accommodation'));
   console.log('Mock email checks passed: customer receipts, staff alerts, trade labels, duplicate suppression and recorded delivery failures. No real messages sent.');
 } finally {globalThis.fetch=original;db.close();await rm(folder,{recursive:true,force:true});}

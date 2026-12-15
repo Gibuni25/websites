@@ -66,6 +66,12 @@ export function StayPreview({ language }: { language: Language }) {
         <span className="eyebrow"><span />{text.eyebrow}</span>
         <h2 id="stays-title">{reviewCopy.camps.title}</h2><p>{reviewCopy.camps.description}</p>
       </div>
+      <div className="destination-grid accommodation-preview-categories">{[
+        ['Safari lodges & tented camps', 'Independent and affiliated accommodation selected for your wildlife route.'],
+        ['Forest & mountain retreats', 'A suitable base for trekking and time in the highlands.'],
+        ['Indian Ocean hideaways', 'Coastal stays to complete a personalised East African journey.'],
+      ].map(([title, description]) => <article className="page-panel" key={title}><h3>{title}</h3><p>{description}</p><a href="/stays">Explore accommodation choices</a></article>)}</div>
+      <h3 className="signature-camp-label">Our two signature camps, within a wider choice</h3>
       <div className="lodging-grid camp-grid">{camps.map(camp => <article key={camp.id} className="lodging-card">
         <CampPhoto camp={camp} language={language} />
         <div><h3>{camp.name}</h3><p>{camp.copy[language].summary}</p><div className="camp-actions stay-gallery-cta">
@@ -87,20 +93,25 @@ export function StaysPage({ language }: { language: Language }) {
         <h2 id="accommodation-choice-title">{reviewCopy.camps.tailored}</h2>
         <p>{reviewCopy.camps.tailoredDescription}</p>
         <div className="company-equal-grid accommodation-options">{[
-          ['Safari lodges & tented camps', 'Choose a lodge or tented camp around your wildlife interests, travel dates and preferred comfort. We plan stays across Tanzania and Kenya as well as the rest of your East African route.'],
-          ['Forest & highland stays', 'For Rwanda and Uganda, we help select a base around your trekking plans, access to the forest and the pace of your journey. Activity permits and accommodation are confirmed separately.'],
-          ['Coastal hotels & beach stays', 'Combine wildlife with time on Zanzibar’s coast. Tell us whether you prefer a quiet beach, time in Stone Town or a mix of both.'],
-          ['A stay that suits you', 'Share your budget, party size, children’s ages, accessibility needs and preferred facilities. Your personalised proposal confirms the named properties, room arrangements and availability.'],
-        ].map(([title, description]) => <article className="page-panel" key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
+          ['Tented safari camps', 'Canvas bedrooms bring the sounds of the bush closer. Choose camps around your wildlife route, season and comfort preferences.'],
+          ['Safari lodges', 'Explore lodge options near wildlife areas, with facilities and room arrangements confirmed individually in your proposal.'],
+          ['Beach retreats', 'Add Zanzibar’s coast to your safari, from quiet beach stays to time exploring Stone Town.'],
+          ['Forest retreats', 'Choose a convenient base for Rwanda and Uganda’s forest experiences, considering trekking access and travel time.'],
+          ['Exclusive retreats', 'Ask about more private settings and personalised arrangements. Dining, facilities and exclusive-use availability require confirmation.'],
+          ['Family accommodation', 'Tell us children’s ages and your preferred room layout. Family rooms and connecting accommodation are confirmed by property.'],
+        ].map(([title, description]) => <article className="page-panel" key={title}><h3>{title}</h3><p>{description}</p><a href={'/plan?interest=' + encodeURIComponent(title)}>Discuss this accommodation style</a></article>)}</div>
       </section>
       <section className="camp-showcase" aria-labelledby="owned-camps-title">
-        <h2 id="owned-camps-title">{text.ownCamps}</h2><p>Tanzania &amp; Beyond owns Land of Nature Camp in the Serengeti and Tarangire Nature Camp. Both are options within a wider accommodation portfolio; your safari can use other suitable properties.</p>
+        <p>Exceptional journeys deserve exceptional places to stay. From intimate tented camps to wilderness lodges, mountain retreats and Indian Ocean hideaways, accommodation complements your journey, interests and preferred travel style.</p>
+        <h2 id="owned-camps-title">{text.ownCamps}</h2><p>Our affiliated hospitality collection, Land of Nature Camps &amp; Lodges, includes Land of Nature Camp in the Serengeti and Tarangire Nature Camp. Tanzania &amp; Beyond owns these two camps. Both are options within a wider accommodation portfolio; your safari can use other suitable properties.</p>
         <div className="lodging-grid camp-grid">
           {camps.map(camp => <article className="lodging-card" key={camp.id}>
             <CampPhoto camp={camp} language={language} />
             <div><h3>{camp.name}</h3><p>{camp.copy[language].summary}</p>
               <a className="button button-outline stay-gallery-cta" href={getCampPath(camp.id)}
                 aria-label={`${text.viewCamp} · ${camp.name}`}>{text.viewCamp}</a>
+              <p><a href={camp.id === 'land-of-nature-camp' ? 'https://landofnaturecamps.com/' : 'https://tarangirenaturecamp.com/'} target="_blank" rel="noreferrer">Visit the independent camp website</a></p>
+              <a className="text-button" href={'/accommodation-enquiry?stay=' + camp.id}>Accommodation enquiry</a>
             </div>
           </article>)}
         </div>
@@ -121,7 +132,7 @@ export function CampDetailPage({ language, camp }: { language: Language; camp: C
       <header className="safari-itinerary-header">
         <span className="eyebrow"><MapPin size={15} aria-hidden="true" />{detail.location}</span>
         <h1 id="camp-title">{camp.name}</h1><p>{detail.summary}</p>
-        <div className="safari-itinerary-actions"><a className="button button-green" href={'/plan?stay=' + camp.id}>{copy.planAction}</a></div>
+        <div className="safari-itinerary-actions"><a className="button button-green" href={'/accommodation-enquiry?stay=' + camp.id}>{copy.planAction}</a></div>
       </header>
       <div className="safari-itinerary-content">
         <section className="camp-gallery" aria-labelledby="camp-gallery-title"><h2 id="camp-gallery-title">{launchCopy.camps.gallery}</h2>

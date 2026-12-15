@@ -1,0 +1,33 @@
+/* Illustrated brief: consistent landscape photography and readable content grids. */
+.moments-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; margin-top:2rem; }
+.moments-grid figure { margin:0; min-width:0; background:#1d3529; border-radius:.5rem; overflow:hidden; }
+.moments-grid .moment-lead { grid-column:span 2; grid-row:span 2; }
+.moments-grid a { display:block; }
+.moments-grid img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; display:block; transform:none!important; }
+.moments-grid .moment-lead img { aspect-ratio:1.45; }
+.moments-grid figcaption { padding:1rem; font-size:.95rem; line-height:1.5; color:#fff; }
+.moments-gallery p { max-width:48rem; color:#fff; }
+.country-guide section,.destination-practical,.experience-detail section,.travel-practical { margin-block:2rem; }
+.guide-hero { display:grid; grid-template-columns:1.1fr 1fr; gap:2rem; align-items:center; margin:1.5rem 0 2rem; }
+.guide-hero img,.experience-hero { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:.5rem; }
+.guide-hero h1 { font-size:clamp(2rem,4vw,3.5rem); }
+.guide-intro { font-size:1.15rem; max-width:65ch; margin-block:1.5rem; }
+.experience-hero { max-height:34rem; }
+.accommodation-enquiry { max-width:60rem; }
+.enquiry-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+.enquiry-fields label { display:grid; gap:.5rem; min-width:0; }
+.enquiry-fields input,.enquiry-fields select,.enquiry-fields textarea { width:100%; min-width:0; padding:.8rem; border:1px solid #a99f8c; border-radius:.3rem; color:#20392b; background:#fff; font:inherit; }
+.enquiry-fields .field-wide { grid-column:1/-1; }
+.enquiry-fields [hidden] { display:none; }
+.destination-menu-country ul { max-height:18rem; overflow:auto; }
+@media(max-width:760px) { .guide-hero { grid-template-columns:1fr; } .moments-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .moments-grid .moment-lead { grid-column:1/-1; grid-row:auto; } }
+@media(max-width:480px) { .moments-grid,.enquiry-fields { grid-template-columns:1fr; } .moments-grid .moment-lead { grid-column:auto; } }
+
+.monthly-table-wrap { overflow-x:auto; }
+.monthly-guide table { width:100%; border-collapse:collapse; font-size:1rem; }
+.monthly-guide th,.monthly-guide td { text-align:start; padding:1rem; border-bottom:1px solid #c8c0ac; vertical-align:top; }
+.monthly-guide thead { background:#234333; color:white; }
+.accommodation-preview-categories { margin-block:2rem; }
+.signature-camp-label { margin-block:2rem 1rem; }
+/* Preserve the full upright gerenuk within the same landscape frame. */
+.destination-photo img[src*="brief-samburu"], .destination-detail-photo img[src*="brief-samburu"] { object-fit:contain!important; background:#e9e7db; }

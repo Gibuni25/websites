@@ -20,6 +20,8 @@ import { SiteFooter } from './layout/SiteFooter';
 import { SiteHeader } from './layout/SiteHeader';
 import { AboutPage, AdvisorsPage, ContactPage, FleetPage, ResponsiblePage } from './pages/Company';
 import { ActivitiesPage, DestinationDetailPage, DestinationsPage, DiscoverPage } from './pages/Discover';
+import { AccommodationEnquiry } from './pages/AccommodationEnquiry';
+import { CountryPage, ExperiencePage, MigrationPage } from './pages/Guides';
 import { TravelInfoPage } from './pages/TravelInfo';
 import { HomePage } from './pages/Home';
 import { PlanPage } from './pages/Plan';
@@ -62,6 +64,10 @@ export function App(initial: { pathname?: string; search?: string; language?: La
     itinerary: page.kind === 'itinerary' ? page.journey.name[language] : words.nav.safaris,
     discover: discover.discover,
     destinations: discover.destinations,
+    country: page.kind === 'country' ? page.country : discover.destinations,
+    experience: page.kind === 'experience' ? activities.find(item => item.id === page.id)?.title[language] : discover.activities,
+    migration: 'Great Migration Seasonal Guide',
+    accommodationEnquiry: 'Accommodation Enquiry',
     destination: page.kind === 'destination' ? page.destination.name[language] : discover.destinations,
     stays: discover.stays,
     camp: page.kind === 'camp' ? page.camp.name : discover.stays,
@@ -132,6 +138,10 @@ export function App(initial: { pathname?: string; search?: string; language?: La
       onCurrency={value => { setCurrency(value); setPreference('currency', value); }} />
 
     <main id="main">
+        {page.kind === 'country' && <CountryPage country={page.country} language={language} />}
+        {page.kind === 'experience' && <ExperiencePage id={page.id} language={language} />}
+        {page.kind === 'migration' && <MigrationPage />}
+      {page.kind === 'accommodationEnquiry' && <AccommodationEnquiry stay={query.get('stay')} />}
       {page.kind === 'home' && <HomePage language={language} safariOptions={safariOptions} whatsapp={config?.whatsappUrl} reviewOptions={config?.reviews} onFilm={() => setMode('movie')} onEnquiry={id => reportConversion(config?.ads, 'lead', id)} />}
       {page.kind === 'safaris' && <SafariCatalogue {...safariOptions} />}
       {page.kind === 'itinerary' && <SafariItinerary journey={page.journey} language={language}

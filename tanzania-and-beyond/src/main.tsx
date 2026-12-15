@@ -14,3 +14,5 @@ import './styles/review.css';
 import './styles/media-fit.css';
 
 createRoot(document.getElementById('root')!).render(<App />);
+
+import './styles/brief.css';

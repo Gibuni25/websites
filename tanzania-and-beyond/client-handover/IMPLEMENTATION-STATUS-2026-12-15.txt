@@ -1,0 +1,21 @@
+TANZANIA & BEYOND — ILLUSTRATED BRIEF IMPLEMENTATION
+15 December 2026
+
+IMPLEMENTED IN SOURCE / REVIEW BUILD
+76 public pages; 21 destinations across four East African countries; four country overview pages; 23 individual experience pages; seasonal migration guide; 12-month general safari planning table; expanded practical travel guidance; downloadable English pre-departure PDF.
+New homepage positioning, statistics without repeated camp ownership, exact Why Travel With Us copy, eight-photo Moments That Stay With You gallery, broader accommodation choices, founder/PBS feature, community story and closing enquiry wording.
+Six accommodation categories, independent camp website links, clear ownership disclosure and a separate accommodation enquiry form. Camp enquiries are validated, saved, labelled and can be routed to a dedicated inbox with ACCOMMODATION_EMAIL.
+New licensed destination/experience photographs and safari-essentials imagery; existing 4K desktop/1080p mobile muted autoplay film retained. Photographs are not upscaled and new images are not claimed to be 4K.
+All existing journeys and Uganda Gorilla & Chimpanzee Adventure retained; all trips customisable; no public $500/day starting price restored.
+Eleven language options retained. New copy has machine-assisted translation drafts in the ten non-English dictionaries; fluent review is still needed.
+
+NOT YET LIVE ON LODGEBRIDGE
+A GitHub push does not automatically deploy to DirectAdmin. Hosting application path, supported Node runtime, restart method, deployment access, database persistence/backups and staging rollout must be confirmed first. Existing enquiry data must be backed up and migration requirements agreed.
+
+PENDING
+Business approvals and missing photographs are listed in ILLUSTRATED-BRIEF-PENDING-APPROVALS.txt and the updated illustrated-brief checklist.
+Live Tripadvisor widget code, real email delivery and accommodation inbox test, payments, Google services and WhatsApp account integrations still require account setup and live verification.
+Phone/tablet/desktop visual checks remain unverified because the managed browser preview relay timed out. Code, local routes/media, form submissions and Node runtime checks are separate technical verification.
+
+DEPLOYMENT SAFETY
+Do not overwrite other projects in this repository or lodgebridge.com. Keep app.cjs/server files, database, .env and backups outside public_html. Store deployment secrets in GitHub/hosting secret settings, never source control or chat.
