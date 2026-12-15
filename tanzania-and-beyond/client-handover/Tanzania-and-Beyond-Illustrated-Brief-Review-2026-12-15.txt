@@ -1,0 +1,21 @@
+TANZANIA & BEYOND — ILLUSTRATED BRIEF AUDIT
+15 December 2026
+
+Read-only review: no website changes applied.
+
+Scope: current project / ChatGPT preview version 55, commit cc8cda8; live Lodgebridge homepage spot-check. All seven embedded reference photos reviewed.
+
+84 grouped requirements: 18 Done, 44 Partial, 12 Not done, 10 Confirm first. These counts are not a completion percentage.
+
+The live Lodgebridge homepage is behind the preview: it still shows Our Camps and the two-company-owned-camps statistic.
+
+The Word file contains the full checklist and GitHub-to-Lodgebridge deployment findings. The CSV provides a trackable copy of all 84 brief requirements.
+
+KEY OUTSTANDING WORK
+Country introductions and seven extra destination pages (Samburu, Ol Pejeta, Lake Nakuru, Akagera, Nyungwe, Queen Elizabeth, Murchison Falls); standard destination practical detail; individual experience pages; expanded travel guidance and downloadable pre-departure guide; 8–12-photo homepage gallery; revised six reasons; homepage founder feature; visible independent accommodation selection; separate camp reservations; approved trade-protection policy; new statistics/copy; live testimonials; original-photo curation and permission checks.
+
+RECENT-INSTRUCTION CONFLICTS
+Resolve camp statistic (2 Signature Safari Camps vs remove/add 100% local), Destinations aerial vs migration, Travel Information airport vs safari essentials, three-scene ribbon vs larger gallery, Stay Closer to Nature vs Exceptional Places to Stay, and giraffe film vs migration/vehicle hero. Reconcile premium positioning with the established affordable/mid-range niche. Preserve Uganda.
+
+DEPLOYMENT FEASIBILITY
+GitHub pushes work. GitHub reports zero Actions workflows. Existing secret names could not be verified (403 integration access limit); do not assume absent. The live HTTPS homepage and /api/config respond, but hosting runtime, deployment access, application folder, restart method and private database have not been verified. A secure limited deployment pipeline is feasible after the host/runtime/access are confirmed. Scope it to tanzania-and-beyond only, test staging first, preserve configuration/database/backups and retain rollback. The existing downloadable ZIP is older than current preview and must be refreshed. No pipeline, secrets or live hosting changes were made in this review.
