@@ -882,9 +882,12 @@ html[data-site="tarangire-nature-camp"] .home-page .closing-section::after { bor
 html[data-site="tarangire-nature-camp"] .site-header--overlay { background: linear-gradient(180deg, rgba(20,25,19,.58), transparent); }
 html[data-site="tarangire-nature-camp"] .site-header--overlay.site-header--scrolled { background: rgba(255,253,248,.97); }
 .hero { background-color: var(--forest); }
-.hero-photo { position: absolute; z-index: 0; inset: 0; background-color: var(--forest); background-position: center 56%; background-repeat: no-repeat; background-size: cover; animation: hero-photo-reveal .75s ease both; }
+.hero-photo { position: absolute; z-index: 0; inset: 0; overflow: hidden; background-color: var(--forest); }
+.hero-photo-image { position: absolute; inset: 0; background-color: var(--forest); background-position: center 56%; background-repeat: no-repeat; background-size: cover; }
+.hero-photo-image--incoming { z-index: 1; opacity: 0; transition: opacity .48s cubic-bezier(.22,.61,.36,1); }
+.hero-photo-image--incoming.is-visible { opacity: 1; }
 .hero--sample { min-height: 100svh; max-height: none; }
-.hero--sample .hero-photo { background-position: center 54%; }
+.hero--sample .hero-photo-image { background-position: center 54%; }
 .hero--sample .hero-shade { z-index: 1; background: linear-gradient(90deg, rgba(25,28,21,.5), rgba(25,28,21,.2) 50%, rgba(25,28,21,.16)), linear-gradient(0deg, rgba(18,24,18,.48), rgba(18,24,18,.08) 60%, rgba(18,24,18,.25)); }
 .hero--sample .hero-layout--sample { display: flex; align-items: center; flex-direction: row; justify-content: center; gap: 0; padding-top: 82px; }
 .hero--sample .hero-copy--sample { max-width: 1080px; padding-block: 115px 100px; text-align: center; }
@@ -906,7 +909,6 @@ html[data-site="tarangire-nature-camp"] .site-header--overlay.site-header--scrol
 .hero-carousel-arrow:hover { background: white; color: var(--forest); }
 .hero-carousel-arrow:focus-visible { outline-color: white; }
 .hero-carousel-arrow svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-@keyframes hero-photo-reveal { from { opacity: .45; } to { opacity: 1; } }
 @media (max-width: 700px) {
   .site-header--overlay .menu-toggle { border-color: rgba(255,255,255,.6); }
   .site-header--overlay .menu-toggle span { background: white; }

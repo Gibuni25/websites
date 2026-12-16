@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { site } from './data.jsx';
 import { bookingApiConfigured, sendBookingRequest } from './bookingApi.js';
@@ -52,16 +52,93 @@ function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false })
   const sampleStyle = !compact;
   const heroPhotos = sampleStyle ? homepagePhotos : [photo];
   const [photoIndex, setPhotoIndex] = useState(0);
+  const [visiblePhoto, setVisiblePhoto] = useState(heroPhotos[0] ?? photo);
+  const [incomingPhoto, setIncomingPhoto] = useState(null);
+  const [incomingVisible, setIncomingVisible] = useState(false);
   const [photosPaused, setPhotosPaused] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const warmedPhotos = useRef(new Map());
+
+  useEffect(() => {
+    if (!sampleStyle || heroPhotos.length < 2) return undefined;
+    const nextPhoto = heroPhotos[(photoIndex + 1) % heroPhotos.length];
+    if (warmedPhotos.current.has(nextPhoto)) return undefined;
+
+    const image = new window.Image();
+    image.decoding = 'async';
+    image.src = nextPhoto;
+    warmedPhotos.current.set(nextPhoto, image);
+    if (warmedPhotos.current.size > 3) {
+      const activePhoto = heroPhotos[photoIndex % heroPhotos.length];
+      const expiredPhoto = [...warmedPhotos.current.keys()].find((src) => src !== nextPhoto && src !== activePhoto);
+      if (expiredPhoto) warmedPhotos.current.delete(expiredPhoto);
+    }
+    return undefined;
+  }, [heroPhotos, photoIndex, sampleStyle]);
+
   useEffect(() => {
     if (compact || photosPaused || heroPhotos.length < 2) return undefined;
-    const timer = window.setInterval(() => setPhotoIndex((index) => (index + 1) % heroPhotos.length), 8000);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        setPhotoIndex((index) => (index + 1) % heroPhotos.length);
+      }
+    }, 6000);
     return () => window.clearInterval(timer);
-  }, [compact, heroPhotos.length, photosPaused]);
+  }, [compact, heroPhotos.length, photoIndex, photosPaused]);
+
   const currentPhoto = heroPhotos[photoIndex % heroPhotos.length] ?? photo;
+
+  useEffect(() => {
+    if (currentPhoto === visiblePhoto) return undefined;
+
+    let cancelled = false;
+    let finishTimer;
+    let image = warmedPhotos.current.get(currentPhoto);
+    if (!image) {
+      image = new window.Image();
+      image.decoding = 'async';
+      image.src = currentPhoto;
+      warmedPhotos.current.set(currentPhoto, image);
+    }
+
+    const beginTransition = () => {
+      if (cancelled) return;
+      const reveal = () => {
+        if (cancelled) return;
+        setIncomingPhoto(currentPhoto);
+        window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+          if (cancelled) return;
+          setIncomingVisible(true);
+          finishTimer = window.setTimeout(() => {
+            if (cancelled) return;
+            setVisiblePhoto(currentPhoto);
+            setIncomingPhoto(null);
+            setIncomingVisible(false);
+          }, 480);
+        }));
+      };
+
+      if (typeof image.decode === 'function') image.decode().catch(() => {}).then(reveal);
+      else reveal();
+    };
+
+    if (image.complete) beginTransition();
+    else {
+      image.onload = beginTransition;
+      image.onerror = beginTransition;
+    }
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(finishTimer);
+    };
+  }, [currentPhoto, visiblePhoto]);
+
   const feature = site.home.stats[0];
   return <section className={`hero${compact ? ' hero--compact' : ' hero--home'}${sampleStyle ? ' hero--sample' : ''}`}>
-    <div key={currentPhoto} className="hero-photo" aria-hidden="true" style={{ backgroundImage: `url("${currentPhoto}")` }} />
+    <div className="hero-photo" aria-hidden="true">
+      <div className="hero-photo-image" style={{ backgroundImage: `url("${visiblePhoto}")` }} />
+      {incomingPhoto && <div className={`hero-photo-image hero-photo-image--incoming${incomingVisible ? ' is-visible' : ''}`} style={{ backgroundImage: `url("${incomingPhoto}")` }} />}
+    </div>
     <div className="hero-shade" />
     <div className={`hero-layout content-width${sampleStyle ? ' hero-layout--sample' : ''}`}>
       <div className={`hero-copy${sampleStyle ? ' hero-copy--sample' : ''}`}>
