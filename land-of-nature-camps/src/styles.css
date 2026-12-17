@@ -911,9 +911,13 @@ html[data-site="tarangire-nature-camp"] .home-page .closing-section::after { bor
 }
 .hero { background-color: var(--forest); }
 .hero-photo { position: absolute; z-index: 0; inset: 0; overflow: hidden; background-color: var(--forest); }
-.hero-photo-image { position: absolute; inset: 0; background-color: var(--forest); background-position: center 56%; background-repeat: no-repeat; background-size: cover; }
-.hero-photo-image--incoming { z-index: 1; opacity: 0; transition: opacity .48s cubic-bezier(.22,.61,.36,1); }
-.hero-photo-image--incoming.is-visible { opacity: 1; }
+.hero-photo-image { position: absolute; inset: 0; background-color: var(--forest); background-position: center 56%; background-repeat: no-repeat; background-size: cover; transition: transform .38s cubic-bezier(.22,.61,.36,1); }
+.hero-photo-image--outgoing-next { transform: translateX(-100%); }
+.hero-photo-image--outgoing-previous { transform: translateX(100%); }
+.hero-photo-image--incoming { z-index: 1; }
+.hero-photo-image--incoming-next { transform: translateX(100%); }
+.hero-photo-image--incoming-previous { transform: translateX(-100%); }
+.hero-photo-image--incoming.is-visible { transform: translateX(0); }
 .hero--sample .hero-photo-image { background-position: center 54%; }
 .hero-shade { z-index: 1; }
 .hero--sample .hero-layout--sample { display: flex; align-items: center; flex-direction: row; justify-content: center; gap: 0; }

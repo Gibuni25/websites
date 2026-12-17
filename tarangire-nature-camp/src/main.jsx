@@ -62,6 +62,7 @@ function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false })
   const [visiblePhoto, setVisiblePhoto] = useState(heroPhotos[0] ?? photo);
   const [incomingPhoto, setIncomingPhoto] = useState(null);
   const [incomingVisible, setIncomingVisible] = useState(false);
+  const [slideDirection, setSlideDirection] = useState('next');
   const [photosPaused, setPhotosPaused] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const warmedPhotos = useRef(new Map());
 
@@ -86,9 +87,10 @@ function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false })
     if (compact || photosPaused || heroPhotos.length < 2) return undefined;
     const timer = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
+        setSlideDirection('next');
         setPhotoIndex((index) => (index + 1) % heroPhotos.length);
       }
-    }, 6000);
+    }, 5000);
     return () => window.clearInterval(timer);
   }, [compact, heroPhotos.length, photoIndex, photosPaused]);
 
@@ -120,7 +122,7 @@ function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false })
             setVisiblePhoto(currentPhoto);
             setIncomingPhoto(null);
             setIncomingVisible(false);
-          }, 480);
+          }, 400);
         }));
       };
 
@@ -138,13 +140,18 @@ function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false })
       cancelled = true;
       window.clearTimeout(finishTimer);
     };
-  }, [currentPhoto, visiblePhoto]);
+  }, [currentPhoto, slideDirection, visiblePhoto]);
+
+  const changePhoto = (direction) => {
+    setSlideDirection(direction);
+    setPhotoIndex((index) => (index + (direction === 'next' ? 1 : -1) + heroPhotos.length) % heroPhotos.length);
+  };
 
   const feature = site.home.stats[0];
   return <section className={`hero${compact ? ' hero--compact' : ' hero--home'}${sampleStyle ? ' hero--sample' : ''}`}>
     <div className="hero-photo" aria-hidden="true">
-      <div className="hero-photo-image" style={{ backgroundImage: `url("${visiblePhoto}")` }} />
-      {incomingPhoto && <div className={`hero-photo-image hero-photo-image--incoming${incomingVisible ? ' is-visible' : ''}`} style={{ backgroundImage: `url("${incomingPhoto}")` }} />}
+      <div className={`hero-photo-image${incomingVisible ? ` hero-photo-image--outgoing-${slideDirection}` : ''}`} style={{ backgroundImage: `url("${visiblePhoto}")` }} />
+      {incomingPhoto && <div className={`hero-photo-image hero-photo-image--incoming hero-photo-image--incoming-${slideDirection}${incomingVisible ? ' is-visible' : ''}`} style={{ backgroundImage: `url("${incomingPhoto}")` }} />}
     </div>
     <div className="hero-shade" />
     <div className={`hero-layout content-width${sampleStyle ? ' hero-layout--sample' : ''}`}>
@@ -164,10 +171,10 @@ function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false })
     </div>
     {sampleStyle && <a className="hero-scroll hero-scroll--sample" href="#main-content"><svg aria-hidden="true" viewBox="0 0 24 36"><rect x="4" y="2" width="16" height="27" rx="8" /><path d="M12 8v6" /></svg><span>Scroll to Discover</span></a>}
     {sampleStyle && heroPhotos.length > 1 && <div className="hero-carousel-controls" role="group" aria-label="Homepage photo controls">
-      <button type="button" className="hero-carousel-arrow" aria-label="Show previous photo" onClick={() => setPhotoIndex((index) => (index - 1 + heroPhotos.length) % heroPhotos.length)}><Arrow diagonal /></button>
+      <button type="button" className="hero-carousel-arrow" aria-label="Show previous photo" onClick={() => changePhoto('previous')}><Arrow diagonal /></button>
       <span aria-hidden="true">{String(photoIndex + 1).padStart(2, '0')} / {String(heroPhotos.length).padStart(2, '0')}</span>
       <button type="button" className="hero-carousel-arrow" aria-label={photosPaused ? 'Play automatic photo rotation' : 'Pause automatic photo rotation'} onClick={() => setPhotosPaused((paused) => !paused)}>{photosPaused ? <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4l9 6-9 6z" /></svg> : <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10m6-10v10" /></svg>}</button>
-      <button type="button" className="hero-carousel-arrow" aria-label="Show next photo" onClick={() => setPhotoIndex((index) => (index + 1) % heroPhotos.length)}><Arrow /></button>
+      <button type="button" className="hero-carousel-arrow" aria-label="Show next photo" onClick={() => changePhoto('next')}><Arrow /></button>
     </div>}
     {!compact && !sampleStyle && <span className="hero-caption">{site.location}</span>}
   </section>;
