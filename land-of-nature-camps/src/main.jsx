@@ -143,8 +143,8 @@ function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false })
   const feature = site.home.stats[0];
   return <section className={`hero${compact ? ' hero--compact' : ' hero--home'}${sampleStyle ? ' hero--sample' : ''}`}>
     <div className="hero-photo" aria-hidden="true">
-      <div className={`hero-photo-image${incomingVisible ? ` hero-photo-image--outgoing-${slideDirection}` : ''}`} style={{ backgroundImage: `url("${visiblePhoto}")` }} />
-      {incomingPhoto && <div className={`hero-photo-image hero-photo-image--incoming hero-photo-image--incoming-${slideDirection}${incomingVisible ? ' is-visible' : ''}`} style={{ backgroundImage: `url("${incomingPhoto}")` }} />}
+      <div key={visiblePhoto} className={`hero-photo-image${incomingVisible ? ` hero-photo-image--outgoing-${slideDirection}` : ''}`} style={{ backgroundImage: `url("${visiblePhoto}")` }} />
+      {incomingPhoto && <div key={incomingPhoto} className={`hero-photo-image hero-photo-image--incoming hero-photo-image--incoming-${slideDirection}${incomingVisible ? ' is-visible' : ''}`} style={{ backgroundImage: `url("${incomingPhoto}")` }} />}
     </div>
     <div className="hero-shade" />
     <div className={`hero-layout content-width${sampleStyle ? ' hero-layout--sample' : ''}`}>
