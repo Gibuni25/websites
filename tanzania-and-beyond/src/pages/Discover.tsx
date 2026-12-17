@@ -1,3 +1,4 @@
+import { ResponsiveImage } from '../features/ResponsiveImage';
 import { Binoculars, Compass, MapPin, MoonStar, Trees, Heart, Coffee, Sunset, Leaf, GraduationCap } from 'lucide-react';
 import { siteCopy } from '../content';
 import type { Language } from '../content';
@@ -13,7 +14,7 @@ import { activityPhotos, mediaSources, safariGallery } from '../supplied-media';
 import { stockPhoto, stockDestinations } from '../stock-media';
 
 const discoverySections = [
-  { href: '/destinations', key: 'destinations', image: 'brief-migration-vehicle-1600.webp', width: 1350, height: 760 },
+  { href: '/destinations', key: 'destinations', image: 'guest-river-crossing-1600.webp', width: 1350, height: 760 },
   { href: '/stays', key: 'stays', image: 'safari-tent-interior.webp', width: 1200, height: 800 },
   { href: '/activities', key: 'activities', image: 'brief-elephant-safari-guests-1600.webp', width: 1600, height: 1067 },
   { href: '/travel-info', key: 'travel', image: 'brief-travel-essentials-1600.webp', width: 1600, height: 1067 },
@@ -26,7 +27,7 @@ function DiscoverShortcuts({ language }: { language: Language }) {
   return <div className="discovery-shortcuts">{discoverySections.map(item => {
     const photo = item;
     return <a key={item.href} href={item.href} className="discovery-shortcut">
-      <img src={'/media/' + photo.image} width={photo.width} height={photo.height}
+      <ResponsiveImage src={'/media/' + photo.image} width={photo.width} height={photo.height}
         alt={item.key === 'activities' ? 'Guests watching elephants from a safari vehicle' : item.key === 'travel' ? 'Travel essentials: map, camera and binoculars' : ''} loading="lazy" />
       <strong>{copy[item.key]}</strong>
     </a>;
@@ -70,7 +71,7 @@ function DestinationCard({ destination, language }: { destination: Destination; 
   const image = photo?.file || destination.image;
   return <article className={'destination-card' + (destination.image ? ' destination-with-photo' : '')}>
     {image && <a className="destination-photo" href={href} aria-label={destination.name[language]}>
-      <img src={'/media/' + image} width="850" height="540" alt={language === 'en' ? photo?.alt || destination.name.en : destination.name.es} loading="lazy" style={{ objectPosition: photo?.position }} />
+      <ResponsiveImage src={'/media/' + image} width="850" height="540" alt={language === 'en' ? photo?.alt || destination.name.en : destination.name.es} loading="lazy" style={{ objectPosition: photo?.position }} />
     </a>}
     <div className="destination-card-content">
       <span className="eyebrow">{countries[destination.country][language]}</span>
@@ -117,7 +118,7 @@ export function DestinationDetailPage({ language, destination }: { language: Lan
     </div>
     <div className={image ? 'detail-layout' : 'detail-layout detail-layout-text'}>
       {image && <figure className="detail-image destination-detail-photo">
-        <img src={'/media/' + image} width="1200" height="760" alt={language === 'en' ? photo?.alt || destination.name.en : destination.name.es} fetchPriority="high" style={{ objectPosition: photo?.position }} />
+        <ResponsiveImage src={'/media/' + image} width="1200" height="760" alt={language === 'en' ? photo?.alt || destination.name.en : destination.name.es} fetchPriority="high" style={{ objectPosition: photo?.position }} />
         {destination.id === 'arusha-national-park' && <figcaption className="fine-print">{language === 'es' ? 'Monte Meru visto desde Arusha.' : 'Mount Meru seen from Arusha.'}</figcaption>}
       </figure>}
       <section className="page-panel detail-panel">
@@ -157,7 +158,7 @@ export function ActivitiesPage({ language }: { language: Language }) {
         const fullSource = image?.startsWith('free-') ? image.replace('-1600.webp', '-original.webp') : image;
         const ActivityIcon = ({canopy: Trees, 'night-drives': MoonStar, honeymoon: Heart, 'bush-breakfast': Coffee, sundowners: Sunset, conservation: Leaf, education: GraduationCap} as Record<string, typeof Trees>)[item.id] || Leaf;
         return <article className="destination-card activity-card" id={item.id} key={item.id}>
-        {image && <a className="destination-photo" href={'/media/' + fullSource} target="_blank" rel="noreferrer" aria-label={(language === 'es' ? 'Abrir foto: ' : 'Open photo: ') + item.title[language]}><img {...mediaSources(image)} width="1600" height="1067" alt={supplied?.alt[language] || item.title[language]} style={{ objectPosition: supplied?.position }} loading="lazy" decoding="async" /></a>}
+        {image && <a className="destination-photo" href={'/media/' + fullSource} target="_blank" rel="noreferrer" aria-label={(language === 'es' ? 'Abrir foto: ' : 'Open photo: ') + item.title[language]}><ResponsiveImage {...mediaSources(image)} width="1600" height="1067" alt={supplied?.alt[language] || item.title[language]} style={{ objectPosition: supplied?.position }} loading="lazy" decoding="async" /></a>}
         {illustrated && <div className="activity-illustration" data-activity={item.id}><ActivityIcon size={58} strokeWidth={1.2} aria-hidden="true" /><span>{item.category[language]}</span></div>}
         <div className="destination-card-content">
           <span className="eyebrow"><Binoculars size={16} aria-hidden="true" />{item.category[language]}</span>
@@ -174,7 +175,7 @@ export function ActivitiesPage({ language }: { language: Language }) {
           const original = { file: photo.fullFile, width: photo.width, height: photo.height };
           return <figure key={photo.file}>
           <a href={'/media/' + original.file} target="_blank" rel="noreferrer" aria-label={(language === 'es' ? 'Abrir fotografía completa: ' : 'Open full-size photo: ') + photo.alt[language]}>
-            <img src={'/media/' + photo.file} srcSet={`/media/${photo.file.replace('-1600.webp', '-800.webp')} 800w, /media/${photo.file} 1600w`} sizes="(max-width: 680px) 100vw, 50vw" alt={photo.alt[language]} width={original.width} height={original.height} loading="lazy" decoding="async" />
+            <ResponsiveImage src={'/media/' + photo.file} srcSet={`/media/${photo.file.replace('-1600.webp', '-800.webp')} 800w, /media/${photo.file} 1600w`} sizes="(max-width: 680px) 100vw, 50vw" alt={photo.alt[language]} width={original.width} height={original.height} loading="lazy" decoding="async" />
           </a>
           <figcaption>{photo.alt[language]} <span>{language === 'es' ? 'Ver imagen completa' : 'View full image'}</span></figcaption>
         </figure>})}</div>

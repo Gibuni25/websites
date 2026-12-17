@@ -17,7 +17,7 @@ const labels = {
   },
 };
 
-export function QuickPlanner({ language, onSuccess, whatsapp }: { language: Language; onSuccess: (id: string) => void; whatsapp?: string | null }) {
+export function QuickPlanner({ language, onSuccess, whatsapp, idPrefix = 'quick-planner' }: { language: Language; onSuccess: (id: string) => void; whatsapp?: string | null; idPrefix?: string }) {
   const copy = ui[language];
   const words = labels[language];
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
@@ -33,8 +33,8 @@ export function QuickPlanner({ language, onSuccess, whatsapp }: { language: Lang
       setStatus('error');
     }
   }
-  return <section className="quick-planner page-panel" id="start-planning" aria-labelledby="quick-planner-title">
-    <h2 id="quick-planner-title">{words.title}</h2>
+  return <section className="quick-planner page-panel" id={idPrefix === 'quick-planner' ? 'start-planning' : idPrefix} aria-labelledby={idPrefix + '-title'}>
+    <h2 id={idPrefix + '-title'}>{words.title}</h2>
     {reference ? <div role="status"><p><strong>{copy.leadSuccess}</strong></p><p>{copy.reference} {reference}</p></div> : <>
       <p className="quick-planner-intro">{words.intro}</p>
       <form className="form-grid" onSubmit={submit}>

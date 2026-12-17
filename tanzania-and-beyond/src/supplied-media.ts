@@ -4,7 +4,7 @@ import { stockPhoto } from './stock-media';
 type Photo = { file: string; alt: Record<Language, string>; position?: string };
 const photo = (name: string, en: string, es: string, position = '50% 50%'): Photo => ({ file: `guest-${name}-1600.webp`, alt: { en, es }, position });
 export const activityPhotos: Record<string, Photo> = {
-  'zanzibar-experiences': stockPhoto('zanzibar-coast'),
+  'zanzibar-experiences': stockPhoto('stone-town-walk'),
   mountain: stockPhoto('kilimanjaro-clear'), coast: stockPhoto('zanzibar-coast'),
   'stone-town': stockPhoto('stone-town-walk'), 'spice-farms': stockPhoto('fresh-nutmeg'),
   snorkelling: stockPhoto('zanzibar-snorkelling'), jozani: stockPhoto('jozani-colobus'),
@@ -33,8 +33,8 @@ export const journeyPhotos: Record<string, Photo> = {
 };
 
 export const safariGallery = [
-  stockPhoto('cheetah-family-kenya'), stockPhoto('ngorongoro-young-lions'), stockPhoto('amboseli-elephants'),
-  stockPhoto('young-gorilla'), stockPhoto('lioness-cub'), stockPhoto('kibale-chimpanzee-close'),
+  stockPhoto('cheetah-mother-cubs'), stockPhoto('ngorongoro-young-lions'), stockPhoto('amboseli-elephants'),
+  stockPhoto('bwindi-gorilla'), stockPhoto('lioness-cub'), stockPhoto('kibale-chimpanzee-close'),
 ];
 
 export function mediaSources(file: string, sizes = '(max-width: 680px) 100vw, (max-width: 1000px) 50vw, 33vw') {

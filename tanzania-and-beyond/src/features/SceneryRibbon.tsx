@@ -1,3 +1,4 @@
+import { ResponsiveImage } from './ResponsiveImage';
 import type { Language } from '../content';
 import { stockPhoto } from '../stock-media';
 
@@ -5,11 +6,11 @@ const supplied = [
   { file: 'brief-migration-vehicle-1600.webp', alt: 'Safari vehicle among zebras and wildebeest' },
   { file: 'brief-three-cheetahs-1600.webp', alt: 'Three cheetahs together on a grassy rise' },
 ];
-const stock = ['kilimanjaro-elephant-scene', 'lioness-cub', 'zanzibar-coast', 'young-gorilla'].map(id => {
+const stock = ['kilimanjaro-elephant-scene', 'lioness-cub', 'fresh-nutmeg', 'ngorongoro-young-lions'].map(id => {
   const photo = stockPhoto(id); return { file: photo.file, alt: photo.alt.en };
 });
 const moments = [...supplied, ...stock,
-  { file: 'tarangire-camp-aerial.webp', alt: 'Golden evening light over Tarangire' },
+  { file: 'guest-crater-landscape-1600.webp', alt: 'Rainbow and changing light over a volcanic crater landscape' },
   { file: 'guest-balloon-flight-1600.webp', alt: 'A balloon safari above the plains' },
 ];
 export function SceneryRibbon({ language }: { language: Language }) {
@@ -17,7 +18,7 @@ export function SceneryRibbon({ language }: { language: Language }) {
     <h2 id="scenery-title">{language === 'es' ? 'Momentos que se quedan contigo' : 'Moments That Stay With You'}</h2>
     <p>{language === 'es' ? 'La belleza salvaje y los encuentros inolvidables de África Oriental.' : 'The wild beauty, remarkable people and unforgettable encounters that make East Africa unlike anywhere else.'}</p>
     <div className="moments-grid">{moments.map((photo, index) => <figure key={photo.file} className={index === 0 ? 'moment-lead' : ''}>
-      <a href={'/media/' + photo.file} target="_blank" rel="noreferrer" aria-label={'View full photograph: ' + photo.alt}><img src={'/media/' + photo.file} alt={photo.alt} width="1600" height="1067" loading="lazy" /></a>
+      <a href={'/media/' + photo.file} target="_blank" rel="noreferrer" aria-label={'View full photograph: ' + photo.alt}><ResponsiveImage src={'/media/' + photo.file} alt={photo.alt} width="1600" height="1067" loading="lazy" /></a>
       <figcaption>{photo.alt}</figcaption>
     </figure>)}</div>
   </div></section>;

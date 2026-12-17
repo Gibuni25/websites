@@ -1,3 +1,4 @@
+import { collectPublicMedia } from './public-media.mjs';
 import { build, transform } from 'esbuild';
 import { chmod, cp, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { resolve, relative, dirname } from 'node:path';
@@ -14,7 +15,8 @@ await cp('drizzle', output + '/drizzle', { recursive: true });
 await cp('LAUNCH-GUIDE.md', output + '/LAUNCH-GUIDE.md');
 await cp('MEDIA-LICENSES.json', output + '/MEDIA-LICENSES.json');
 await cp('REVIEW-NOTES.md', output + '/REVIEW-NOTES.md');
-await cp('dist/client', output + '/public', { recursive: true, filter: path => !path.endsWith('/downloads') && !path.endsWith('.zip') && !path.endsWith('.bin') && !/\/safari-(?:hero-(?:full-hd|mobile)|film(?:-hd)?)\.mp4$/.test(path) && !/\/(lucas-john-mhina-portrait|hope-girls-boys-school)\.webp$/.test(path) });
+const requiredMedia = await collectPublicMedia();
+await cp('dist/client', output + '/public', { recursive: true, filter: path => (!path.startsWith('dist/client/media/') || requiredMedia.has('/media/' + path.split('/').at(-1))) && !path.endsWith('/downloads') && !path.endsWith('.zip') && !path.endsWith('.bin') && !/\/safari-(?:hero-(?:full-hd|mobile)|film(?:-hd)?)\.mp4$/.test(path) && !/\/(lucas-john-mhina-portrait|hope-girls-boys-school)\.webp$/.test(path) });
 for (const file of ['free-safari-film.mp4', 'free-safari-film-mobile.mp4', 'free-safari-film-poster.webp']) {
   if ((await stat(output + '/public/media/' + file)).size < 100) throw new Error('Missing safari film asset: ' + file);
 }

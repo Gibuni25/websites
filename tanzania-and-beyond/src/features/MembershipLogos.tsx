@@ -1,3 +1,4 @@
+import { ResponsiveImage } from './ResponsiveImage';
 
 const associations = [
   { abbreviation: 'NTA', name: 'National Tour Association' },
@@ -12,7 +13,7 @@ export function MembershipLogos() {
   return <ul className="membership-list" role="list">
     {visibleAssociations.map(({ abbreviation, name }) => {
       return <li key={abbreviation}>
-        <img src={`/media/membership-${abbreviation.toLowerCase()}.webp`} alt={name}
+        <ResponsiveImage src={`/media/membership-${abbreviation.toLowerCase()}.webp`} alt={name}
           width="180" height="64" loading="lazy" decoding="async" />
         <abbr title={name}>{abbreviation}</abbr>
       </li>;

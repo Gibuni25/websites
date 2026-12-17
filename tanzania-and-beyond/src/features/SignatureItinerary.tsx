@@ -1,3 +1,4 @@
+import { ResponsiveImage } from './ResponsiveImage';
 import type { Language } from '../content';
 import { reviewCopy } from '../review-copy';
 import { signatureDocument, signatureExtension, signatureCommunity, signatureNotes } from '../signature-document';
@@ -21,7 +22,7 @@ export function SignatureItinerary({ id, language, planHref }: { id: string; lan
       <ul className="detail-highlights">{content.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
     </section>
     <section className="signature-extension" aria-labelledby="signature-zanzibar">
-      <img src="/media/free-zanzibar-coast-1600.webp" alt="Indian Ocean beach in Zanzibar" width="1600" height="1067" loading="lazy" />
+      <ResponsiveImage src="/media/free-zanzibar-coast-1600.webp" alt="Indian Ocean beach in Zanzibar" width="1600" height="1067" loading="lazy" />
       <div><h2 id="signature-zanzibar">Extend Your Journey: Zanzibar Beach Escape</h2><strong>Optional extension · 3–5 days</strong><p>{signatureExtension}</p>
         <a className="button button-outline" href={planHref + (planHref.includes('?') ? '&' : '?') + 'interest=' + encodeURIComponent('Add a Zanzibar Beach Escape')}>{es ? 'Añadir Zanzíbar a mi safari' : 'Add Zanzibar to my safari'}</a>
       </div>

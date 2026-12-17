@@ -30,4 +30,6 @@ jobs:
       - run: node scripts/check-illustrated-brief.mjs
       - run: node scripts/check-inquiry-mail.mjs
       - run: node scripts/check-accommodation-form.mjs
+      - run: node scripts/check-readiness.mjs
+      - run: node scripts/check-hydration.mjs
       - run: node scripts/check-native-languages.mjs

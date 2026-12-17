@@ -1,0 +1,19 @@
+TANZANIA & BEYOND — MEDIA, SPEED AND ENQUIRY UPDATE
+17 December 2026
+
+APPROVED BY THE USER
+School and parent/guardian permission for public use of the supplied Hope School pupil photograph confirmed in this conversation on 17 December 2026. Added to Beyond Safaris. Building Brighter Futures. No individual pupils are named. No authenticated school-building photograph was found; none was invented or substituted.
+Restore all earlier approved videos. Matching preview/detail photographs may remain; avoid repetitions within each individual page.
+
+IMPLEMENTED
+Automatic giraffe background uses a clear 1080p version on desktop and 720p on mobile, about 2.50MB and 0.87MB respectively. Previous automatic files were about 9.80MB and 5.42MB. Original 4K playback remains available through the film player.
+The approved Tembea Africa film and earlier no-attribution Pexels East Africa montage are restored in the film collection. Below-page films load only when requested, rather than competing with the first screen.
+The server-rendered page is preserved during startup instead of being rebuilt. Images approaching the screen are warmed in advance; responsive photographs let browsers load appropriate sizes. Navigation links can prefetch on hover/focus. There is no blocking full-page loading screen.
+Small persistent trip-planning invitation on public pages, with a working compact enquiry form, minimisation, WhatsApp link when configured, and submission through the existing protected enquiry API. Private staff/proposal pages do not show the marketing prompt.
+Photograph repetitions within pages are removed. Preview/detail consistency is preserved as requested. Extra actual company camp views replace repeat gallery images; no false accommodation stock is used.
+The runtime package now includes active media and linked full-size photographs. Unused originals remain in GitHub/source rather than unnecessarily inflating every downloadable runtime package.
+
+VERIFICATION AND LIMITS
+TypeScript, homepage hydration preservation, planner interactions/form payload, public routes, media links, language dictionaries, video encoding and packaged Node runtime checks are used for this update.
+The managed browser preview relay may be unavailable; this is reported separately from automated checks. Do not treat technical tests as completed visual checks on every device.
+DirectAdmin does not automatically receive changes from a GitHub source push. Upload the new built Node package to the existing app and restart it using the established procedure, preserving environment settings and existing private data.

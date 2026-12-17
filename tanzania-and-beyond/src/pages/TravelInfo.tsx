@@ -1,3 +1,4 @@
+import { ResponsiveImage } from '../features/ResponsiveImage';
 import { practicalTravel, entryAuthorities, monthlyPlanning } from '../travel-practical';
 import { Backpack, CalendarDays, ChevronDown, FileCheck2, HeartPulse, MapPin, ShieldCheck } from 'lucide-react';
 import type { Language } from '../content';
@@ -253,7 +254,7 @@ export function TravelInfoPage({ language, planHref = '/plan' }: { language: Lan
 
   return <article className="container travel-info" aria-labelledby="travel-info-title">
     <header className="travel-info-header travel-airport-header">
-      <img className="travel-airport-image" src={'/media/' + stockPhoto('zanzibar-airport').file} width="1600" height="1067"
+      <ResponsiveImage className="travel-airport-image" src={'/media/' + stockPhoto('zanzibar-airport').file} width="1600" height="1067"
         alt={stockPhoto('zanzibar-airport').alt.en} fetchPriority="high" />
       <span className="eyebrow"><span />{copy.eyebrow}</span>
       <h1 id="travel-info-title">{copy.title}</h1>

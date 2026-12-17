@@ -1,3 +1,4 @@
+import { ResponsiveImage } from '../features/ResponsiveImage';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Globe2, Menu, Star, X } from 'lucide-react';
 import { siteCopy } from '../content';
@@ -21,7 +22,7 @@ const menuCopy = {
 
 export function Brand() {
   return <a className="brand brand-with-mark" aria-label="Tanzania & Beyond" href="/">
-    <img className="brand-wordmark" src="/media/tanzania-beyond-wordmark.webp" alt="" width="760" height="340" />
+    <ResponsiveImage className="brand-wordmark" src="/media/tanzania-beyond-wordmark.webp" alt="" width="760" height="340" />
   </a>;
 }
 

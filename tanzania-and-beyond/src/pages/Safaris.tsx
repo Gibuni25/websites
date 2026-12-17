@@ -1,3 +1,4 @@
+import { ResponsiveImage } from '../features/ResponsiveImage';
 import { useEffect, useState } from 'react';
 import { Clock3, MapPin, Minus, Plus } from 'lucide-react';
 import type { Language } from '../content';
@@ -42,7 +43,7 @@ function SafariCatalogueIntro({ language }: { language: Language }) {
   const copy = previewCopy[language];
   const journey = journeyCopy[language];
   return <header className="page-backdrop safari-backdrop">
-    <img className="page-backdrop-image" src={'/media/' + stockPhoto('tarangire-elephant').file} width="1600" height="1071" alt={stockPhoto('tarangire-elephant').alt.en} fetchPriority="high" />
+    <ResponsiveImage className="page-backdrop-image" src={'/media/' + stockPhoto('tarangire-elephant').file} width="1600" height="1071" alt={stockPhoto('tarangire-elephant').alt.en} fetchPriority="high" />
     <div className="container">
       <div className="page-intro">
         <span className="eyebrow"><MapPin size={17} aria-hidden="true" />{copy.tarangire}</span>
@@ -75,7 +76,7 @@ function JourneyCard({ journey, language, href, expanded, standalone, onToggle }
       <button className="journey-card-toggle" type="button" aria-expanded={expanded} aria-controls={previewId}
         aria-label={labels.preview + ' · ' + name + ' · ' + duration} onClick={onToggle}>
         <span className="card-image">
-          <img {...mediaSources(image)} alt={journeyPhotos[journey.id]?.alt[language] || ''} loading="lazy" width="1600" height="1067" />
+          <ResponsiveImage {...mediaSources(image)} alt={journeyPhotos[journey.id]?.alt[language] || ''} loading="lazy" width="1600" height="1067" />
           <span className="duration"><Clock3 size={15} aria-hidden="true" />{duration}</span>
         </span>
         <span className="journey-card-title">{name}<span className="journey-card-toggle-icon"><ToggleIcon size={17} aria-hidden="true" /></span></span>
@@ -155,7 +156,7 @@ export function SafariItinerary({ journey, language, planHref, catalogueHref }: 
   return <article className="container safari-itinerary" aria-labelledby="itinerary-title">
     <a className="safari-itinerary-back" href={catalogueHref}>{copy.back}</a>
     <div className="journey-image">
-      <img className="itinerary-image" {...mediaSources(image, '(max-width: 660px) 100vw, 55vw')} width="1600" height="1067" alt={journeyPhotos[journey.id]?.alt[language] || ''} fetchPriority="high" />
+      <ResponsiveImage className="itinerary-image" {...mediaSources(image, '(max-width: 660px) 100vw, 55vw')} width="1600" height="1067" alt={journeyPhotos[journey.id]?.alt[language] || ''} fetchPriority="high" />
     </div>
     <header className="safari-itinerary-header">
       <h1 id="itinerary-title">{journey.name[language]}</h1>

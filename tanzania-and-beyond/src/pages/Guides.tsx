@@ -1,3 +1,4 @@
+import { ResponsiveImage } from '../features/ResponsiveImage';
 import type { Language } from '../content';
 import { activities, countries, destinations } from '../discover-data';
 import type { Country } from '../discover-data';
@@ -13,7 +14,7 @@ export function CountryPage({ country, language }: { country: Country; language:
   const photo = country === 'tanzania' ? guide.photo : stockPhoto(country === 'kenya' ? 'amboseli-elephants' : country === 'rwanda' ? 'young-gorilla' : 'kibale-chimpanzee-close').file;
   return <article className="container page-space country-guide">
     <a className="safari-itinerary-back" href="/destinations">All destinations</a>
-    <div className="guide-hero"><img src={'/media/' + photo} alt={guide.alt} width="1600" height="1067" fetchPriority="high" /><div><span className="eyebrow">{countries[country][language]}</span><h1>{guide.title}</h1><p>{guide.description}</p></div></div>
+    <div className="guide-hero"><ResponsiveImage src={'/media/' + photo} alt={guide.alt} width="1600" height="1067" fetchPriority="high" /><div><span className="eyebrow">{countries[country][language]}</span><h1>{guide.title}</h1><p>{guide.description}</p></div></div>
     <section className="page-panel"><h2>When to visit</h2><p>{guide.season}</p><p>Every journey can be customised. Our team confirms routes, accommodation, permits and current conditions before booking.</p></section>
     <section><h2>Explore {countries[country][language]}</h2><div className="destination-grid">{related.map(item => <article className="page-panel" key={item.id}><h3><a href={'/destinations/' + item.id}>{item.name[language]}</a></h3><p>{item.summary[language]}</p><a className="text-button" href={'/destinations/' + item.id}>Explore this destination</a></article>)}</div></section>
     <a className="button button-green" href={'/plan?destination=' + country}>Plan Your Safari</a>
@@ -29,7 +30,7 @@ export function ExperiencePage({ id, language }: { id: string; language: Languag
   const related = journeys.filter(journey => journey.destinations.some(destination => destinationIds.includes(destination)));
   return <article className="container page-space experience-detail">
     <a className="safari-itinerary-back" href="/activities">All experiences</a><span className="eyebrow">{experience.category[language]}</span><h1>{experience.title[language]}</h1>
-    {photo && <img className="experience-hero" src={'/media/' + photo.file} alt={photo.alt[language]} width="1600" height="1067" fetchPriority="high" />}
+    {photo && <ResponsiveImage className="experience-hero" src={'/media/' + photo.file} alt={photo.alt[language]} width="1600" height="1067" fetchPriority="high" />}
     <p className="guide-intro">{experience.description[language]}</p>
     {'additionalDescriptions' in experience && experience.additionalDescriptions.map(item => <p key={item.en}>{item[language]}</p>)}
     <div className="company-equal-grid"><section className="page-panel"><h2>Where to experience it</h2><p>These destinations are starting points for a tailored proposal. Availability depends on the particular location and operator.</p><ul>{destinationIds.map(destination => <li key={destination}><a href={'/destinations/' + destination}>{destinations.find(item => item.id === destination)?.name[language]}</a></li>)}</ul></section>

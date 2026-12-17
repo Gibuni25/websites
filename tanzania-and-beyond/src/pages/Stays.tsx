@@ -1,3 +1,4 @@
+import { ResponsiveImage } from '../features/ResponsiveImage';
 import { MapPin } from 'lucide-react';
 import type { Language } from '../content';
 import { camps, getCampPath } from '../camps';
@@ -53,7 +54,7 @@ const staysCopy = {
 function CampPhoto({ camp, language }: { camp: Camp; language: Language }) {
   const detail = camp.copy[language];
   return <div className="stay-photo">
-    <img {...camp.photo} alt={detail.alt} loading="lazy" />
+    <ResponsiveImage {...camp.photo} alt={detail.alt} loading="lazy" />
     <span><MapPin size={15} aria-hidden="true" />{detail.location}</span>
   </div>;
 }
@@ -128,7 +129,7 @@ export function CampDetailPage({ language, camp }: { language: Language; camp: C
   return <>
     <article className="container safari-itinerary camp-detail" aria-labelledby="camp-title">
       <a className="safari-itinerary-back" href="/stays">{text.allStays}</a>
-      <img className="itinerary-image" {...camp.photo} alt={detail.alt} fetchPriority="high" />
+      <ResponsiveImage className="itinerary-image" {...camp.photo} alt={detail.alt} fetchPriority="high" />
       <header className="safari-itinerary-header">
         <span className="eyebrow"><MapPin size={15} aria-hidden="true" />{detail.location}</span>
         <h1 id="camp-title">{camp.name}</h1><p>{detail.summary}</p>
@@ -136,7 +137,7 @@ export function CampDetailPage({ language, camp }: { language: Language; camp: C
       </header>
       <div className="safari-itinerary-content">
         <section className="camp-gallery" aria-labelledby="camp-gallery-title"><h2 id="camp-gallery-title">{launchCopy.camps.gallery}</h2>
-          <div className="camp-gallery-grid">{(camp.id === 'land-of-nature-camp' ? [camp.photo.src, '/media/camp-river-landscape.webp'] : [camp.photo.src]).map(src => <a key={src} href={src} target="_blank" rel="noreferrer"><img src={src} alt={camp.name} width="1350" height="760" loading="lazy" /></a>)}</div>
+          <div className="camp-gallery-grid">{(camp.id === 'land-of-nature-camp' ? ['/media/dec17-land-of-nature-lounge.webp', '/media/camp-river-landscape.webp'] : ['/media/dec17-tarangire-tent.webp']).map(src => <a key={src} href={src} target="_blank" rel="noreferrer"><ResponsiveImage src={src} alt={camp.name} width="1350" height="760" loading="lazy" /></a>)}</div>
         </section>
         <div className="company-equal-grid camp-detail-grid">{[
           [launchCopy.camps.stay, launchCopy.camps.stayText], [launchCopy.camps.dining, launchCopy.camps.diningText],

@@ -799,5 +799,74 @@
       "width": 1600,
       "height": 1067
     }
+  ],
+  "december17RestoredFilms": [
+    {
+      "path": "/workspace/sites/tanzania-and-beyond/public/media/dec17-safari-background-720.mp4",
+      "bytes": 872624,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "duration": "18.000000",
+      "audio": false,
+      "licence": "Pexels; no attribution required",
+      "encoding": "H264 yuv420p silent faststart; giraffe derivatives CRF24 at1080 and CRF25 at720"
+    },
+    {
+      "path": "/workspace/sites/tanzania-and-beyond/public/media/dec17-safari-background-1080.mp4",
+      "bytes": 2500879,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "duration": "18.000000",
+      "audio": false,
+      "licence": "Pexels; no attribution required",
+      "encoding": "H264 yuv420p silent faststart; giraffe derivatives CRF24 at1080 and CRF25 at720"
+    },
+    {
+      "path": "/workspace/sites/tanzania-and-beyond/public/media/dec17-east-africa-wildlife-film.mp4",
+      "bytes": 10296701,
+      "width": 1920,
+      "height": 1080,
+      "codec": "h264",
+      "duration": "25.000000",
+      "audio": false,
+      "licence": "Pexels; no attribution required",
+      "encoding": "H264 yuv420p silent faststart; giraffe derivatives CRF24 at1080 and CRF25 at720",
+      "recoveredFromGit": "eadd174:public/media/free-safari-film.mp4",
+      "licenceVerification": "Historical MEDIA-LICENSES.json at same commit lists all3 Pexels sources, each attribution_required:false and commercial_use:true; retained original licences in work/credit-free-video",
+      "subjects": [
+        "Amboseli elephants Kenya",
+        "Nairobi giraffe Kenya",
+        "elephants Uganda, individual park unspecified"
+      ]
+    },
+    {
+      "path": "/workspace/sites/tanzania-and-beyond/public/media/dec17-east-africa-wildlife-poster.webp",
+      "bytes": 208252,
+      "licence": "Poster from Pexels no-attribution film"
+    },
+    {
+      "path": "/workspace/sites/tanzania-and-beyond/public/media/dec17-tembea-poster.webp",
+      "bytes": 87752,
+      "licence": "Poster derived from user-approved Tembea film; owner permission confirmed in conversation"
+    }
+  ],
+  "december17SchoolPhoto": {
+    "source": "supplied-media/image11.jpg",
+    "publicationStatus": "Public website use approved: school and parent/guardian permission explicitly confirmed by user on 17 December 2026",
+    "individualPupilsIdentified": false
+  },
+  "dec17PropertyViews": [
+    {
+      "file": "dec17-land-of-nature-lounge.webp",
+      "source": "/workspace/github-websites/land-of-nature-camps/public/land-of-nature-lounge.jpg",
+      "rightsBasis": "Company-supplied actual property photograph already present in the corresponding camp project; no new third-party stock used."
+    },
+    {
+      "file": "dec17-tarangire-tent.webp",
+      "source": "/workspace/github-websites/tarangire-nature-camp/public/camp-photos/optimized/tarangire-img_5321.jpg",
+      "rightsBasis": "Company-supplied actual property photograph already present in the corresponding camp project; no new third-party stock used."
+    }
   ]
 }

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { usePageReadiness } from './features/usePageReadiness';
 import { useNativeLanguages } from './features/useNativeLanguages';
 import { chooseNativeLanguage } from './regional-language';
 import { siteCopy } from './content';
@@ -7,9 +8,10 @@ import { findCamp } from './camps';
 import { activities, destinations, discoverCopy } from './discover-data';
 import { findJourney } from './journeys';
 import type { SignatureJourney } from './journeys';
-import { Film } from './features/Film';
-import { Newsletter } from './features/Newsletter';
+import { StickyPlanner } from './features/StickyPlanner';
+import { QuickPlanner } from './features/QuickPlanner';
 import { PaymentStatus } from './features/Payments';
+import { Newsletter } from './features/Newsletter';
 import { PrivacyChoice } from './features/PrivacyChoice';
 import { SafariGuide } from './features/SafariGuide';
 import { readTripPreferences, tripPath } from './features/trip-preferences';
@@ -25,8 +27,6 @@ import { CountryPage, ExperiencePage, MigrationPage } from './pages/Guides';
 import { TravelInfoPage } from './pages/TravelInfo';
 import { HomePage } from './pages/Home';
 import { PlanPage } from './pages/Plan';
-import { ProposalPage } from './pages/Proposal';
-import { StaffPage } from './pages/Staff';
 import { ReviewsPage } from './pages/Reviews';
 import { getSafariPath, SafariCatalogue, SafariItinerary } from './pages/Safaris';
 import { CampDetailPage, StaysPage } from './pages/Stays';
@@ -34,13 +34,19 @@ import { readPage } from './routes';
 import { api, configureMeasurement, currencies, getPreference, reportConversion, setPreference } from './services';
 import type { Configuration, Currency, Rates } from './services';
 
-type ModalName = 'movie' | 'privacy' | 'preferences' | 'payment';
+const Film = lazy(() => import('./features/Film').then(module => ({ default: module.Film })));
+
+const ProposalPage = lazy(() => import('./pages/Proposal').then(module => ({ default: module.ProposalPage })));
+const StaffPage = lazy(() => import('./pages/Staff').then(module => ({ default: module.StaffPage })));
+
+type ModalName = 'movie' | 'privacy' | 'preferences' | 'payment' | 'trip';
 
 function getLanguage(): Language {
   return chooseNativeLanguage(getPreference('language'), null, navigator.languages ?? [navigator.language]);
 }
 
 export function App(initial: { pathname?: string; search?: string; language?: Language } = {}) {
+  usePageReadiness();
   const [page] = useState(() => readPage(initial.pathname ?? location.pathname));
   const [query] = useState(() => new URLSearchParams(initial.search ?? location.search));
   const [preferences] = useState(() => readTripPreferences(initial.search ?? location.search));
@@ -52,6 +58,7 @@ export function App(initial: { pathname?: string; search?: string; language?: La
   const translation = useNativeLanguages(config?.country, page.kind === 'staff', setLanguage);
   const [ads, setAds] = useState(getPreference('measurement') ?? '');
   const paymentId = query.get('payment') || '';
+  const [filmId, setFilmId] = useState('giraffe');
   const [mode, setMode] = useState<ModalName | null>(paymentId ? 'payment' : null);
   const copy = ui[language];
   const words = siteCopy[language];
@@ -125,11 +132,11 @@ export function App(initial: { pathname?: string; search?: string; language?: La
   const adventure = activities.find(item => item.id === query.get('activity'));
   const campInterest = query.get('stay');
   const interest = adventure?.title[language] || (campInterest ? findCamp(campInterest)?.name : undefined) || query.get('interest')?.slice(0, 300);
-  const modalTitle = mode === 'movie' ? copy.filmTitle : mode === 'privacy' ? copy.privacyTitle :
+  const modalTitle = mode === 'trip' ? (language === 'es' ? 'Planea tu viaje' : 'Start planning your trip') : mode === 'movie' ? copy.filmTitle : mode === 'privacy' ? copy.privacyTitle :
     mode === 'preferences' ? copy.preferencesTitle : copy.paymentTitle;
 
-  if (page.kind === 'staff') return <main id="main"><StaffPage /></main>;
-  if (page.kind === 'proposal') return <main id="main"><div className="container proposal-language"><label>Language <select className="notranslate" value={translation.current} onChange={event => translation.select(event.target.value)}>{translation.languages.map(code => <option value={code} key={code}>{translation.name(code)}</option>)}</select></label></div><ProposalPage language={language} locale={translation.current} payments={config?.payments} /></main>;
+  if (page.kind === 'staff') return <main id="main"><Suspense fallback={<p>Loading staff dashboard…</p>}><StaffPage /></Suspense></main>;
+  if (page.kind === 'proposal') return <main id="main"><div className="container proposal-language"><label>Language <select className="notranslate" value={translation.current} onChange={event => translation.select(event.target.value)}>{translation.languages.map(code => <option value={code} key={code}>{translation.name(code)}</option>)}</select></label></div><Suspense fallback={<p>Loading your proposal…</p>}><ProposalPage language={language} locale={translation.current} payments={config?.payments} /></Suspense></main>;
 
   return <>
     <a href="#main" className="skip">{words.nav.skip}</a>
@@ -142,7 +149,7 @@ export function App(initial: { pathname?: string; search?: string; language?: La
         {page.kind === 'experience' && <ExperiencePage id={page.id} language={language} />}
         {page.kind === 'migration' && <MigrationPage />}
       {page.kind === 'accommodationEnquiry' && <AccommodationEnquiry stay={query.get('stay')} />}
-      {page.kind === 'home' && <HomePage language={language} safariOptions={safariOptions} whatsapp={config?.whatsappUrl} reviewOptions={config?.reviews} onFilm={() => setMode('movie')} onEnquiry={id => reportConversion(config?.ads, 'lead', id)} />}
+      {page.kind === 'home' && <HomePage pauseBackground={mode !== null} language={language} safariOptions={safariOptions} whatsapp={config?.whatsappUrl} reviewOptions={config?.reviews} onFilm={(id = 'giraffe') => { setFilmId(id); setMode('movie'); }} onEnquiry={id => reportConversion(config?.ads, 'lead', id)} />}
       {page.kind === 'safaris' && <SafariCatalogue {...safariOptions} />}
       {page.kind === 'itinerary' && <SafariItinerary journey={page.journey} language={language}
         planHref={tripPath('/plan', preferences, page.journey.id)} catalogueHref={tripPath('/safaris', preferences)} />}
@@ -168,10 +175,12 @@ export function App(initial: { pathname?: string; search?: string; language?: La
 
     <SiteFooter language={language} onPrivacy={() => setMode('privacy')} onPreferences={() => setMode('preferences')} />
     <SafariGuide language={language} />
+    <StickyPlanner language={language} onOpen={() => setMode('trip')} />
     {(config?.ads.conversionId || config?.ads.analyticsId) && !ads && !mode && <aside className="consent-banner"><PrivacyChoice copy={copy} onChoice={saveAds} /></aside>}
     {mode && <Modal key={mode} title={modalTitle} closeLabel={copy.close}
-      onClose={() => setMode(null)} className={mode === 'movie' ? 'film-dialog' : ''}>
-      {mode === 'movie' && <Film copy={copy} />}
+      onClose={() => setMode(null)} className={mode === 'movie' ? 'film-dialog' : mode === 'trip' ? 'planner-dialog' : ''}>
+      {mode === 'movie' && <Suspense fallback={<p>Loading safari films…</p>}><Film copy={copy} initialId={filmId} /></Suspense>}
+      {mode === 'trip' && <QuickPlanner language={language} idPrefix="floating-trip" whatsapp={config?.whatsappUrl} onSuccess={id => reportConversion(config?.ads, 'lead', id)} />}
       {mode === 'payment' && <PaymentStatus copy={copy} language={language} config={config} paymentId={paymentId} />}
       {mode === 'privacy' && <><h2>{copy.privacyTitle}</h2><p>{copy.privacyText}</p><button className="button button-outline" onClick={() => setMode('preferences')}>{copy.preferencesTitle}</button></>}
       {mode === 'preferences' && <PrivacyChoice copy={copy} onChoice={saveAds} />}

@@ -15,6 +15,8 @@ const shell = `<!doctype html>
   <meta property="og:title" content="Tanzania &amp; Beyond | Tanzania Safaris">
   <meta property="og:description" content="Find your route through Tanzania, from the Serengeti to Zanzibar.">
   <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
   <title>Tanzania &amp; Beyond | Tanzania Safaris</title>
 </head>
 <body>

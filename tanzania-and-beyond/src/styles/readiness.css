@@ -1,0 +1,30 @@
+.sticky-trip-planner { position:fixed; left:20px; bottom:20px; z-index:10; width:270px; padding:16px; border:1px solid #bbaa7b; border-radius:12px; color:#fff; background:#233d2e; box-shadow:0 8px 24px #10221933; }
+.sticky-trip-planner strong,.sticky-trip-planner>span { display:block; padding-right:16px; }
+.sticky-trip-planner>span { font-size:.875rem; margin:4px 0 12px; color:#e8e3d5; }
+.planner-minimise { position:absolute; top:8px; right:8px; border:0; background:transparent; color:#fff; padding:4px; }
+.sticky-plan-action { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:44px; padding:10px 12px; border:0; border-radius:7px; background:#ead7a5; color:#243b2d; font-size:.9rem; font-weight:700; }
+.sticky-trip-planner.is-compact { width:auto; padding:0; border:0; border-radius:8px; }
+.sticky-trip-planner.is-compact .sticky-plan-action { padding-inline:16px; }
+.dialog .quick-planner { width:100%; padding:0; background:transparent; margin:0; border:0; box-shadow:none; max-width:100%; }
+.safari-films-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.safari-film-card { padding:0; text-align:start; border:1px solid var(--line); background:var(--paper); border-radius:8px; overflow:hidden; }
+.safari-film-poster { display:block; position:relative; }
+.safari-film-poster img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.film-play-mark { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:52px; height:52px; border-radius:50%; color:white; background:#173a2dc9; border:1px solid #ffffff8c; }
+.film-card-label { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px; }
+.film-card-label small { white-space:nowrap; }
+.film-selector { display:flex; flex-wrap:wrap; gap:10px; }
+.film-selector [aria-pressed="true"] { background:var(--green); color:white; }
+.home-responsible { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; }
+.home-responsible:has(> .page-intro:only-child) { display:block; }
+.home-school-photo { margin:0; }
+.home-school-photo img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:8px; }
+.home-school-photo figcaption { margin-top:8px; font-size:.9rem; color:var(--text); }
+@media(max-width:640px) { .sticky-trip-planner { left:12px; bottom:12px; width:min(250px,calc(100vw - 88px)); padding:12px; } .sticky-trip-planner>span { display:none; } .sticky-trip-planner strong { font-size:.9rem; margin-bottom:8px; } .sticky-plan-action { font-size:.8rem; padding-inline:8px; } .safari-films-grid,.home-responsible { grid-template-columns:1fr; } .consent-banner { bottom:150px; } }
+
+.consent-banner { bottom:160px; }
+@media(max-width:640px) { .consent-banner { bottom:150px; } }
+
+.planner-dialog { width:min(460px,calc(100% - 24px)); }
+.planner-dialog .dialog-inner { padding:28px; }
+.planner-dialog .quick-planner h2 { font-size:1.65rem; }

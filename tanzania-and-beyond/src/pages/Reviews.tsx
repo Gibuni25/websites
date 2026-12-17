@@ -1,3 +1,4 @@
+import { ResponsiveImage } from '../features/ResponsiveImage';
 import { useEffect, useState } from 'react';
 import { TripadvisorWidget } from '../features/TripadvisorWidget';
 import { Star } from 'lucide-react';
@@ -36,7 +37,7 @@ export function ReviewsPage({ language, options, embedded = false }: { language:
     <div className="page-intro"><span className="eyebrow"><span />{words.reviews.eyebrow}</span>{embedded ? <><h2 id="reviews-title">{reviewCopy.reviews.title}</h2><p>{reviewCopy.reviews.description}</p></> : <h1 id="reviews-title">{words.reviews.title}</h1>}</div>
     {reviews.length ? <div className="review-grid">{reviews.map((item, index) => <article key={item.sourceUrl ?? index} className="review-card">
       <div className="review-author">
-        {item.authorImage && <img src={item.authorImage} alt="" width="40" height="40" referrerPolicy="no-referrer" />}
+        {item.authorImage && <ResponsiveImage src={item.authorImage} alt="" width="40" height="40" referrerPolicy="no-referrer" />}
         {item.authorUrl ? <a href={item.authorUrl} target="_blank" rel="noreferrer">{item.author}</a> : <strong>{item.author}</strong>}
       </div>
       <p className="rating" aria-label={item.rating + ' / 5'}>{Array.from({ length: 5 }, (_, star) => <Star key={star} size={16} fill={star < item.rating ? 'currentColor' : 'none'} aria-hidden="true" />)}</p>

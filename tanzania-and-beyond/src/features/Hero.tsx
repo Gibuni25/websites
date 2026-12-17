@@ -1,3 +1,4 @@
+import { ResponsiveImage } from './ResponsiveImage';
 import { useEffect, useRef, useState } from 'react';
 import { reviewCopy } from '../review-copy';
 import { MapPin, Pause, Play } from 'lucide-react';
@@ -10,8 +11,11 @@ const motionLabels = {
   es: { play: 'Reproducir el vídeo de fondo', pause: 'Pausar el vídeo de fondo' },
 };
 
-export function Hero({ language, onFilm }: { language: Language; onFilm: () => void }) {
+export function Hero({ language, onFilm, paused = false }: { language: Language; onFilm: () => void; paused?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
+  const userPaused = useRef(false);
+  const onScreen = useRef(true);
+  const dialogPaused = useRef(paused);
   const [playing, setPlaying] = useState(false);
   const [filmVisible, setFilmVisible] = useState(false);
   const copy = siteCopy[language].hero;
@@ -28,18 +32,36 @@ export function Hero({ language, onFilm }: { language: Language; onFilm: () => v
       }
     }
 
-    element.src = window.matchMedia('(min-width: 861px)').matches ? '/media/free-safari-film.mp4' : '/media/free-safari-film-mobile.mp4';
-    if (!preference.matches) void element.play().catch(() => {});
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const economical = connection?.saveData || connection?.effectiveType?.includes('2g') || !window.matchMedia('(min-width: 861px)').matches;
+    element.src = economical ? '/media/dec17-safari-background-720.mp4' : '/media/dec17-safari-background-1080.mp4';
+    const frame = requestAnimationFrame(() => { if (!preference.matches && !dialogPaused.current && onScreen.current) void element.play().catch(() => {}); });
+    const visibility = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      onScreen.current = entries[0]?.isIntersecting ?? true;
+      if (!onScreen.current) element.pause();
+      else if (!dialogPaused.current && !userPaused.current && !preference.matches) void element.play().catch(() => {});
+    }) : null;
+    visibility?.observe(element);
     preference.addEventListener('change', applyMotionPreference);
-    return () => preference.removeEventListener('change', applyMotionPreference);
+    return () => { cancelAnimationFrame(frame); visibility?.disconnect(); preference.removeEventListener('change', applyMotionPreference); };
   }, []);
+
+  useEffect(() => {
+    dialogPaused.current = paused;
+    const element = video.current;
+    if (!element) return;
+    if (paused) element.pause();
+    else if (onScreen.current && !userPaused.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) void element.play().catch(() => {});
+  }, [paused]);
 
   function togglePlayback() {
     const element = video.current;
     if (!element) return;
     if (element.paused) {
+      userPaused.current = false;
       void element.play().catch(() => {});
     } else {
+      userPaused.current = true;
       element.pause();
     }
   }
@@ -52,9 +74,9 @@ export function Hero({ language, onFilm }: { language: Language; onFilm: () => v
   const motionLabel = motionLabels[language][playing ? 'pause' : 'play'];
 
   return <section className="hero" aria-labelledby="hero-title">
-    <img className="hero-image" src="/media/brief-migration-vehicle-1600.webp" alt="Safari vehicle among migrating herds" fetchPriority="high" width="1600" height="900" />
-    <video ref={video} id="hero-video" className="hero-image hero-video" src="/media/free-safari-film.mp4"
-      poster="/media/brief-migration-vehicle-1600.webp" preload="none" muted playsInline loop aria-hidden="true" tabIndex={-1}
+    <ResponsiveImage className="hero-image" src="/media/free-safari-film-poster.webp" alt="Giraffe in an East African wildlife landscape" fetchPriority="high" width="1600" height="900" />
+    <video ref={video} id="hero-video" className="hero-image hero-video"
+      poster="/media/free-safari-film-poster.webp" preload="none" muted playsInline loop aria-hidden="true" tabIndex={-1}
       data-visible={filmVisible} onPlay={() => setPlaying(true)} onPlaying={() => setFilmVisible(true)}
       onPause={() => setPlaying(false)} onError={() => { setPlaying(false); setFilmVisible(false); }} />
     <div className="container hero-position">
