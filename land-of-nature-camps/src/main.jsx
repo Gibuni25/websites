@@ -6,10 +6,15 @@ import { trackContactLink } from './marketing.js';
 import './styles.css';
 
 const Arrow = ({ diagonal = false }) => <svg aria-hidden="true" viewBox="0 0 20 20" className="arrow-icon">{diagonal ? <path d="M5 15 15 5M6 5h9v9" /> : <path d="M3 10h13m-5-5 5 5-5 5" />}</svg>;
-const image = (src, alt, props = {}) => <img src={src} alt={alt} {...props} />;
-const pageImageRoutes = ['/properties', '/experiences', '/dining', '/gallery', '/blog', '/plan-your-trip', '/contact', '/camp-information', '/faqs', '/about', '/conservation', '/destinations', '/special-offers', '/travel-trade', ...Object.keys(site.storyPages ?? {}), ...site.destinations.map(([, href]) => href)];
+const image = (src, alt, props = {}) => <img src={src} alt={alt} {...props} decoding="async" loading="eager" fetchPriority={props.fetchPriority ?? 'auto'} />;
+const pageImageRoutes = ['/properties', '/accommodation', '/discover-serengeti', '/experiences', '/dining', '/gallery', '/blog', '/plan-your-trip', '/contact', '/camp-information', '/faqs', '/about', '/conservation', '/destinations', '/special-offers', '/travel-trade', ...site.accommodations.map(([, href]) => href), ...Object.keys(site.storyPages ?? {}), ...site.destinations.map(([, href]) => href)];
 const campPhotoRoutes = {
   '/properties': '/land-of-nature-camp-aerial.png',
+  '/accommodation': '/land-of-nature-lodge.png',
+  '/accommodation/double-safari-tent': `${site.home.rooms[1][2]}`,
+  '/accommodation/twin-safari-tent': `${site.home.rooms[2][2]}`,
+  '/accommodation/family-safari-tent': `${site.home.rooms[0][2]}`,
+  '/discover-serengeti': '/land-of-nature-serengeti-view.png',
   '/experiences': '/land-of-nature-serengeti-view.png',
   '/dining': '/land-of-nature-lounge.jpg',
   '/gallery': '/land-of-nature-evening-camp.jpg',
@@ -18,10 +23,11 @@ const campPhotoRoutes = {
   '/about': '/land-of-nature-team.jpg',
 };
 const imageIdentity = (src) => src.replace(/-(?:hd|medium)\.webp(?:\?.*)?$/, '');
-const pagePhotos = site.gallery.images.slice(0, pageImageRoutes.length).map((src) => src.replace('-medium.webp', '-hd.webp'));
-const homepagePhotos = [...new Map([...Object.values(campPhotoRoutes), ...pagePhotos, ...(site.heroImages ?? [])].map((src) => [imageIdentity(src), src])).values()];
+const pagePhotos = site.gallery.images.slice(0, pageImageRoutes.length);
+const homepagePhotos = site.heroImages.slice(0, 4);
 const pagePhoto = (pathname) => campPhotoRoutes[pathname] ?? pagePhotos[pageImageRoutes.indexOf(pathname)] ?? site.heroImage;
 const storyPathByTitle = Object.fromEntries(Object.entries(site.storyPages ?? {}).map(([path, story]) => [story.title, path]));
+const stayEnquiryPath = site.id === 'tarangire-nature-camp' ? '/contact' : '/plan-your-trip';
 
 function Brand({ light = false }) {
   const landBrand = site.id === 'land-of-nature';
@@ -45,7 +51,7 @@ function Header({ pathname }) {
     };
   }, []);
   const overlay = true;
-  return <header className={`site-header${overlay ? ' site-header--overlay' : ''}${overlay && scrolled ? ' site-header--scrolled' : ''}`}><div className="header-inner"><Brand light={overlay && !scrolled} /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => <a key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href="/plan-your-trip" onClick={() => setOpen(false)}>Check Availability <Arrow /></a></nav></div></header>;
+  return <header className={`site-header${overlay ? ' site-header--overlay' : ''}${overlay && scrolled ? ' site-header--scrolled' : ''}`}><div className="header-inner"><Brand light={overlay && !scrolled} /><button className="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button><nav id="primary-navigation" className={`main-nav${open ? ' main-nav--open' : ''}`} aria-label="Main navigation">{site.navigation.map(([label, href]) => label === 'Accommodation' ? <details className="nav-dropdown" key={label}><summary aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</summary><div className="nav-dropdown-menu"><a href={href} onClick={() => setOpen(false)}>All Accommodation</a>{site.accommodations.map(([name, roomHref]) => <a key={roomHref} href={roomHref} onClick={() => setOpen(false)}>{name}</a>)}</div></details> : <a key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}<a className="nav-cta" href={stayEnquiryPath} onClick={() => setOpen(false)}>Check Availability <Arrow /></a></nav></div></header>;
 }
 
 function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false }) {
@@ -60,21 +66,17 @@ function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false })
   const warmedPhotos = useRef(new Map());
 
   useEffect(() => {
-    if (!sampleStyle || heroPhotos.length < 2) return undefined;
-    const nextPhoto = heroPhotos[(photoIndex + 1) % heroPhotos.length];
-    if (warmedPhotos.current.has(nextPhoto)) return undefined;
-
-    const image = new window.Image();
-    image.decoding = 'async';
-    image.src = nextPhoto;
-    warmedPhotos.current.set(nextPhoto, image);
-    if (warmedPhotos.current.size > 3) {
-      const activePhoto = heroPhotos[photoIndex % heroPhotos.length];
-      const expiredPhoto = [...warmedPhotos.current.keys()].find((src) => src !== nextPhoto && src !== activePhoto);
-      if (expiredPhoto) warmedPhotos.current.delete(expiredPhoto);
-    }
+    if (!sampleStyle) return undefined;
+    heroPhotos.forEach((src, index) => {
+      if (warmedPhotos.current.has(src)) return;
+      const image = new window.Image();
+      image.decoding = 'async';
+      image.fetchPriority = index === 0 ? 'high' : 'low';
+      image.src = src;
+      warmedPhotos.current.set(src, image);
+    });
     return undefined;
-  }, [heroPhotos, photoIndex, sampleStyle]);
+  }, [heroPhotos, sampleStyle]);
 
   useEffect(() => {
     if (compact || photosPaused || heroPhotos.length < 2) return undefined;
@@ -153,7 +155,7 @@ function Hero({ eyebrow, title, lede, photo = site.heroImage, compact = false })
         <h1 id="page-title" className="hero-title">{title}</h1>
         {sampleStyle && <span className="hero-title-rule" aria-hidden="true" />}
         {lede && <p>{lede}</p>}
-        <div className="hero-actions">{sampleStyle ? <><a href="/properties" className="button button--gold">Explore the Camp <Arrow /></a><a href="/plan-your-trip" className="button button--outline">Plan Your Safari <Arrow /></a></> : <><a href="/plan-your-trip" className="button button--gold">Check Availability <Arrow /></a>{!compact && <a href="/properties" className="hero-text-button">Explore the Camp <Arrow /></a>}</>}</div>
+        <div className="hero-actions">{sampleStyle ? <><a href={stayEnquiryPath} className="button button--gold">Check Availability <Arrow /></a><a href="/properties" className="button button--outline">Discover Our Camp <Arrow /></a></> : <><a href={stayEnquiryPath} className="button button--gold">Check Availability <Arrow /></a>{!compact && <a href="/properties" className="hero-text-button">Discover the Camp <Arrow /></a>}</>}</div>
       </div>
       {!compact && !sampleStyle && <aside className="hero-feature" aria-label={`${feature[0]} ${feature[1]}`}>
         <span className="hero-feature-label">{site.name}</span>
@@ -192,21 +194,21 @@ function Footer() {
         <div>
           <span className="footer-label">Explore</span>
           <a href="/properties">Our Camps</a><a href="/experiences">Experiences</a>
-          <a href="/special-offers">Special Offers</a><a href="/gallery">Gallery</a>
+          <a href="/gallery">Gallery</a><a href="/accommodation">Accommodation</a>
         </div>
         <div>
           <span className="footer-label">Discover</span>
           <a href="/blog">Travel Journal</a><a href="/plan-your-trip">Plan Your Trip</a>
           <a href="/camp-information">Camp Information</a><a href="/dining">Dining</a><a href="/destinations">Destinations</a>
           {site.destinations.map(([name, href]) => <a className="footer-sub-link" href={href} key={name}>{name}</a>)}
-          <a href="/faqs">FAQs</a><a href="/about">About Us</a><a href="/conservation">Conservation</a>
+          <a href="/faqs">FAQs</a><a href="/about">About Us</a><a href="/discover-serengeti">Discover the Serengeti</a><a href="/travel-trade">Travel Trade</a>
         </div>
         <div className="footer-collection">
           <span className="footer-label">Also in Tanzania</span>
           <a href={site.footer.parentUrl}>{site.footer.parentLabel} <Arrow diagonal /></a>
           <a href={site.footer.collectionUrl}>{site.footer.collectionLabel} <Arrow diagonal /></a>
           <span className="footer-label footer-label--gap">Contact</span>
-          <a href="/plan-your-trip">Check Availability</a>
+          <a href={stayEnquiryPath}>Plan Your Stay</a>
           <a href={site.domain} target="_blank" rel="noreferrer">{site.domain.replace('https://', '')} <Arrow diagonal /></a>
           <span className="footer-label footer-label--gap">Stay Connected</span>
           <p>{site.footer.journalLine}</p>
@@ -251,20 +253,21 @@ function HomePage() {
         <div className="content-width"><Stats entries={home.stats} /></div>
         <div className="content-width feature-row">{home.qualities.map(([title, text]) => <article className="feature-item" key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
-      <section className="stay-section section-pad"><div className="content-width"><SectionHeading eyebrow={home.accommodationEyebrow} title={home.accommodationTitle} /><div className="room-grid">{home.rooms.map(([title, capacity, photo]) => <a className="room-card" key={title} href="/camp-information">{image(photo, title, { loading: 'lazy' })}<span className="room-card-copy"><span className="room-capacity">{capacity}</span><strong>{title}</strong></span></a>)}</div></div></section>
+      <section className="stay-section section-pad"><div className="content-width"><SectionHeading eyebrow={home.accommodationEyebrow} title={home.accommodationTitle} /><div className="room-grid">{home.rooms.map(([title, capacity, photo, href]) => <a className="room-card" key={title} href={href}>{image(photo, title)}<span className="room-card-copy"><span className="room-capacity">{capacity}</span><strong>{title}</strong></span></a>)}</div></div></section>
       <section className="home-editorial section-pad"><div className="content-width"><SectionHeading eyebrow="Life at Camp" title="More than a place to stay" /><div className="home-editorial-grid">
         <article className="home-editorial-card home-editorial-card--dining"><span className="eyebrow">Dining</span><h3>{diningSection?.[1] || 'A Taste of Tanzania'}</h3><p>{diningSection?.[2]?.split('\n')[0] || 'Discover the dining experience at camp.'}</p><a className="underlined-link" href="/dining">Explore dining <Arrow /></a></article>
         <article className="home-editorial-card"><span className="eyebrow">Our Story</span><h3>{site.pages.about.title}</h3><p>{storySection?.[2]?.split('\n')[0] || site.pages.about.lede}</p><a className="underlined-link" href="/about">Meet the camp <Arrow /></a></article>
-        <article className="home-editorial-card"><span className="eyebrow">Our Impact</span><h3>{site.pages.conservation.title}</h3><p>{site.pages.conservation.lede}</p><a className="underlined-link" href="/conservation">Read our impact story <Arrow /></a></article>
+        {site.id === 'land-of-nature' && <article className="home-editorial-card"><span className="eyebrow">Our Impact</span><h3>{site.pages.conservation.title}</h3><p>{site.pages.conservation.lede}</p><a className="underlined-link" href="/conservation">Read our impact story <Arrow /></a></article>}
       </div></div></section>
       <section className="migration-section section-pad"><div className="content-width migration-grid"><div><SectionHeading eyebrow={home.migrationEyebrow} title={home.migrationTitle} lede={home.migrationText} />{home.migrationLink && <a className="underlined-link" href={home.migrationHref}>{home.migrationLink} <Arrow /></a>}</div><div className="season-list">{home.migration.map((season) => { const [label, months, title, description] = season.length === 4 ? season : [null, season[0], season[1], season[2]]; return <article className="season-item" key={months}><span>{label ? `${label} · ${months}` : months}</span><div><h3>{title}</h3><p>{description}</p></div></article>; })}</div></div></section>
       <section className="experience-section section-pad"><div className="content-width"><SectionHeading eyebrow="Experiences" title={home.experiencesTitle} lede={home.experiencesIntro} /><div className="experience-grid">{home.experiences.map(([title, text], index) => <article className="experience-card" key={title}><span className="experience-index">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p><a href={storyPathByTitle[title] ?? '/experiences'}>Learn more <Arrow /></a></article>)}</div><a className="underlined-link" href="/experiences">View All Experiences <Arrow /></a></div></section>
       <section className="best-time-section section-pad"><div className="content-width"><SectionHeading eyebrow="Best Time to Visit" title={home.bestTimeTitle} /><div className="best-time-grid">{home.seasons.map(([title, months, tag, text]) => <article key={title}><span className="eyebrow">{title}</span><h3>{months}</h3><strong>{tag}</strong><p>{text}</p></article>)}</div></div></section>
-      <section className="plan-section section-pad"><div className="content-width"><SectionHeading eyebrow="Before You Go" title="Plan Your Safari" lede={home.planCopy} /><div className="plan-card-grid">{home.planLinks.map(([title, text, url]) => <a className="plan-card" href={url} key={title}><span className="eyebrow">{title}</span><p>{text}</p><span className="plan-link">{title} <Arrow /></span></a>)}</div></div></section>
-      <section className="reviews-section section-pad"><div className="content-width"><SectionHeading eyebrow="Guest Reviews" title="Stories from the Wild" lede="Hear from travellers who have experienced the magic firsthand."/><div className="review-grid">{home.reviews.map(([quote, name, country]) => <blockquote key={name}><span aria-label="Five stars">★★★★★</span><p>“{quote}”</p><footer>{name}<small>{country}</small></footer></blockquote>)}</div></div></section>
+      <section className="plan-section section-pad"><div className="content-width"><SectionHeading eyebrow="Before You Go" title="Plan Your Stay" lede={home.planCopy} /><div className="plan-card-grid">{home.planLinks.map(([title, text, url]) => <a className="plan-card" href={url} key={title}><span className="eyebrow">{title}</span><p>{text}</p><span className="plan-link">{title} <Arrow /></span></a>)}</div></div></section>
+      {home.reviews.length > 0 && <section className="reviews-section section-pad"><div className="content-width"><SectionHeading eyebrow="Guest Reviews" title="Stories from the Wild" lede="Hear from travellers who have experienced the magic firsthand."/><div className="review-grid">{home.reviews.map(([quote, name, country]) => <blockquote key={name}><span aria-label="Five stars">★★★★★</span><p>“{quote}”</p><footer>{name}<small>{country}</small></footer></blockquote>)}</div></div></section>}
       {offer && <section className="offers-preview section-pad"><div className="content-width offers-preview-inner"><div><span className="eyebrow">Seasonal Offers</span><h2 className="serif-heading">{offer[0]}</h2><p>{offer[2]}</p></div><a className="button button--dark" href="/special-offers">Explore current offers <Arrow /></a></div></section>}
       <section className="journal-section section-pad"><div className="content-width"><div className="section-heading section-heading--split"><SectionHeading eyebrow="From the Journal" title="Safari Stories & Travel Guides"/><a className="underlined-link" href="/blog">Read the Journal <Arrow /></a></div><div className="journal-grid">{home.journal.map(([date, title, text]) => <a href={storyPathByTitle[title] ?? '/blog'} className="journal-card" key={title}><span>{date}</span><h3>{title}</h3><p>{text}</p><strong>Read more <Arrow /></strong></a>)}</div></div></section>
-      <section className="closing-section"><div className="content-width closing-inner"><span className="eyebrow eyebrow--light">Begin Your Journey</span><h2 className="serif-heading">{home.closingTitle}</h2><p>{home.closingText}</p><div className="hero-actions"><a href="/plan-your-trip" className="button button--gold">Check Availability <Arrow /></a><a href="/properties" className="hero-text-button">Explore the Camp <Arrow /></a></div></div></section>
+      <section className="collection-promo section-pad"><div className="content-width"><span className="eyebrow">Land of Nature Collection</span><h2 className="serif-heading">Two Extraordinary Wildernesses. One Philosophy.</h2><p>Discover our sister camp in Tarangire National Park.</p><a className="underlined-link" href={site.footer.collectionUrl}>Tarangire Nature Camp <Arrow diagonal /></a></div></section>
+      <section className="closing-section"><div className="content-width closing-inner"><span className="eyebrow eyebrow--light">Begin Your Journey</span><h2 className="serif-heading">{home.closingTitle}</h2><p>{home.closingText}</p><div className="hero-actions"><a href={stayEnquiryPath} className="button button--gold">Check Availability <Arrow /></a><a href="/properties" className="hero-text-button">Discover the Camp <Arrow /></a></div></div></section>
     </main>
   </>;
 }
@@ -325,22 +328,22 @@ function SiteForm() {
       if (result.configured) setStatus(result.message || 'Thank you. Your enquiry has been received.');
       else {
         const fields = Object.entries(details).map(([key, value]) => `${key}: ${value}`).join('\n');
-        const subject = encodeURIComponent(`Safari enquiry — ${site.name}`);
+        const subject = encodeURIComponent(`Accommodation enquiry — ${site.name}`);
         const body = encodeURIComponent(`Hello ${site.name},\n\n${fields}\n\nThank you.`);
         window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
         setStatus('Your email app is opening with your enquiry.');
       }
     }).catch((error) => setStatus(error.message)).finally(() => setSending(false));
   }
-  return <form className="trip-form" onSubmit={submit}><label>Full Name *<input name="name" placeholder="Your name" autoComplete="name" required /></label><label>Email *<input name="email" type="email" placeholder="you@email.com" autoComplete="email" required /></label><label>Phone / WhatsApp<input name="phone" type="tel" placeholder="+1 234 567 890" autoComplete="tel" /></label><label>Country<input name="country" placeholder="Your country" autoComplete="country-name" /></label><label>Travel Start Date<input name="arrival" type="date" /></label><label>Travel End Date<input name="departure" type="date" /></label><label>Adults<input name="adults" type="number" min="1" defaultValue="2" /></label><label>Children<input name="children" type="number" min="0" defaultValue="0" /></label><fieldset><legend>Accommodation Type — Select tent type(s)</legend>{['Single Tent', 'Double Tent', 'Twin Tent', 'Triple Tent', 'Family / Interconnected Tent'].map((label) => <label className="check-label" key={label}><input type="checkbox" name="accommodation" value={label} />{label}</label>)}</fieldset><fieldset><legend>Additional Services (optional) — Select services</legend>{['Guided Safari Tours', 'Cultural Village Tour', 'Hot Air Balloon Safari'].map((label) => <label className="check-label" key={label}><input type="checkbox" name="services" value={label} />{label}</label>)}</fieldset><label className="form-wide">Special Dietary Requests (optional)<textarea name="dietary" rows="2" /></label><label className="form-wide">Message<textarea name="message" rows="3" /></label>{status && <p className="form-status form-wide" role="status">{status}</p>}<button className="button button--dark form-wide" type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send Enquiry'} <Arrow /></button></form>;
+  return <form className="trip-form" onSubmit={submit}><label>Full Name *<input name="name" placeholder="Your name" autoComplete="name" required /></label><label>Email *<input name="email" type="email" placeholder="you@email.com" autoComplete="email" required /></label><label>Phone / WhatsApp<input name="phone" type="tel" autoComplete="tel" /></label><label>Country<input name="country" autoComplete="country-name" /></label><label>Arrival date<input name="arrival" type="date" /></label><label>Departure date<input name="departure" type="date" /></label><label>Adults<input name="adults" type="number" min="1" defaultValue="2" /></label><label>Children<input name="children" type="number" min="0" defaultValue="0" /></label><label className="form-wide">Preferred accommodation<select name="accommodation"><option value="">Not sure yet</option>{site.accommodations.map(([name]) => <option key={name} value={name}>{name}</option>)}</select></label><label className="form-wide">Booking through<select name="booking_channel"><option value="direct">Direct guest enquiry</option><option value="travel_trade">Tour operator or destination management company</option></select></label><label className="form-wide">Dietary requirements or other stay details<textarea name="message" rows="3" /></label>{status && <p className="form-status form-wide" role="status">{status}</p>}<button className="button button--dark form-wide" type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send Stay Enquiry'} <Arrow /></button></form>;
 }
 
 function PlanForm() {
   const [step, setStep] = useState(0);
-  const [values, setValues] = useState({ destination: site.name, adults: '2', children: '0' });
+  const [values, setValues] = useState({ accommodation: '', adults: '2', children: '0', booking_channel: 'direct' });
   const [status, setStatus] = useState('');
   const [sending, setSending] = useState(false);
-  const stages = ['Destination', 'Dates & Group', 'Contact', 'Review Availability Request'];
+  const stages = ['Accommodation', 'Dates & Group', 'Contact', 'Review Stay Request'];
   const change = (event) => { setStatus(''); setValues((current) => ({ ...current, [event.target.name]: event.target.value })); };
 
   function advance(event) {
@@ -365,22 +368,21 @@ function PlanForm() {
       const result = await sendBookingRequest('create_enquiry', values);
       if (result.configured) { setStatus(result.message || 'Thank you. Your availability request has been received. Our team will confirm dates with you.'); return; }
       const fields = Object.entries(values).map(([key, value]) => `${key}: ${value || '—'}`).join('\n');
-      const subject = encodeURIComponent(`Safari enquiry — ${site.name}`);
+      const subject = encodeURIComponent(`Accommodation enquiry — ${site.name}`);
       const body = encodeURIComponent(`Hello ${site.name},\n\n${fields}\n\nThank you.`);
       window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-      setStatus('Your email app is opening with your availability request. Your stay is not confirmed until our team replies.');
+      setStatus('Your email app is opening with your stay enquiry. Your stay is not confirmed until our team replies.');
     } catch (error) { setStatus(error.message); }
     finally { setSending(false); }
   }
 
   const setField = (name, props = {}) => ({ name, value: values[name] ?? '', onChange: change, ...props });
   return <div className="plan-form-wrap">
-    <div className="plan-progress" aria-label="Safari plan progress">{stages.map((label, index) => <span className={index <= step ? 'is-active' : ''} key={label}><i>{index + 1}</i>{label}</span>)}</div>
+    <div className="plan-progress" aria-label="Stay enquiry progress">{stages.map((label, index) => <span className={index <= step ? 'is-active' : ''} key={label}><i>{index + 1}</i>{label}</span>)}</div>
     <form className="trip-form plan-wizard" onSubmit={step === stages.length - 1 ? send : advance}>
       {step === 0 && <>
-        <div className="plan-step-heading"><span className="eyebrow">Step 1</span><h3>Where would you like to stay?</h3><p>This request is for Land of Nature Camp in the Central Serengeti.</p></div>
-        <label className="form-wide">Camp<select {...setField('destination')}><option value={site.name}>{site.name}</option></select></label>
-        <label className="form-wide">What kind of experience interests you?<select {...setField('interest')}><option value="">Select an experience</option>{site.home.experiences.map(([title]) => <option key={title} value={title}>{title}</option>)}</select></label>
+        <div className="plan-step-heading"><span className="eyebrow">Step 1</span><h3>What accommodation are you considering?</h3><p>This enquiry is for a stay at Land of Nature Camp, Serengeti.</p></div>
+        <label className="form-wide">Preferred tent type<select {...setField('accommodation')}><option value="">I’m not sure yet</option>{site.accommodations.map(([title]) => <option key={title} value={title}>{title}</option>)}</select></label>
       </>}
       {step === 1 && <>
         <div className="plan-step-heading"><span className="eyebrow">Step 2</span><h3>When are you travelling?</h3><p>Share your preferred dates. This request does not confirm a booking.</p></div>
@@ -394,11 +396,12 @@ function PlanForm() {
         <label>Email *<input {...setField('email', { type: 'email', autoComplete: 'email', required: true, placeholder: 'you@email.com' })} /></label>
         <label>Phone / WhatsApp<input {...setField('phone', { type: 'tel', autoComplete: 'tel', placeholder: '+1 234 567 890' })} /></label>
         <label className="form-wide">Country<input {...setField('country', { autoComplete: 'country-name', placeholder: 'Your country' })} /></label>
+        <label className="form-wide">Booking through<select {...setField('booking_channel')}><option value="direct">Direct guest enquiry</option><option value="travel_trade">Tour operator or destination management company</option></select></label>
         <label className="form-wide">Anything else you'd like us to know?<textarea {...setField('message')} rows="3" /></label>
       </>}
       {step === 3 && <>
-        <div className="plan-step-heading"><span className="eyebrow">Step 4</span><h3>Review Your Availability Request</h3><p>Check your details, then send your request to our reservations team.</p></div>
-        <div className="plan-review">{[['Destination', ['destination', 'interest']], ['Dates & Group', ['arrival', 'departure', 'adults', 'children']], ['Contact', ['name', 'email', 'phone', 'country']], ['Message', ['message']]].map(([group, keys]) => <section key={group}><h4>{group}</h4><button type="button" onClick={() => setStep(group === 'Destination' ? 0 : group === 'Dates & Group' ? 1 : 2)}>Edit</button><dl>{keys.map((key) => <React.Fragment key={key}><dt>{key[0].toUpperCase() + key.slice(1)}</dt><dd>{values[key] || '—'}</dd></React.Fragment>)}</dl></section>)}</div>
+        <div className="plan-step-heading"><span className="eyebrow">Step 4</span><h3>Review Your Stay Request</h3><p>Check your details, then send your accommodation enquiry to reservations.</p></div>
+        <div className="plan-review">{[['Accommodation', ['accommodation']], ['Dates & Group', ['arrival', 'departure', 'adults', 'children']], ['Contact', ['name', 'email', 'phone', 'country', 'booking_channel']], ['Message', ['message']]].map(([group, keys]) => <section key={group}><h4>{group}</h4><button type="button" onClick={() => setStep(group === 'Accommodation' ? 0 : group === 'Dates & Group' ? 1 : 2)}>Edit</button><dl>{keys.map((key) => <React.Fragment key={key}><dt>{key[0].toUpperCase() + key.slice(1).replace('_', ' ')}</dt><dd>{values[key] || '—'}</dd></React.Fragment>)}</dl></section>)}</div>
         <p className="form-privacy">Submitting this form sends an enquiry. Your stay is not confirmed until our reservations team replies.</p>
       </>}
       {status && <p className="form-status form-wide" role="status">{status}</p>}<div className="plan-form-actions">{step > 0 && <button className="button button--outline" type="button" onClick={() => setStep((current) => current - 1)}>Back</button>}<button className="button button--dark" type="submit" disabled={sending}>{sending ? 'Please wait…' : step === stages.length - 1 ? 'Send Availability Request' : 'Continue'} <Arrow /></button></div>
@@ -415,7 +418,8 @@ function DetailsPage({ page, pageKey, pathname }) {
       <main id="main-content">
         <nav className="breadcrumbs content-width" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{page.eyebrow || page.title}</span></nav>
         <PageIntro page={page} />
-        {pageKey === 'properties' && <section className="content-width property-feature"><a className="property-feature-card" href="/properties/land-of-nature-camp-serengeti-property">{image('/land-of-nature-camp-aerial.png', `${site.name} camp aerial view`, { loading: 'lazy' })}<span><span className="eyebrow">Featured Camp · Central Serengeti</span><strong>Land of Nature Camp - Serengeti</strong><span>Experience the heart of the Serengeti from our intimate tented camp near the Seronera Valley.</span><span className="underlined-link">Explore the camp <Arrow /></span></span></a></section>}
+        {pageKey === 'accommodation' && <section className="content-width accommodation-list"><div className="room-grid">{site.accommodations.map(([name, href]) => { const room = site.home.rooms.find((entry) => entry[3] === href); return <a className="room-card" href={href} key={href}>{room && image(room[2], name)}<span className="room-card-copy"><span className="room-capacity">Accommodation</span><strong>{name}</strong></span></a>; })}</div><p>Room dimensions, bed configuration, occupancy, facilities, Wi-Fi and accessibility details are confirmed by reservations.</p></section>}
+        {pageKey === 'properties' && <section className="content-width property-feature"><a className="property-feature-card" href="/properties/land-of-nature-camp-serengeti-property">{image('/land-of-nature-camp-aerial.png', `${site.name} camp aerial view`, { loading: 'lazy' })}<span><span className="eyebrow">Featured Camp · Central Serengeti</span><strong>Land of Nature Camp - Serengeti</strong><span>Discover our camp and accommodation in the Central Serengeti.</span><span className="underlined-link">Explore the camp <Arrow /></span></span></a></section>}
         {page.gallery && <section className="content-width gallery-page property-gallery"><div className="gallery-toolbar"><span>Through the Lens</span><span>{page.galleryCount} photographs</span></div><div className="gallery-grid">{site.gallery.images.slice(0, page.galleryCount).map((src, index) => <a key={`${src}-${index}`} href={src} target="_blank" rel="noreferrer" aria-label={`Open camp photograph ${index + 1}`}>{image(src, `${site.name} camp photograph ${index + 1}`, { loading: 'lazy' })}</a>)}</div></section>}
         {pageKey === 'about' && <section className="team-section content-width"><div className="team-section-heading"><span className="eyebrow">Meet the Team</span><h2 className="serif-heading">The people who welcome you</h2><p>Get to know some of the people who make your stay at Land of Nature memorable.</p></div><div className="team-photo-grid"><figure>{image('/land-of-nature-team.jpg', 'The Land of Nature camp team gathered outside the lodge.', { loading: 'lazy' })}<figcaption>The camp team</figcaption></figure><figure>{image('/land-of-nature-kitchen-team.jpg', 'Members of the Land of Nature kitchen team.', { loading: 'lazy' })}<figcaption>Our kitchen team</figcaption></figure></div></section>}
         {pageKey === 'gallery' && (
@@ -434,17 +438,17 @@ function DetailsPage({ page, pageKey, pathname }) {
         )}
         {pageKey === 'contact' && (
           <section className="content-width contact-page">
-            <div><SectionHeading eyebrow="Enquiry Form" title="Send Us an Enquiry" lede="Tell us about your preferred dates and safari plans. Our team will reply with availability and next steps." /><SiteForm /></div>
-            <aside className="contact-details"><h2 className="serif-heading">Contact Details</h2><dl><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd><dt>Phone</dt><dd><a href={`tel:${site.phone}`}>{site.phone}</a></dd><dt>Location</dt><dd>{site.location}</dd><dt>Response Time</dt><dd>We respond within 24 hours</dd></dl><a className="underlined-link" href={`https://wa.me/${site.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer">Chat on WhatsApp <Arrow diagonal /></a>{page.quote && <blockquote>“{page.quote}”</blockquote>}</aside>
+            <div><SectionHeading eyebrow="Enquiry Form" title="Send an Accommodation Enquiry" lede="Share your preferred dates and stay details. Our team will confirm availability and next steps." /><SiteForm /></div>
+            <aside className="contact-details"><h2 className="serif-heading">Contact Details</h2><dl><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>{site.phone && <><dt>Phone</dt><dd><a href={`tel:${site.phone}`}>{site.phone}</a></dd></>}<dt>Location</dt><dd>{site.location}</dd></dl>{site.phone && <a className="underlined-link" href={`https://wa.me/${site.phone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer">Chat on WhatsApp <Arrow diagonal /></a>}{page.quote && <blockquote>“{page.quote}”</blockquote>}</aside>
           </section>
         )}
         {pageKey === 'plan-your-trip' && (
           <section className="content-width trip-page">
-            <div><SectionHeading eyebrow="Availability Request" title="Check Availability" lede="Share your preferred dates and group details. Our team will confirm availability; this form does not create an instant booking." /><PlanForm /></div>
+            <div><SectionHeading eyebrow="Stay Enquiry" title="Plan Your Stay" lede="Share your preferred dates, accommodation and group details. Your stay is not confirmed until reservations replies." /><PlanForm /></div>
             <aside className="contact-details"><h2 className="serif-heading">Prefer Another Way?</h2><p>You can also reach us directly.</p><a href={`mailto:${site.email}`}>Email our team <Arrow diagonal /></a></aside>
           </section>
         )}
-        {pageKey === 'travel-trade' && <section className="content-width trade-enquiry"><SectionHeading eyebrow="Travel Trade" title={page.title} lede={page.lede} /><a className="button button--dark" href={`mailto:${site.email}?subject=${encodeURIComponent(`Travel trade enquiry — ${site.name}`)}`}>Email the Travel Trade Team <Arrow diagonal /></a><p>Confidential tariffs and current terms are handled directly with approved partners.</p></section>}
+      {pageKey === 'travel-trade' && <section className="content-width trade-enquiry"><SectionHeading eyebrow="Travel Trade" title={page.title} lede={page.lede} /><a className="button button--dark" href={`mailto:${site.email}?subject=${encodeURIComponent(`Travel trade enquiry — ${site.name}`)}`}>Contact Reservations <Arrow diagonal /></a><p>Confidential tariffs and current terms are handled directly with approved partners.</p></section>}
         {showSections && <section className="content-width details-sections">{page.sections?.map(([eyebrow, title, body], index) => <article className="details-section" key={`${eyebrow}-${title}-${index}`}><span className="eyebrow">{eyebrow}</span>{title && <h2 className="serif-heading">{title}</h2>}<div className="details-body">{formatBody(body)}</div></article>)}</section>}
         {page.faqs && (
           <section className="content-width faq-list">{page.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><div>{formatBody(answer)}</div></details>)}<h2 className="serif-heading">Still Have Questions?</h2><h3>We're Happy to Help</h3><p>Our team is available to answer any additional questions about your safari.</p><a className="underlined-link" href="/contact">Contact Us <Arrow /></a></section>
@@ -457,6 +461,7 @@ function DetailsPage({ page, pageKey, pathname }) {
 }
 export const routeMap = {
   '/': 'home', '/properties': 'properties', '/experiences': 'experiences', '/dining': 'dining', '/gallery': 'gallery',
+  '/accommodation': 'accommodation', '/discover-serengeti': 'discover-serengeti',
   '/blog': 'blog', '/plan-your-trip': 'plan-your-trip', '/contact': 'contact',
   '/camp-information': 'camp-information', '/faqs': 'faqs', '/about': 'about',
   '/conservation': 'conservation', '/destinations': 'destinations', '/special-offers': 'offers', '/offers': 'offers',
@@ -465,10 +470,11 @@ export const routeMap = {
 
 export function resolvePage(pathname) {
   const normalizedPath = pathname.replace(/\/$/, '') || '/';
-  const pageKey = routeMap[normalizedPath] ?? (site.destinationPages?.[normalizedPath] ? 'destination' : site.storyPages?.[normalizedPath] ? 'story' : '404');
+  const roomPage = site.accommodationPages?.[normalizedPath];
+  const pageKey = routeMap[normalizedPath] ?? (roomPage ? 'accommodation-detail' : site.destinationPages?.[normalizedPath] ? 'destination' : site.storyPages?.[normalizedPath] ? 'story' : '404');
   const diningSection = site.pages['camp-information'].sections.find(([eyebrow, title]) => /dining/i.test(eyebrow + ' ' + title));
   const diningPage = diningSection ? { eyebrow: 'Dining', title: 'Dining at ' + site.name, lede: diningSection[2].split('\n')[0], sections: [diningSection] } : null;
-  const page = normalizedPath === '/dining' ? diningPage : site.destinationPages?.[normalizedPath] ?? site.storyPages?.[normalizedPath] ?? site.pages[pageKey];
+  const page = normalizedPath === '/dining' ? diningPage : roomPage ?? site.destinationPages?.[normalizedPath] ?? site.storyPages?.[normalizedPath] ?? site.pages[pageKey];
   return { normalizedPath, pageKey, page };
 }
 
@@ -492,7 +498,7 @@ export function App({ pathname = window.location.pathname } = {}) {
     document.addEventListener('click', trackContactLink);
     return () => document.removeEventListener('click', trackContactLink);
   }, []);
-  return <><a className="skip-link" href="#main-content">Skip to content</a><span id="top" /><Header pathname={normalizedPath} />{pageKey === 'home' ? <HomePage /> : page ? <DetailsPage page={page} pageKey={pageKey} pathname={normalizedPath} /> : <main className="not-found content-width"><h1 className="serif-heading">Page not found</h1><a href="/">Return home <Arrow /></a></main>}<Footer /><a className="mobile-plan-cta" href={pageKey === 'plan-your-trip' ? '/contact' : '/plan-your-trip'}>{pageKey === 'plan-your-trip' ? 'Contact Reservations' : 'Check Availability'} <Arrow /></a></>;
+  return <><a className="skip-link" href="#main-content">Skip to content</a><span id="top" /><Header pathname={normalizedPath} />{pageKey === 'home' ? <HomePage /> : page ? <DetailsPage page={page} pageKey={pageKey} pathname={normalizedPath} /> : <main className="not-found content-width"><h1 className="serif-heading">Page not found</h1><a href="/">Return home <Arrow /></a></main>}<Footer /><a className="mobile-plan-cta" href={stayEnquiryPath}>Plan Your Stay <Arrow /></a></>;
 }
 
 if (typeof document !== 'undefined') {

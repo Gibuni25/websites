@@ -31,7 +31,7 @@ try {
     server.ssrLoadModule('/src/data.jsx'),
   ]);
   const template = await readFile(path.join(outputDirectory, 'index.html'), 'utf8');
-  const paths = [...new Set([...Object.keys(routeMap), ...Object.keys(site.destinationPages ?? {}), ...Object.keys(site.storyPages ?? {})])];
+  const paths = [...new Set([...Object.keys(routeMap), ...Object.keys(site.accommodationPages ?? {}), ...Object.keys(site.destinationPages ?? {}), ...Object.keys(site.storyPages ?? {})])];
 
   for (const pathname of paths) {
     const normalizedPath = pathname.replace(/\/$/, '') || '/';
