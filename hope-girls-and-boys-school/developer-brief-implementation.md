@@ -22,3 +22,4 @@ The preview does not invent current curriculum, instruction language, teaching c
 The English-only preview does not include a Kiswahili translation because no approved translation was supplied. No online application submission, payment processing, CMS, analytics, private parent portal, or administrator training is implemented. Those require secure infrastructure and school-approved procedures before production.
 
 School management should also verify the exact map pin, current telephone/email, enrolment figure, founding year, programme age range, image permissions and any relationship references before launch.
+

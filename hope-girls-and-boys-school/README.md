@@ -5,7 +5,7 @@ A lightweight Node.js preview of a parent-focused institutional website redesign
 ## Run locally
 
 ```powershell
-cd "C:\Users\NYANGI\Documents\ChatGPT\Point of sale\hope-school-rebuild"
+cd hope-girls-and-boys-school
 npm start
 ```
 
@@ -22,4 +22,5 @@ Then open http://localhost:4173/.
 The brief’s proposed mission, vision, founder message and selected statistics are visibly marked for review or verification. The source blog had no published articles, so its three parent-focused posts are editorial drafts. Confirm school policies, term dates, curriculum, fees, donation instructions, staff details, map pin and photo permissions before publication.
 
 This preview does not implement secure admissions submission, payment processing, a CMS, analytics, a Kiswahili translation, or a private parent portal. Those need school-approved content and secure production services.
+
 
