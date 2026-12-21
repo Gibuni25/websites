@@ -1,0 +1,93 @@
+{
+  "outputDirectory": "dist",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "trailingSlash": false,
+  "buildCommand": "npm run build",
+  "rewrites": [
+    {
+      "destination": "/index.html",
+      "source": "/about"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/academics"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/admissions"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/how-to-apply"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/student-life"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/campus"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/secondary-school"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/impact"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/news"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/contact"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/location"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/our-teachers"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/programs"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/for-our-parents"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/daily-schedule"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/for-our-parents/school-calendar"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/for-our-parents/attendance-policy"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/schedule-a-tour"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/gallery"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/blog"
+    },
+    {
+      "destination": "/index.html",
+      "source": "/blog/:slug"
+    }
+  ]
+}

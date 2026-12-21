@@ -26,3 +26,9 @@ Each website has its own package configuration, source files, and deployment set
 - Client completion/deployment checklist: `tanzania-and-beyond/client-handover/DEPLOYMENT-ROADMAP.txt`.
 
 This is a separate project; the two camp websites remain independent.
+## Hope Girls & Boys School
+
+- Project: `hope-girls-and-boys-school/`
+- Preview and deploy configuration: `hope-girls-and-boys-school/vercel.json`; the repository root also has a Vercel config for a root-directory deployment.
+- Local development: `cd hope-girls-and-boys-school`, `npm start`.
+- Static build: `npm run build`, output in `dist/`.
