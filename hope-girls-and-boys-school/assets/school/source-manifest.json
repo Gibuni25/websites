@@ -1,0 +1,672 @@
+[
+  {
+    "name": "default-user.png",
+    "url": "https://hopegirlsandboys.school/wp-content/plugins/awsm-team-pro/images/default-user.png",
+    "contentType": "image/png",
+    "pages": [
+      "Teachers"
+    ],
+    "localPath": "assets/school/default-user.png"
+  },
+  {
+    "name": "bird.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/bird.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "Home",
+      "Teachers"
+    ],
+    "localPath": "assets/school/bird.svg"
+  },
+  {
+    "name": "dots.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/dots.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "Home",
+      "Get Involve"
+    ],
+    "localPath": "assets/school/dots.svg"
+  },
+  {
+    "name": "fox-color.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/fox-color.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "About"
+    ],
+    "localPath": "assets/school/fox-color.svg"
+  },
+  {
+    "name": "illustration-mountain.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/illustration-mountain.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "School Calendar"
+    ],
+    "localPath": "assets/school/illustration-mountain.svg"
+  },
+  {
+    "name": "illustration-people-1.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/illustration-people-1.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "Schedule a Tour"
+    ],
+    "localPath": "assets/school/illustration-people-1.svg"
+  },
+  {
+    "name": "illustration-people-2.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/illustration-people-2.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "Parents",
+      "School Calendar"
+    ],
+    "localPath": "assets/school/illustration-people-2.svg"
+  },
+  {
+    "name": "illustration-people-3.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/illustration-people-3.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "Home",
+      "How to Apply"
+    ],
+    "localPath": "assets/school/illustration-people-3.svg"
+  },
+  {
+    "name": "illustration-tree-1.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/illustration-tree-1.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "Attendance Policy"
+    ],
+    "localPath": "assets/school/illustration-tree-1.svg"
+  },
+  {
+    "name": "illustration-tree-2.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/illustration-tree-2.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "School Calendar",
+      "Get Involve",
+      "Location"
+    ],
+    "localPath": "assets/school/illustration-tree-2.svg"
+  },
+  {
+    "name": "leaf-1.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/leaf-1.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "School Calendar",
+      "Get Involve"
+    ],
+    "localPath": "assets/school/leaf-1.svg"
+  },
+  {
+    "name": "leaf-2.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/leaf-2.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "School Calendar",
+      "Get Involve"
+    ],
+    "localPath": "assets/school/leaf-2.svg"
+  },
+  {
+    "name": "path-1.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/path-1.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "School Calendar",
+      "Get Involve"
+    ],
+    "localPath": "assets/school/path-1.svg"
+  },
+  {
+    "name": "slider-bg.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/slider-bg.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "Get Involve"
+    ],
+    "localPath": "assets/school/slider-bg.svg"
+  },
+  {
+    "name": "snail.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/11/snail.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "About",
+      "School Calendar"
+    ],
+    "localPath": "assets/school/snail.svg"
+  },
+  {
+    "name": "tv-bottom.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/12/tv-bottom.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "Home",
+      "About"
+    ],
+    "localPath": "assets/school/tv-bottom.svg"
+  },
+  {
+    "name": "tv-top.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2019/12/tv-top.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "Home",
+      "About"
+    ],
+    "localPath": "assets/school/tv-top.svg"
+  },
+  {
+    "name": "just_stroke.svg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2020/02/just_stroke.svg",
+    "contentType": "image/svg+xml",
+    "pages": [
+      "How to Apply"
+    ],
+    "localPath": "assets/school/just_stroke.svg"
+  },
+  {
+    "name": "illustration-people-5.png",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2020/05/illustration-people-5.png",
+    "contentType": "image/png",
+    "pages": [
+      "School Calendar"
+    ],
+    "localPath": "assets/school/illustration-people-5.png"
+  },
+  {
+    "name": "B4A_8539-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8539-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_8539-768x513.jpg"
+  },
+  {
+    "name": "B4A_8681-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8681-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_8681-768x513.jpg"
+  },
+  {
+    "name": "B4A_8682-scaled.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8682-scaled.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Get Involve"
+    ],
+    "localPath": "assets/school/B4A_8682-scaled.jpg"
+  },
+  {
+    "name": "B4A_8711-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8711-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_8711-768x512.jpg"
+  },
+  {
+    "name": "B4A_8711-scaled.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8711-scaled.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Get Involve"
+    ],
+    "localPath": "assets/school/B4A_8711-scaled.jpg"
+  },
+  {
+    "name": "B4A_8743-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8743-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_8743-768x513.jpg"
+  },
+  {
+    "name": "B4A_8750-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8750-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_8750-768x513.jpg"
+  },
+  {
+    "name": "B4A_8752-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8752-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_8752-768x513.jpg"
+  },
+  {
+    "name": "B4A_8760-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8760-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_8760-768x513.jpg"
+  },
+  {
+    "name": "B4A_8873-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8873-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_8873-768x513.jpg"
+  },
+  {
+    "name": "B4A_8889-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8889-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_8889-768x513.jpg"
+  },
+  {
+    "name": "B4A_8992-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_8992-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_8992-768x513.jpg"
+  },
+  {
+    "name": "B4A_9000-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_9000-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_9000-768x513.jpg"
+  },
+  {
+    "name": "B4A_9037-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_9037-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_9037-768x513.jpg"
+  },
+  {
+    "name": "B4A_9078-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_9078-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_9078-768x513.jpg"
+  },
+  {
+    "name": "B4A_9113-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_9113-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_9113-768x513.jpg"
+  },
+  {
+    "name": "B4A_9115-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_9115-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_9115-768x513.jpg"
+  },
+  {
+    "name": "B4A_9221-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_9221-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_9221-768x513.jpg"
+  },
+  {
+    "name": "B4A_9249-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_9249-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_9249-768x513.jpg"
+  },
+  {
+    "name": "B4A_9264-768x513.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/B4A_9264-768x513.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/B4A_9264-768x513.jpg"
+  },
+  {
+    "name": "hope-logo-web-02.png",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/hope-logo-web-02.png",
+    "contentType": "image/png",
+    "pages": [
+      "Gallery",
+      "Home",
+      "Teachers",
+      "About",
+      "Parents",
+      "School Calendar",
+      "Attendance Policy",
+      "Get Involve",
+      "How to Apply",
+      "Schedule a Tour",
+      "Location"
+    ],
+    "localPath": "assets/school/hope-logo-web-02.png"
+  },
+  {
+    "name": "IMG-20200203-WA0090-768x576.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/IMG-20200203-WA0090-768x576.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/IMG-20200203-WA0090-768x576.jpg"
+  },
+  {
+    "name": "IMG-20200220-WA0027.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/IMG-20200220-WA0027.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "About"
+    ],
+    "localPath": "assets/school/IMG-20200220-WA0027.jpg"
+  },
+  {
+    "name": "Veronika-Lupi-Selengia-500x500.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/Veronika-Lupi-Selengia-500x500.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Teachers"
+    ],
+    "localPath": "assets/school/Veronika-Lupi-Selengia-500x500.jpg"
+  },
+  {
+    "name": "WhatsApp-Image-2021-09-03-at-10.27.40-PM-500x500.jpeg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/WhatsApp-Image-2021-09-03-at-10.27.40-PM-500x500.jpeg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Teachers"
+    ],
+    "localPath": "assets/school/WhatsApp-Image-2021-09-03-at-10.27.40-PM-500x500.jpeg"
+  },
+  {
+    "name": "WhatsApp-Image-2021-09-03-at-9.47.45-PM-500x500.jpeg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/WhatsApp-Image-2021-09-03-at-9.47.45-PM-500x500.jpeg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Teachers"
+    ],
+    "localPath": "assets/school/WhatsApp-Image-2021-09-03-at-9.47.45-PM-500x500.jpeg"
+  },
+  {
+    "name": "WhatsApp-Image-2021-09-03-at-9.47.46-PM-500x500.jpeg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/WhatsApp-Image-2021-09-03-at-9.47.46-PM-500x500.jpeg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Teachers"
+    ],
+    "localPath": "assets/school/WhatsApp-Image-2021-09-03-at-9.47.46-PM-500x500.jpeg"
+  },
+  {
+    "name": "WhatsApp-Image-2021-09-03-at-9.47.50-PM-500x500.jpeg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/WhatsApp-Image-2021-09-03-at-9.47.50-PM-500x500.jpeg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Teachers"
+    ],
+    "localPath": "assets/school/WhatsApp-Image-2021-09-03-at-9.47.50-PM-500x500.jpeg"
+  },
+  {
+    "name": "WhatsApp-Image-2021-09-03-at-9.47.51-PM-500x500.jpeg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2021/09/WhatsApp-Image-2021-09-03-at-9.47.51-PM-500x500.jpeg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Teachers"
+    ],
+    "localPath": "assets/school/WhatsApp-Image-2021-09-03-at-9.47.51-PM-500x500.jpeg"
+  },
+  {
+    "name": "MG_2553-768x1152.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2553-768x1152.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_2553-768x1152.jpg"
+  },
+  {
+    "name": "MG_2557-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2557-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_2557-768x512.jpg"
+  },
+  {
+    "name": "MG_2565-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2565-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_2565-768x512.jpg"
+  },
+  {
+    "name": "MG_2580-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2580-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_2580-768x512.jpg"
+  },
+  {
+    "name": "MG_2619-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2619-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_2619-768x512.jpg"
+  },
+  {
+    "name": "MG_2660-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2660-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_2660-768x512.jpg"
+  },
+  {
+    "name": "MG_2676-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2676-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_2676-768x512.jpg"
+  },
+  {
+    "name": "MG_2684-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2684-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_2684-768x512.jpg"
+  },
+  {
+    "name": "MG_2750-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2750-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_2750-768x512.jpg"
+  },
+  {
+    "name": "MG_2817-768x1152.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2817-768x1152.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_2817-768x1152.jpg"
+  },
+  {
+    "name": "MG_2991-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2991-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_2991-768x512.jpg"
+  },
+  {
+    "name": "MG_2991-scaled.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_2991-scaled.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Home"
+    ],
+    "localPath": "assets/school/MG_2991-scaled.jpg"
+  },
+  {
+    "name": "MG_3061-1-768x1152.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_3061-1-768x1152.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_3061-1-768x1152.jpg"
+  },
+  {
+    "name": "MG_3061-1-scaled.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_3061-1-scaled.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "About"
+    ],
+    "localPath": "assets/school/MG_3061-1-scaled.jpg"
+  },
+  {
+    "name": "MG_3061-1365x2048.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_3061-1365x2048.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "About"
+    ],
+    "localPath": "assets/school/MG_3061-1365x2048.jpg"
+  },
+  {
+    "name": "MG_3091-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_3091-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_3091-768x512.jpg"
+  },
+  {
+    "name": "MG_3109-1-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_3109-1-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_3109-1-768x512.jpg"
+  },
+  {
+    "name": "MG_3109-scaled.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_3109-scaled.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Home"
+    ],
+    "localPath": "assets/school/MG_3109-scaled.jpg"
+  },
+  {
+    "name": "MG_3117-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_3117-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_3117-768x512.jpg"
+  },
+  {
+    "name": "MG_3136-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_3136-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_3136-768x512.jpg"
+  },
+  {
+    "name": "MG_3136-scaled.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_3136-scaled.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Home"
+    ],
+    "localPath": "assets/school/MG_3136-scaled.jpg"
+  },
+  {
+    "name": "MG_3147-768x512.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/2024/03/MG_3147-768x512.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Gallery"
+    ],
+    "localPath": "assets/school/MG_3147-768x512.jpg"
+  },
+  {
+    "name": "arushaclocktower-scaled-qm0ovp8fnrqh75ufp62e7bw2w7i7gdr65m3jsyvsdg.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/elementor/thumbs/arushaclocktower-scaled-qm0ovp8fnrqh75ufp62e7bw2w7i7gdr65m3jsyvsdg.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "About"
+    ],
+    "localPath": "assets/school/arushaclocktower-scaled-qm0ovp8fnrqh75ufp62e7bw2w7i7gdr65m3jsyvsdg.jpg"
+  },
+  {
+    "name": "donations-picture-for-website-pcjvn1qn6s6a643gpmlewyx6b3jl7xygyfpe9v730c.jpg",
+    "url": "https://hopegirlsandboys.school/wp-content/uploads/elementor/thumbs/donations-picture-for-website-pcjvn1qn6s6a643gpmlewyx6b3jl7xygyfpe9v730c.jpg",
+    "contentType": "image/jpeg",
+    "pages": [
+      "Get Involve"
+    ],
+    "localPath": "assets/school/donations-picture-for-website-pcjvn1qn6s6a643gpmlewyx6b3jl7xygyfpe9v730c.jpg"
+  }
+]
