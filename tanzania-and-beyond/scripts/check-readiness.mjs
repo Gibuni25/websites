@@ -24,11 +24,13 @@ async function uniquePagePhotos(folder) {
 await uniquePagePhotos('dist/client');
 for(const name of ['index','destinations/kenya','activities/golden-monkeys','stays','travel-info','about','plan'])assert.ok((await readFile('dist/client/'+name+'.html','utf8')).includes('sticky-trip-planner'),name+' missing persistent planner');
 for(const name of ['staff','proposal'])assert.ok(!(await readFile('dist/client/'+name+'.html','utf8')).includes('sticky-trip-planner'),'private workflows excluded');
-for(const name of ['home-safari-loop-1080.mp4','home-safari-loop-720.mp4'])assert.ok((await stat('dist/client/media/'+name)).size>1000,name);
-const duration=Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0','dist/client/media/home-safari-loop-1080.mp4'],{encoding:'utf8'}));
-assert.ok(duration>83 && duration<85,'Opening film contains all three complete clips');
-assert.ok((await stat('dist/client/media/home-safari-loop-720.mp4')).size < (await stat('dist/client/media/home-safari-loop-1080.mp4')).size,'Mobile film is lighter');
+for(const name of ['home-safari-sequence-v2-1080.mp4','home-safari-sequence-v2-720.mp4'])assert.ok((await stat('dist/client/media/'+name)).size>1000,name);
+const duration=Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0','dist/client/media/home-safari-sequence-v2-1080.mp4'],{encoding:'utf8'}));
+assert.ok(duration>76 && duration<78,'Opening film contains one giraffe close-up, both elephant segments and the approved safari film');
+assert.ok((await stat('dist/client/media/home-safari-sequence-v2-720.mp4')).size < (await stat('dist/client/media/home-safari-sequence-v2-1080.mp4')).size,'Mobile film is lighter');
 assert.equal(doc.querySelectorAll('.brand-pillars .home-school-photo').length,1);
+assert.equal(doc.querySelectorAll('.experience-photo-card').length,9);
+assert.equal(doc.querySelectorAll('.experience-photo-card img').length,9,'Every homepage experience has its photograph');
 assert.equal(doc.querySelectorAll('.home-responsible,.safari-films').length,0,'Duplicate homepage sections removed');
 assert.ok(doc.querySelectorAll('img[srcset]').length>=20,'Responsive images enabled');
 for(const key of ['window','document','HTMLElement','HTMLFormElement','FormData','Event','MutationObserver','Node','HTMLImageElement'])globalThis[key]=key==='window'?window:window[key];

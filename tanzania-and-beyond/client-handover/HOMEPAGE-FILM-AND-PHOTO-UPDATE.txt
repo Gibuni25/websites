@@ -1,6 +1,6 @@
 Homepage media update
 
-1. All three approved safari films now play as a single approximately84-second
+1. The approved safari footage now plays as a single approximately77-second
    homepage film, muted and repeating. Desktop receives1080p; phones and slower
    connections receive the lighter720p version. The separate film-card section
    is removed. Original approved clips remain in the source repository.
@@ -17,3 +17,7 @@ Existing text links still open their destination pages normally.
 Upload the new Node.js package to the existing DirectAdmin app to update the
 live Lodgebridge website. GitHub and the private review site are updated
 separately; server environment settings and any runtime data should be retained.
+
+Latest correction: the duplicate Nairobi giraffe close-up was removed from the middle montage. Both elephant segments are rebuilt from their original sources. User confirmed keeping the approved native-quality films; the Full-HD source footage is not falsely advertised as native4K. New video filenames prevent browsers from reusing the older cached loop.
+
+Experience summary cards: restored a relevant photograph to each of the nine homepage experience cards, with matching landscape frames and existing links retained.

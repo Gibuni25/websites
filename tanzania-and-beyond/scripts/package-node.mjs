@@ -28,7 +28,7 @@ async function publicPermissions(folder) {
   }
 }
 await publicPermissions(output + '/public');
-for (const file of ['home-safari-loop-1080.mp4', 'home-safari-loop-720.mp4', 'free-safari-film-poster.webp']) {
+for (const file of ['home-safari-sequence-v2-1080.mp4', 'home-safari-sequence-v2-720.mp4', 'free-safari-film-poster.webp']) {
   if ((await stat(output + '/public/media/' + file)).size < 100) throw new Error('Missing safari film asset: ' + file);
 }
 for (const locale of ['es', 'fr', 'de', 'it', 'pt', 'nl', 'ar', 'zh', 'ja', 'sw']) {

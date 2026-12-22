@@ -996,15 +996,18 @@
   },
   "homepageLoop": {
     "sources": [
-      "free-safari-film.mp4",
-      "dec17-east-africa-wildlife-film.mp4",
-      "tembea-safari.mp4"
+      "Pexels30389544 original0–18 seconds",
+      "Pexels7499056 original1–10 seconds",
+      "Pexels31223127 original20–29 seconds",
+      "tembea-safari.mp4 complete"
     ],
-    "editing": "Full approved clips concatenated in order; proportional 16:9 fitting, muted, 24 fps; desktop1080p and lighter720p copies. Existing licences and Tembea owner permission retained.",
+    "editing": "Duplicate Nairobi giraffe removed from the middle montage. Rebuilt directly from original licensed clips to avoid another montage compression generation. Lanczos proportional resampling, silent faststart. Desktop1080p/mobile720p; native4K giraffe source retained, other original sources are Full HD. User confirmed keeping the approved films at their best available quality rather than replacing them.",
     "outputs": [
-      "home-safari-loop-1080.mp4",
-      "home-safari-loop-720.mp4"
-    ]
+      "home-safari-sequence-v2-1080.mp4",
+      "home-safari-sequence-v2-720.mp4"
+    ],
+    "giraffeCloseUpAppearancesPerCycle": 1,
+    "upscaledTo4K": false
   },
   "schoolPhotoUpdate": {
     "source": "Previously approved Hope School pupils photograph, original2048x1365",

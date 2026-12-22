@@ -2,6 +2,8 @@ import { ResponsiveImage } from './ResponsiveImage';
 import { countryGuides } from '../brief-guides';
 import { countries } from '../discover-data';
 import type { Country } from '../discover-data';
+import { activityPhotos } from '../supplied-media';
+import { stockPhoto } from '../stock-media';
 import { journalArticles } from '../visual-guide-content';
 
 export function CountryCards() {
@@ -19,7 +21,18 @@ export function ExperienceHighlights() {
     ['honeymoon','Romance & special moments','Combine private wildlife days with an unhurried escape.'],
     ['balloon','Something extraordinary','Ask about a sunrise balloon safari and other optional experiences.'],
   ];
-  return <section className="container page-space" aria-labelledby="experience-highlights-title"><div className="section-head"><div><span className="eyebrow">Make the journey yours</span><h2 id="experience-highlights-title">Experiences Worth Travelling For</h2></div><a className="button button-outline" href="/activities">All experiences</a></div><div className="visual-experience-grid">{items.map(([id,title,text])=><article className="page-panel" key={id}><h3><a href={'/activities/'+id}>{title}</a></h3><p>{text}</p><a className="text-button" href={'/activities/'+id}>Explore this experience</a></article>)}</div></section>;
+  const photos = {
+    migration: activityPhotos.migration,
+    primates: stockPhoto('kibale-chimpanzee'),
+    family: stockPhoto('safari-roof-guests'),
+    photography: activityPhotos.photography,
+    mountain: stockPhoto('kilimanjaro-trekkers'),
+    'zanzibar-experiences': stockPhoto('zanzibar-snorkelling'),
+    culture: activityPhotos.coffee,
+    honeymoon: { file: 'dec17-land-of-nature-lounge.webp', alt: { en: 'Land of Nature Camp', es: 'Land of Nature Camp' } },
+    balloon: activityPhotos.balloon,
+  };
+  return <section className="container page-space" aria-labelledby="experience-highlights-title"><div className="section-head"><div><span className="eyebrow">Make the journey yours</span><h2 id="experience-highlights-title">Experiences Worth Travelling For</h2></div><a className="button button-outline" href="/activities">All experiences</a></div><div className="visual-experience-grid">{items.map(([id,title,text])=>{const photo=photos[id as keyof typeof photos];return <article className="page-panel experience-photo-card" key={id}><a className="experience-highlight-photo" href={'/activities/'+id}><ResponsiveImage src={'/media/'+photo.file} alt={photo.alt.en} width="1600" height="1067" loading="lazy" /></a><div className="experience-highlight-copy"><h3><a href={'/activities/'+id}>{title}</a></h3><p>{text}</p><a className="text-button" href={'/activities/'+id}>Explore this experience</a></div></article>;})}</div></section>;
 }
 export function GuidesFleetPreview() {
   return <section className="container page-space guide-fleet-preview" aria-labelledby="guiding-preview-title"><div><span className="eyebrow">People & preparation</span><h2 id="guiding-preview-title">The People Who Bring East Africa to Life</h2><p>Knowledgeable local guiding and thoughtful planning make the difference between simply seeing a place and understanding it. Tell us your interests and preferred language; we confirm the right arrangements for your dates.</p><div className="detail-actions"><a className="button button-green" href="/safari-guides">Meet our guiding approach</a><a className="button button-outline" href="/fleet">Explore our safari fleet</a></div></div><figure><ResponsiveImage src="/media/fleet-december-img-8297-1600.webp" alt="Tanzania & Beyond company safari vehicles" width="1600" height="1067" loading="lazy" /><figcaption>Our actual company fleet, ready for an East African journey.</figcaption></figure></section>;

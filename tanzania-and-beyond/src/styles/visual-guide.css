@@ -9,3 +9,5 @@
 @media(min-width:861px){.home-hero-feature{display:grid}.home-hero-feature>.hero,.home-hero-feature>.quick-planner-position{grid-area:1/1}.home-hero-feature>.quick-planner-position{position:relative;inset:auto;padding-block:32px}.home-hero-feature>.hero{width:100%}}
 
 .journal-photo{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;max-height:500px}
+
+.visual-experience-grid>.experience-photo-card{padding:0;gap:0;overflow:hidden}.experience-highlight-photo{display:block}.experience-highlight-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transform:none}.experience-highlight-copy{display:flex;flex:1;flex-direction:column;gap:16px;padding:24px}.experience-highlight-copy .text-button{margin-top:auto}

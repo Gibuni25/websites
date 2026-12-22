@@ -3,7 +3,7 @@ import {readFile,readdir} from 'node:fs/promises';
 // Only package media used by public pages, styles, film controls or full-size links.
 // Original company files stay in source control; active full-size links are retained.
 export async function collectPublicMedia(root = 'dist/client') {
-  const used = new Set(['/media/home-safari-loop-1080.mp4', '/media/home-safari-loop-720.mp4', '/media/free-safari-film-poster.webp', '/media/home-school-pupils-full.webp']);
+  const used = new Set(['/media/home-safari-sequence-v2-1080.mp4', '/media/home-safari-sequence-v2-720.mp4', '/media/free-safari-film-poster.webp', '/media/home-school-pupils-full.webp']);
   async function scan(dir) {
     for (const entry of await readdir(dir,{withFileTypes:true})) {
       const path=dir+'/'+entry.name;

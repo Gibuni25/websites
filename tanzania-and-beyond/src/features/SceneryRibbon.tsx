@@ -11,7 +11,7 @@ const stock = ['kilimanjaro-elephant-scene', 'lioness-cub', 'stone-town-walk', '
 });
 const moments = [...supplied, ...stock,
   { file: 'guest-crater-landscape-1600.webp', alt: 'Rainbow and changing light over a volcanic crater landscape' },
-  { file: 'guest-balloon-flight-1600.webp', alt: 'A balloon safari above the plains' },
+  { file: stockPhoto('ngorongoro-young-lions').file, alt: stockPhoto('ngorongoro-young-lions').alt.en },
 ];
 export function SceneryRibbon({ language }: { language: Language }) {
   return <section className="scenery-ribbon moments-gallery" aria-labelledby="scenery-title"><div className="container">

@@ -67,7 +67,7 @@ export function HomePage({ language, safariOptions, onFilm, onEnquiry, whatsapp,
     <section className="container page-space summit-shore" aria-labelledby="summit-shore-title">
       <div className="page-intro"><h2 id="summit-shore-title">{launchCopy.home.title}</h2></div>
       <div className="summit-shore-grid">{[
-        { id: 'kilimanjaro-trekkers', title: launchCopy.home.mountain, description: launchCopy.home.mountainText, action: launchCopy.home.mountainAction, href: '/plan?destination=kilimanjaro' },
+        { id: 'kilimanjaro-clear', title: launchCopy.home.mountain, description: launchCopy.home.mountainText, action: launchCopy.home.mountainAction, href: '/plan?destination=kilimanjaro' },
         { id: 'zanzibar-coast', title: launchCopy.home.beach, description: launchCopy.home.beachText, action: launchCopy.home.beachAction, href: '/destinations/zanzibar' },
       ].map(item => <article className="page-panel summit-shore-card" key={item.id}>
         <a href={item.href}><ResponsiveImage src={'/media/' + stockPhoto(item.id).file} alt={stockPhoto(item.id).alt.en} width="1600" height="1067" loading="lazy" /></a>
