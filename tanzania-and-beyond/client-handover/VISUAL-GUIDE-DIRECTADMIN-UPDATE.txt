@@ -1,0 +1,22 @@
+TANZANIA & BEYOND — UPLOADING THIS RELEASE
+
+The GitHub repository contains the latest editable source. Fetch/Deploy in the
+DirectAdmin Git page only copies that source: it does not build the React pages
+or replace/restart the current production Node.js application.
+
+Use the supplied rebuilt Node.js ZIP for the existing manual update:
+1. Stop the production app for tanzaniaandbeyond.lodgebridge.com.
+2. Extract the ZIP in a separate folder.
+3. Open Tanzania-and-Beyond-NodeJS inside the extracted archive.
+4. Copy its CONTENTS into /home/lodgebri/apps/tanzania-and-beyond and overwrite
+   application and public files. Do not add an extra nested folder.
+5. Preserve .env, hosting environment variables, .htaccess, data, tmp and any
+   existing node_modules environment link. Do not copy credentials into GitHub.
+6. Keep Node 24, Production mode and startup file app.cjs. Start/restart the app.
+7. Refresh the website and check /journal, /safari-guides, /trade-resources,
+   /travel-info and a journey PDF download. Submit an agreed test enquiry and
+   verify receipt in the actual office inbox before advertising live enquiries.
+
+This release does not activate third-party accounts, change DNS or migrate the
+final domain. See VISUAL-GUIDE-IMPLEMENTATION.md for the complete 25-section
+checklist, remaining business information and missing approved photographs.

@@ -1,3 +1,4 @@
+import { JourneyPlanning } from '../features/JourneyPlanning';
 import { ResponsiveImage } from '../features/ResponsiveImage';
 import { useEffect, useState } from 'react';
 import { Clock3, MapPin, Minus, Plus } from 'lucide-react';
@@ -167,6 +168,7 @@ export function SafariItinerary({ journey, language, planHref, catalogueHref }: 
       <div className="safari-itinerary-actions"><a className="button button-green" href={planHref}>{copy.enquire}</a></div>
     </header>
     <div className="safari-itinerary-content">
+      <JourneyPlanning journey={journey} />
       <section aria-labelledby="journey-places-title">
         <h2 id="journey-places-title">{copy.onThisJourney}</h2>
         <ul className="journey-place-list">

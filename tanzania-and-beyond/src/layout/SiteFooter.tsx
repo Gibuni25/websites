@@ -20,7 +20,7 @@ export function SiteFooter({ language, onPrivacy, onPreferences }: {
         <a href="/activities">{words.activities}</a><a href="/travel-info">{words.travel}</a><a href="/reviews">{nav.reviews}</a>
       </nav>
       <nav className="footer-links" aria-label={words.about}>
-        <a href="/about">{words.about}</a><a href="/fleet">{words.fleet}</a><a href="/responsible-travel">{words.responsible}</a>
+        <a href="/safari-guides">Meet Our Safari Guides</a><a href="/journal">Safari Journal</a><a href="/trade-resources">Trade Resources</a><a href="/about">{words.about}</a><a href="/fleet">{words.fleet}</a><a href="/responsible-travel">{words.responsible}</a>
         <a href="/travel-advisors">{words.advisors}</a><a href="/contact">{words.contact}</a>
       </nav>
       <address className="footer-contact">

@@ -137,7 +137,7 @@ export function CampDetailPage({ language, camp }: { language: Language; camp: C
       </header>
       <div className="safari-itinerary-content">
         <section className="camp-gallery" aria-labelledby="camp-gallery-title"><h2 id="camp-gallery-title">{launchCopy.camps.gallery}</h2>
-          <div className="camp-gallery-grid">{(camp.id === 'land-of-nature-camp' ? ['/media/dec17-land-of-nature-lounge.webp', '/media/camp-river-landscape.webp'] : ['/media/dec17-tarangire-tent.webp']).map(src => <a key={src} href={src} target="_blank" rel="noreferrer"><ResponsiveImage src={src} alt={camp.name} width="1350" height="760" loading="lazy" /></a>)}</div>
+          <div className="camp-gallery-grid">{(camp.id === 'land-of-nature-camp' ? ['/media/dec17-land-of-nature-lounge.webp', '/media/camp-river-landscape.webp', '/media/visual-guide-land-of-nature-camp-team-1600.webp', '/media/visual-guide-land-of-nature-kitchen-team-1600.webp'] : ['/media/dec17-tarangire-tent.webp', '/media/visual-guide-tarangire-double-interior-1600.webp']).map(src => <a key={src} href={src} target="_blank" rel="noreferrer"><ResponsiveImage src={src} alt={src.includes('kitchen-team') ? 'Land of Nature Camp kitchen team' : src.includes('camp-team') ? 'Land of Nature Camp hospitality team and guests outside the main building' : src.includes('double-interior') ? 'Beds and seating inside a tent at Tarangire Nature Camp' : camp.name} width="1350" height="760" loading="lazy" /></a>)}</div>
         </section>
         <div className="company-equal-grid camp-detail-grid">{[
           [launchCopy.camps.stay, launchCopy.camps.stayText], [launchCopy.camps.dining, launchCopy.camps.diningText],

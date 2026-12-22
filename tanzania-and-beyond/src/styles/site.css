@@ -9,7 +9,7 @@
   --header-utility-height:43px;
   position:relative;
   z-index:8;
-  background:#dcc3a0
+  background:#d5c3a5
 }
 .header-utility{background:#244332;border-bottom:1px solid #1b3527}
 .header-utility-row{display:flex;align-items:center;min-height:calc(var(--header-utility-height) - 1px)}

@@ -16,7 +16,18 @@ await cp('LAUNCH-GUIDE.md', output + '/LAUNCH-GUIDE.md');
 await cp('MEDIA-LICENSES.json', output + '/MEDIA-LICENSES.json');
 await cp('REVIEW-NOTES.md', output + '/REVIEW-NOTES.md');
 const requiredMedia = await collectPublicMedia();
-await cp('dist/client', output + '/public', { recursive: true, filter: path => (!path.startsWith('dist/client/media/') || requiredMedia.has('/media/' + path.split('/').at(-1))) && !path.endsWith('/downloads') && !path.endsWith('.zip') && !path.endsWith('.bin') && !/\/safari-(?:hero-(?:full-hd|mobile)|film(?:-hd)?)\.mp4$/.test(path) && !/\/(lucas-john-mhina-portrait|hope-girls-boys-school)\.webp$/.test(path) });
+await cp('dist/client', output + '/public', { recursive: true, filter: path => (!path.startsWith('dist/client/media/') || requiredMedia.has('/media/' + path.split('/').at(-1))) && (!path.includes('/downloads/') || /\.pdf$/.test(path)) && !path.endsWith('.zip') && !path.endsWith('.bin') && !/\/safari-(?:hero-(?:full-hd|mobile)|film(?:-hd)?)\.mp4$/.test(path) && !/\/(lucas-john-mhina-portrait|hope-girls-boys-school)\.webp$/.test(path) });
+// Public assets must remain readable after extraction on shared hosting.
+// Secrets and runtime data are outside this tree and are never normalised here.
+async function publicPermissions(folder) {
+  await chmod(folder, 0o755);
+  for (const entry of await readdir(folder, { withFileTypes: true })) {
+    const path = folder + '/' + entry.name;
+    if (entry.isDirectory()) await publicPermissions(path);
+    else if (entry.isFile()) await chmod(path, 0o644);
+  }
+}
+await publicPermissions(output + '/public');
 for (const file of ['free-safari-film.mp4', 'free-safari-film-mobile.mp4', 'free-safari-film-poster.webp']) {
   if ((await stat(output + '/public/media/' + file)).size < 100) throw new Error('Missing safari film asset: ' + file);
 }

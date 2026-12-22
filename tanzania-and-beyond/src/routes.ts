@@ -11,6 +11,7 @@ const simpleRoutes = {
   '/': 'home', '/safaris': 'safaris', '/discover': 'discover', '/destinations': 'destinations',
   '/stays': 'stays', '/activities': 'activities', '/travel-info': 'travelInfo', '/reviews': 'reviews',
   '/about': 'about', '/fleet': 'fleet', '/responsible-travel': 'responsible', '/travel-advisors': 'advisors',
+  '/safari-guides': 'safariGuides', '/journal': 'journal', '/trade-resources': 'tradeResources', '/privacy': 'privacy',
   '/contact': 'contact', '/plan': 'plan', '/migration-guide': 'migration', '/accommodation-enquiry': 'accommodationEnquiry',
 } as const;
 

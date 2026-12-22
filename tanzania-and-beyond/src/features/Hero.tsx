@@ -87,7 +87,7 @@ export function Hero({ language, onFilm, paused = false }: { language: Language;
         <p>{reviewCopy.hero.description}</p>
         <div className="hero-buttons">
           <a className="button button-rust" href="#start-planning">{language === 'es' ? 'Planea tu safari' : 'Start Planning Your Safari'}</a>
-          <a className="button button-glass" href="/safaris">{copy.explore}</a>
+          <a className="button button-glass" href="/safaris">{language === 'es' ? 'Explora nuestros viajes' : 'Explore Our Journeys'}</a>
           <button className="button button-glass" type="button" onClick={openFilm}>
             <Play size={17} fill="currentColor" aria-hidden="true" />{copy.film}
           </button>

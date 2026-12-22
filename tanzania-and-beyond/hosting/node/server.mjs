@@ -16,7 +16,7 @@ if (process.env.NODE_ENV === 'production' && !process.env.PUBLIC_SITE_URL) throw
 if (!process.env.RATE_LIMIT_SECRET || process.env.RATE_LIMIT_SECRET.length < 32) throw new Error('Set RATE_LIMIT_SECRET to at least 32 random characters.');
 const database = openDatabase(resolve(root, process.env.DATABASE_PATH || 'data/safari.sqlite'), new URL('./drizzle/', import.meta.url));
 const pending = new Set();
-const types = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.zip': 'application/zip' };
+const types = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.zip': 'application/zip', '.pdf': 'application/pdf' };
 
 async function asset(request) {
   if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405 });

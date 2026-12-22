@@ -441,7 +441,7 @@ export const signatureNotes = [
   },
   {
     "title": "Rwanda primate trekking",
-    "description": "Journey 03 plans both mountain gorilla and golden monkey trekking. Permits are subject to advance availability, age/eligibility rules, and park regulations."
+    "description": "This Rwanda journey includes mountain gorilla and golden monkey trekking. Permits are subject to advance availability, age/eligibility rules, and park regulations."
   },
   {
     "title": "Accommodation",

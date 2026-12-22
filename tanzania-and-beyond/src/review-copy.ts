@@ -1,11 +1,11 @@
 // Approved editorial direction from the November website review.
 // New factual claims about people, school projects or equipment need separate confirmation.
 export const reviewCopy = {
-  nav: { safaris: 'Our Safaris', camps: 'Where to Stay', experiences: 'Experiences', advisors: 'Travel Advisors' },
+  nav: { safaris: 'Our Journeys', camps: 'Where to Stay', experiences: 'Experiences', advisors: 'Travel Advisors' },
   tagline: 'Explore Tanzania. Discover Beyond.',
   hero: { title: 'Explore Tanzania.', accent: 'Discover Beyond.',
     promise: 'Extraordinary wildlife. Authentic encounters. Journeys uniquely yours.',
-    description: 'Privately guided, tailor-made safaris across Tanzania, Kenya, Rwanda and Uganda, crafted by local experts who call East Africa home.',
+    description: 'Discover East Africa through privately guided, tailor-made journeys created by passionate local experts who call this extraordinary part of the world home.',
     caption: 'Wildlife moments from East Africa',
   },
   credibility: [
@@ -41,7 +41,7 @@ export const reviewCopy = {
     partnership: 'Successful partnerships are built on trust, transparency, consistent service and an understanding of your clients’ needs. Tell us what you need from your East African ground partner.',
     partner: 'Become a Travel Partner', rates: 'Request Trade Rates', fam: 'Register FAM Trip Interest',
   },
-  fleet: { title: 'Our Safari Fleet', description: 'Designed for Adventure. Built for Comfort.',
+  fleet: { title: 'Our Safari Fleet', description: 'Built for the Wilderness. Designed for Your Comfort.',
     tradeTitle: 'Safari Vehicle Hire & Ground Handling',
     tradeDescription: 'Travel advisors and tour operators can enquire about safari vehicles, professional guides, route logistics and ground-handling arrangements. Our team will confirm vehicle availability, equipment and any co-branding requirements for your programme.',
     tradeAction: 'Discuss ground handling',

@@ -3,10 +3,10 @@ import type { Language } from '../content';
 import { stockPhoto } from '../stock-media';
 
 const supplied = [
-  { file: 'brief-migration-vehicle-1600.webp', alt: 'Safari vehicle among zebras and wildebeest' },
+  { file: 'guest-local-cooking-1600.webp', alt: 'Guests sharing a cooking experience with a local host' },
   { file: 'brief-three-cheetahs-1600.webp', alt: 'Three cheetahs together on a grassy rise' },
 ];
-const stock = ['kilimanjaro-elephant-scene', 'lioness-cub', 'fresh-nutmeg', 'ngorongoro-young-lions'].map(id => {
+const stock = ['kilimanjaro-elephant-scene', 'lioness-cub', 'stone-town-walk', 'savanna-sundowners'].map(id => {
   const photo = stockPhoto(id); return { file: photo.file, alt: photo.alt.en };
 });
 const moments = [...supplied, ...stock,

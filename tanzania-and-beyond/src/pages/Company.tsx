@@ -14,6 +14,7 @@ import {
   companyPhotos,
 } from '../company-data';
 import type { Language } from '../content';
+import { founderBiography } from '../visual-guide-content';
 import { reviewCopy } from '../review-copy';
 import { stockPhoto } from '../stock-media';
 import { MembershipLogos } from '../features/MembershipLogos';
@@ -86,7 +87,7 @@ export function AboutPage({ language }: CompanyPageProps) {
             <div className="company-team-bio">
               <h3>{companyPeople.founder}</h3>
               <p><strong>{copy.founderRole}</strong></p>
-              {[copy.founderBio.split('\n\n')[0], launchCopy.founder].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              <p>{founderBiography}</p>
               <p>{launchCopy.television}</p><a className="text-button" href={televisionUrl} target="_blank" rel="noreferrer">{launchCopy.televisionLink}</a>
             </div>
           </article>
@@ -104,7 +105,7 @@ export function AboutPage({ language }: CompanyPageProps) {
       </section>
       <CommunityEducation />
       <section className="page-panel company-section" aria-labelledby="about-memberships-title">
-        <h2 id="about-memberships-title">{brand.memberships}</h2>
+        <h2 id="about-memberships-title">Recognised Industry Memberships &amp; Affiliations</h2>
         <MembershipLogos />
       </section>
       <section className="page-panel company-section" aria-labelledby="about-story-title">
@@ -170,7 +171,7 @@ export function AdvisorsPage({ language }: CompanyPageProps) {
   const copy = companyCopy[language].advisors;
   return <section className="container page-space company-page" aria-labelledby="advisors-page-title">
     <CompanyIntro id="advisors-page-title" eyebrow={copy.eyebrow} title={reviewCopy.advisors.title} description={reviewCopy.advisors.description} />
-    <p className="fleet-introduction">{reviewCopy.advisors.introduction}</p>
+    <p className="fleet-introduction">{reviewCopy.advisors.introduction}</p><a className="button button-outline" href="/trade-resources">Open the Trade Resource Centre</a>
     <ResponsiveImage className="company-photo company-photo-wide" {...companyPhotos.fleet} alt={companyCopy[language].fleet.photoAlt} loading="lazy" />
     <section className="page-panel company-section" aria-labelledby="trade-commitments-title"><h2 id="trade-commitments-title">{launchCopy.trade.title}</h2><p>{launchCopy.trade.introduction}</p><ul className="highlights">{launchCopy.trade.commitments.map(item => <li key={item}>{item}</li>)}</ul><p><strong>{launchCopy.trade.promise}</strong></p></section>
     <TradeEnquiry language={language} />

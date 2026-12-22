@@ -31,7 +31,7 @@ export function SignatureItinerary({ id, language, planHref }: { id: string; lan
       <a className="text-button" href="https://www.friendsofmeali.org/" target="_blank" rel="noreferrer">Friends of Meali International</a>
     </section>
     <section aria-labelledby="signature-practical"><h2 id="signature-practical">Important Safari Information</h2>
-      {signatureNotes.map(note => <details className="signature-day" key={note.title}><summary>{note.title}</summary><p>{note.description}</p></details>)}
+      {signatureNotes.filter(note => note.title !== 'Rwanda primate trekking' || id === 'rwanda-tanzania').map(note => <details className="signature-day" key={note.title}><summary>{note.title}</summary><p>{note.description}</p></details>)}
       <p>{reviewCopy.safaris.arrangementsNote}</p>
       <a className="button button-green" href={planHref}>{es ? 'Personaliza este safari' : 'Customize This Safari'}</a>
     </section>

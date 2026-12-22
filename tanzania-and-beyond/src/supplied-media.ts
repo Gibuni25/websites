@@ -5,13 +5,13 @@ type Photo = { file: string; alt: Record<Language, string>; position?: string };
 const photo = (name: string, en: string, es: string, position = '50% 50%'): Photo => ({ file: `guest-${name}-1600.webp`, alt: { en, es }, position });
 export const activityPhotos: Record<string, Photo> = {
   'zanzibar-experiences': stockPhoto('stone-town-walk'),
-  mountain: stockPhoto('kilimanjaro-clear'), coast: stockPhoto('zanzibar-coast'),
+  mountain: stockPhoto('kilimanjaro-trekkers'), coast: stockPhoto('zanzibar-coast'),
   'stone-town': stockPhoto('stone-town-walk'), 'spice-farms': stockPhoto('fresh-nutmeg'),
   snorkelling: stockPhoto('zanzibar-snorkelling'), jozani: stockPhoto('jozani-colobus'),
-  primates: stockPhoto('young-gorilla'),
+  primates: stockPhoto('young-gorilla'), sundowners: stockPhoto('savanna-sundowners'),
   'game-drives': stockPhoto('safari-roof-guests'),
   migration: photo('migration-herds', 'Large wildebeest herds gathering along a river', 'Grandes manadas de ñus junto a un río'),
-  photography: stockPhoto('cheetah-family-kenya'),
+  photography: stockPhoto('guided-game-drive'),
   birding: photo('crowned-crane', 'Crowned crane in green grass', 'Grulla coronada entre la hierba'),
   family: photo('family-wildlife', 'A safari guest watching hippos from a viewing area', 'Una visitante observa hipopótamos desde un mirador'),
   culture: photo('cultural-visit', 'Local guide sharing knowledge with safari guests', 'Un guía local comparte conocimientos con visitantes'),
@@ -25,10 +25,10 @@ export const journeyPhotos: Record<string, Photo> = {
   'tanzania-classic': stockPhoto('lion-cubs'),
   'great-migration': photo('river-crossing', 'Wildebeest crossing a flowing river', 'Ñus cruzando un río'),
   'tanzania-family': stockPhoto('elephant-family'),
-  'kenya-tanzania': stockPhoto('amboseli-elephants'),
-  'rwanda-tanzania': stockPhoto('young-gorilla'),
+  'kenya-tanzania': { file: 'brief-samburu-1600.webp', alt: { en: 'Gerenuk feeding from an acacia in Samburu, part of the Kenya and Tanzania route', es: 'Gerenuc en Samburu, en la ruta de Kenia y Tanzania' } },
+  'rwanda-tanzania': { file: 'brief-golden-monkeys-1600.webp', alt: { en: 'Golden monkeys in bamboo forest; species illustration for this Rwanda and Tanzania journey', es: 'Monos dorados en bambú; ilustración de la especie para el viaje de Ruanda y Tanzania' } },
   'uganda-primates': stockPhoto('kibale-chimpanzee-close'),
-  'safari-zanzibar': stockPhoto('zanzibar-coast'), 'kilimanjaro-wildlife': stockPhoto('kilimanjaro-clear'),
+  'safari-zanzibar': stockPhoto('zanzibar-coast'), 'kilimanjaro-wildlife': stockPhoto('kilimanjaro-trekkers'),
   'photography-safari': activityPhotos.photography,
 };
 

@@ -14,13 +14,20 @@ const app = spawn(process.execPath, ['app.cjs'], { cwd: folder, env: { ...proces
 let errors = ''; app.stderr.on('data', value => { errors += value; });
 try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(origin + '/api/config')).ok) break; } catch {} await new Promise(r => setTimeout(r, 100)); }
-  for (const path of ['/', '/about', '/safaris', '/staff', '/proposal', '/robots.txt', '/sitemap.xml']) assert.equal((await fetch(origin + path)).status, 200, path);
+  for (const path of ['/', '/about', '/safaris', '/journal', '/safari-guides', '/trade-resources', '/privacy', '/staff', '/proposal', '/robots.txt', '/sitemap.xml']) assert.equal((await fetch(origin + path)).status, 200, path);
   for (const code of ['es', 'fr', 'de', 'it', 'pt', 'nl', 'ar', 'zh', 'ja', 'sw']) {
     const response = await fetch(origin + '/locales/' + code + '.json');
     assert.equal(response.status, 200, code + ' language file');
     assert.ok(response.headers.get('Content-Type')?.includes('application/json'));
     assert.ok(Object.keys(await response.json()).length >= 1041, code + ' language coverage');
   }
+  for (const name of ['tanzania-classic','kenya-tanzania','rwanda-tanzania','uganda-primates']) {
+    const response = await fetch(origin + '/downloads/journey-' + name + '.pdf');
+    assert.equal(response.status, 200, name + ' journey PDF');
+    assert.ok(response.headers.get('Content-Type')?.includes('application/pdf'));
+    assert.equal(Buffer.from(await response.arrayBuffer()).subarray(0,5).toString(), '%PDF-');
+  }
+  assert.equal((await fetch(origin + '/downloads/client-email.txt')).status,404,'Internal client documents excluded from public runtime assets');
   assert.equal((await fetch(origin + '/api/staff/leads')).status, 401);
   assert.equal((await fetch(origin + '/data/test.sqlite')).status, 404);
   assert.equal((await fetch(origin + '/.env')).status, 404);

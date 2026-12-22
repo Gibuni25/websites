@@ -1,3 +1,4 @@
+import { countryGuides } from '../brief-guides';
 import { ResponsiveImage } from '../features/ResponsiveImage';
 import { practicalTravel, entryAuthorities, monthlyPlanning } from '../travel-practical';
 import { Backpack, CalendarDays, ChevronDown, FileCheck2, HeartPulse, MapPin, ShieldCheck } from 'lucide-react';
@@ -76,7 +77,7 @@ const travelCopy: Record<Language, TravelCopy> = {
         id: 'insurance', title: 'Mandatory inbound insurance',
         paragraphs: [
           'Eligible international visitors must have Tanzania’s mandatory inbound cover. The provider depends on where you first enter the country. Use ZIC for Zanzibar and NIC for mainland Tanzania.',
-          'A valid policy for your trip can cover both parts of Tanzania. Keep the certificate and QR code available and check the official notice for exemptions. Review separate travel cover for your activities, medical evacuation and cancellation.',
+          'Check whether your policy covers every part of your mainland and Zanzibar itinerary. Keep the certificate and QR code available and check the official portals for current costs, eligibility and exemptions. Review separate travel cover for your activities, medical evacuation and cancellation.',
         ],
         sources: [
           { id: 'zanzibarInsurance', label: 'Zanzibar inbound insurance (ZIC)' },
@@ -264,6 +265,7 @@ export function TravelInfoPage({ language, planHref = '/plan' }: { language: Lan
       {copy.sections.map(section => <a key={section.id} href={'#' + section.id}>{section.title}</a>)}
       <a href="#travel-info-faq">{copy.faqTitle}</a>
     </nav>
+    <section className="travel-country-planning" aria-labelledby="travel-country-title"><h2 id="travel-country-title">Plan for each country on your route</h2><div className="company-equal-grid">{entryAuthorities.map(([name,href]) => {const id = name.toLowerCase() as keyof typeof countryGuides;return <section className="page-panel" id={'country-'+id} key={name}><h3>{name}</h3><p>{countryGuides[id].season}</p><p>{id === 'tanzania' ? 'Check mainland and Zanzibar entry and inbound insurance requirements for the full route.' : id === 'kenya' ? 'Check current electronic travel authorisation requirements and any nationality exemptions.' : 'Check current visa requirements and reserve any specialist primate permits before confirming flights.'}</p><p>Discuss vaccinations, malaria prevention and transit requirements with a travel health clinician. Confirm insurance for your activities, treatment and evacuation.</p><div className="detail-actions"><a className="text-button" href={href} target="_blank" rel="noreferrer">Official entry requirements</a><a className="text-button" href={'https://wwwnc.cdc.gov/travel/destinations/traveler/none/'+id} target="_blank" rel="noreferrer">Travel health guidance</a><a className="text-button" href={'/destinations/'+id}>Explore {name}</a></div></section>;})}</div></section>
     <div className="travel-info-grid">
       {copy.sections.map(section => {
         const Icon = sectionIcons[section.id];

@@ -22,7 +22,7 @@ export async function sendInquiryMail(env: MailEnv, inquiry: Inquiry) {
     text: 'Gracias por escribir a Tanzania & Beyond. Nuestro equipo revisará tu consulta. Tu referencia es ' + inquiry.id + '.',
   } : {
     subject: 'We received your safari enquiry',
-    text: 'Thank you for contacting Tanzania & Beyond. Our team will review your enquiry. Your reference is ' + inquiry.id + '.',
+    text: 'Thank you for considering Tanzania & Beyond for your East African adventure. Our safari specialists have received your enquiry and look forward to helping you create an extraordinary, personalised journey. Your reference is ' + inquiry.id + '.',
   };
 
   if (inquiry.trade) {

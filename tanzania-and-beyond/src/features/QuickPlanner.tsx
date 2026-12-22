@@ -43,8 +43,10 @@ export function QuickPlanner({ language, onSuccess, whatsapp, idPrefix = 'quick-
         <label className="quick-planner-paired"><span>{reviewCopy.planner.phone}</span><input name="phone" type="tel" autoComplete="tel" maxLength={40} /></label>
         <label className="quick-planner-paired"><span>{words.country}</span><input name="country" autoComplete="country-name" maxLength={100} /></label>
         <label className="wide">{words.date}<input name="arrival" type="date" /></label>
+      <label>Approximate duration (days)<input name="duration" type="number" min="1" max="60" inputMode="numeric" /></label>
+      <label className="check-label"><input name="flexibleDates" type="checkbox" />My dates are flexible</label>
         <label className="bot-field" aria-hidden="true">Website<input tabIndex={-1} name="website" autoComplete="off" /></label>
-        <details className="wide fine-print form-privacy"><summary>{copy.leadNote}</summary><p>{copy.privacyText}</p></details>
+        <details className="wide fine-print form-privacy"><summary>{copy.leadNote}</summary><p>{copy.privacyText}</p><a href="/privacy">Read the full privacy notice</a></details>
         {status === 'error' && <p className="form-error wide" role="alert">{copy.error}</p>}
         <button className="button button-green wide" disabled={status === 'sending'}>{status === 'sending' ? copy.sending : copy.submit}</button>
       </form>

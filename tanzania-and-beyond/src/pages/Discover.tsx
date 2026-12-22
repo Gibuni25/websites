@@ -153,7 +153,7 @@ export function ActivitiesPage({ language }: { language: Language }) {
       </div>
       <div className="destination-grid">{activities.map(item => {
         const supplied = activityPhotos[item.id] || (briefDestinationPhotos[item.id] ? { ...briefDestinationPhotos[item.id], alt: {en: briefDestinationPhotos[item.id].alt, es: briefDestinationPhotos[item.id].alt} } : undefined);
-        const illustrated = ['canopy', 'night-drives', 'honeymoon', 'bush-breakfast', 'sundowners', 'conservation', 'education'].includes(item.id);
+        const illustrated = ['canopy', 'night-drives', 'honeymoon', 'bush-breakfast', 'conservation', 'education'].includes(item.id);
         const image = illustrated ? undefined : supplied?.file || ('image' in item ? item.image : undefined);
         const fullSource = image?.startsWith('free-') ? image.replace('-1600.webp', '-original.webp') : image;
         const ActivityIcon = ({canopy: Trees, 'night-drives': MoonStar, honeymoon: Heart, 'bush-breakfast': Coffee, sundowners: Sunset, conservation: Leaf, education: GraduationCap} as Record<string, typeof Trees>)[item.id] || Leaf;

@@ -48,7 +48,7 @@ export const journeys = [
     id: 'kenya-tanzania', style: 'wildlife', days: '15',
     name: { en: 'Kenya & Tanzania: The Ultimate East African Safari', es: 'Kenia y Tanzania: el gran safari de África Oriental' },
     idea: { en: 'From Samburu and Ol Pejeta to Amboseli, Tarangire, Ngorongoro, and the Serengeti, discover two countries through wildlife, conservation, and cultural encounters.', es: 'Desde Samburu y Ol Pejeta hasta Amboseli, Tarangire, Ngorongoro y el Serengeti: fauna, conservación y cultura en dos países.' },
-    destinations: ['amboseli', 'tarangire', 'ngorongoro', 'serengeti'], image: 'free-amboseli-elephants-1600.webp',
+    destinations: ['samburu', 'ol-pejeta', 'amboseli', 'tarangire', 'ngorongoro', 'serengeti'], image: 'free-amboseli-elephants-1600.webp',
   },
   {
     id: 'rwanda-tanzania', style: 'trekking', days: '15',

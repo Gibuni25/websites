@@ -24,3 +24,4 @@ else createRoot(root).render(<App />);
 import './styles/brief.css';
 
 import './styles/readiness.css';
+import './styles/visual-guide.css';

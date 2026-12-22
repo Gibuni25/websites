@@ -23,7 +23,7 @@ for(const path of pagePaths){
 for(const activity of activities) assert.equal(readPage('/activities/'+activity.id).kind,'experience');
 for(const country of ['tanzania','kenya','rwanda','uganda']) assert.equal(readPage('/destinations/'+country).kind,'country');
 const home=await readFile('dist/client/index.html','utf8');
-for(const text of ['Moments That Stay With You','East Africa Is Our Home. Sharing It Is Our Passion.','Exceptional Professional Guides','Lucas Mhina | Founder &amp; Managing Director','Your African Journey Begins Here.'])assert.ok(home.includes(text),text);
+for(const text of ['Moments That Stay With You','East Africa Is Our Home. Sharing It Is Our Passion.','Exceptional Professional Guides','Lucas John Mhina | Founder &amp; Managing Director','Your African Journey Begins Here.'])assert.ok(home.includes(text),text);
 assert.ok(!home.includes('Signature Safari Camps</span>'),'camp ownership statistic removed');
 assert.ok(!home.includes('brief-guest-photographer'),'uncleared guest portrait excluded');
 assert.ok(!home.includes('ElderTreks'),'partner image excluded');

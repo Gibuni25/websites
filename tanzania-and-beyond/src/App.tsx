@@ -25,6 +25,7 @@ import { ActivitiesPage, DestinationDetailPage, DestinationsPage, DiscoverPage }
 import { AccommodationEnquiry } from './pages/AccommodationEnquiry';
 import { CountryPage, ExperiencePage, MigrationPage } from './pages/Guides';
 import { TravelInfoPage } from './pages/TravelInfo';
+import { SafariGuidesPage, JournalPage, TradeResourcesPage, PrivacyPage } from './pages/VisualGuide';
 import { HomePage } from './pages/Home';
 import { PlanPage } from './pages/Plan';
 import { ReviewsPage } from './pages/Reviews';
@@ -81,6 +82,7 @@ export function App(initial: { pathname?: string; search?: string; language?: La
     activities: discover.activities,
     travelInfo: discover.travel,
     about: discover.about,
+    safariGuides: 'Meet Our Safari Guides', journal: 'Safari Journal', tradeResources: 'Trade Resource Centre', privacy: 'Website privacy notice',
     fleet: discover.fleet,
     responsible: discover.responsible,
     advisors: discover.advisors,
@@ -161,6 +163,10 @@ export function App(initial: { pathname?: string; search?: string; language?: La
       {page.kind === 'activities' && <ActivitiesPage language={language} />}
       {page.kind === 'travelInfo' && <TravelInfoPage language={language} />}
       {page.kind === 'about' && <AboutPage language={language} />}
+      {page.kind === 'safariGuides' && <SafariGuidesPage />}
+      {page.kind === 'journal' && <JournalPage />}
+      {page.kind === 'tradeResources' && <TradeResourcesPage />}
+      {page.kind === 'privacy' && <PrivacyPage />}
       {page.kind === 'fleet' && <FleetPage language={language} />}
       {page.kind === 'responsible' && <ResponsiblePage language={language} />}
       {page.kind === 'advisors' && <AdvisorsPage language={language} />}

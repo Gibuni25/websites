@@ -28,6 +28,7 @@ jobs:
       - run: npm run check
       - run: node scripts/site.mjs build --public
       - run: node scripts/check-illustrated-brief.mjs
+      - run: node scripts/check-visual-guide.mjs
       - run: node scripts/check-inquiry-mail.mjs
       - run: node scripts/check-accommodation-form.mjs
       - run: node scripts/check-readiness.mjs

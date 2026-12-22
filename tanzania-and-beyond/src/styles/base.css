@@ -3,9 +3,9 @@
 @font-face{font-family:"Playfair Display";src:url("/fonts/playfair-italic.woff2") format("woff2");font-style:italic;font-weight:500 600;font-display:swap}
 
 :root {
-  font-family:"DM Sans", sans-serif; color:#22291d; background:#f6f2e9;
-  --cream:#f6f3eb; --paper:#fdfbf6; --green:#23392c; --deep:#172b21; --ink:#23392c;
-  --text:#4c5b4e; --rust:#a64b2c; --rust-dark:#873c23; --line:#ded9ca; --copper:#f2d5b2;
+  font-family:"DM Sans", sans-serif; color:#292b26; background:#f7f3ea;
+  --cream:#f7f3ea; --paper:#fdfbf6; --green:#62654b; --deep:#343b2c; --ink:#292b26;
+  --text:#50544a; --rust:#785b31; --rust-dark:#604723; --line:#d5c3a5; --copper:#b58d52;
   --display:"Playfair Display", Georgia, serif; font-synthesis:none; text-rendering:optimizeLegibility;
   -webkit-font-smoothing:antialiased; scroll-behavior:smooth;
 }

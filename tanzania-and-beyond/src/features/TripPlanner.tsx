@@ -46,6 +46,8 @@ function enquiryMessage(values: FormData): string | undefined {
   const notes = typeof rawNotes === 'string' ? rawNotes.trim().slice(0, notesLimit) : '';
   const preferences = [
     country && 'Country of residence: ' + country,
+    values.get('flexibleDates') === 'on' && 'Dates are flexible',
+    /^\d{1,2}$/.test(String(values.get('duration'))) && Number(values.get('duration')) > 0 && Number(values.get('duration')) <= 60 && 'Approximate duration (days): ' + values.get('duration'),
     destination && 'Destination: ' + destination.name.en,
     budget && 'Estimated budget (USD per person): ' + budget.en,
     adults && 'Adults: ' + adults,
@@ -110,6 +112,8 @@ export function TripPlanner({ copy, language, initialTrip, initialDestination, i
       <label>{reviewCopy.planner.accommodation}<select name="accommodation" defaultValue=""><option value="">{reviewCopy.planner.decide}</option>{(['comfort', 'premium', 'luxury'] as const).map(key => <option value={key} key={key}>{reviewCopy.planner[key]}</option>)}</select></label>
       <label>{reviewCopy.planner.adults}<select name="adults" defaultValue={initialTravelers}>{travelerCounts.map(number => <option key={number}>{number}</option>)}</select></label>
       <label>{reviewCopy.planner.children}<select name="children" defaultValue="0">{Array.from({ length: 11 }, (_, index) => <option key={index}>{index}</option>)}</select></label>
+      <label>Approximate duration (days)<input name="duration" type="number" min="1" max="60" inputMode="numeric" /></label>
+      <label className="check-label"><input name="flexibleDates" type="checkbox" />My dates are flexible</label>
       <label className="wide">{preferences.budget}<select name="budget" defaultValue="">
         <option value="">{preferences.chooseBudget}</option>
         {budgets.map(budget => <option key={budget.id} value={budget.id}>{budget[language]}</option>)}
@@ -118,7 +122,7 @@ export function TripPlanner({ copy, language, initialTrip, initialDestination, i
         defaultValue={initialInterest?.slice(0, notesLimit)} maxLength={notesLimit} /></label>
       <label className="check-label wide"><input name="marketing" type="checkbox" />{copy.consentMarketing}</label>
       <label className="bot-field" aria-hidden="true">Website<input tabIndex={-1} name="website" autoComplete="off" /></label>
-      <details className="wide fine-print form-privacy"><summary>{copy.leadNote}</summary><p>{copy.privacyText}</p></details>
+      <details className="wide fine-print form-privacy"><summary>{copy.leadNote}</summary><p>{copy.privacyText}</p><a href="/privacy">Read the full privacy notice</a></details>
       {status === 'error' && <p className="form-error wide" role="alert">{copy.error}</p>}
       <button className="button button-green wide" disabled={status === 'sending'}>{status === 'sending' ? copy.sending : copy.submit}</button>
     </form></>;
