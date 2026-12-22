@@ -34,7 +34,7 @@ export function Hero({ language, onFilm, paused = false }: { language: Language;
 
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const economical = connection?.saveData || connection?.effectiveType?.includes('2g') || !window.matchMedia('(min-width: 861px)').matches;
-    element.src = economical ? '/media/dec17-safari-background-720.mp4' : '/media/dec17-safari-background-1080.mp4';
+    element.src = economical ? '/media/home-safari-loop-720.mp4' : '/media/home-safari-loop-1080.mp4';
     const frame = requestAnimationFrame(() => { if (!preference.matches && !dialogPaused.current && onScreen.current) void element.play().catch(() => {}); });
     const visibility = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
       onScreen.current = entries[0]?.isIntersecting ?? true;

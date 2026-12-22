@@ -58,15 +58,15 @@ try {
   assert.equal(tradeLead.package_id, 'travel-trade');
   for (const text of ['Example Travel', 'Germany', 'Trade rates', 'Private family safari proposal']) assert.ok(tradeLead.message.includes(text));
   assert.equal((await post('/api/staff/leads', { id, status: 'contacted', notes: 'Test saved' }, true)).status, 200);
-  const range = await fetch(origin + '/media/free-safari-film.mp4', { headers: { Range: 'bytes=0-99' } });
+  const range = await fetch(origin + '/media/home-safari-loop-1080.mp4', { headers: { Range: 'bytes=0-99' } });
   assert.equal(range.status, 206); assert.equal((await range.arrayBuffer()).byteLength, 100);
-  const tail = await fetch(origin + '/media/free-safari-film.mp4', { headers: { Range: 'bytes=-100' } });
+  const tail = await fetch(origin + '/media/home-safari-loop-1080.mp4', { headers: { Range: 'bytes=-100' } });
   assert.equal(tail.status, 206); assert.equal((await tail.arrayBuffer()).byteLength, 100);
   for (const value of ['bytes=-0', 'bytes=100-10', 'bytes=999999999999999999999-', 'bytes=-']) {
-    const invalid = await fetch(origin + '/media/free-safari-film.mp4', { headers: { Range: value } });
+    const invalid = await fetch(origin + '/media/home-safari-loop-1080.mp4', { headers: { Range: value } });
     assert.equal(invalid.status, 416, value); assert.ok(invalid.headers.get('Content-Range')?.startsWith('bytes */'));
   }
-  const head = await fetch(origin + '/media/free-safari-film.mp4', { method: 'HEAD', headers: { Range: 'bytes=-100' } });
+  const head = await fetch(origin + '/media/home-safari-loop-1080.mp4', { method: 'HEAD', headers: { Range: 'bytes=-100' } });
   assert.equal(head.status, 206); assert.equal(head.headers.get('Content-Length'), '100'); assert.equal((await head.arrayBuffer()).byteLength, 0);
   const cached = await fetch(origin + '/media/free-safari-film-poster.webp');
   assert.equal(cached.headers.get('X-Content-Type-Options'), 'nosniff');

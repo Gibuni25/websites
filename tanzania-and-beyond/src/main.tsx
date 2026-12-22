@@ -25,3 +25,5 @@ import './styles/brief.css';
 
 import './styles/readiness.css';
 import './styles/visual-guide.css';
+
+import './styles/photo-preview.css';

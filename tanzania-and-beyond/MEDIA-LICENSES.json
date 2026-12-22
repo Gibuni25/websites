@@ -993,5 +993,45 @@
       }
     ],
     "pendingPhotographer": "Supplied Word-image guest portrait withheld pending specific publication consent; no AI reference used."
+  },
+  "homepageLoop": {
+    "sources": [
+      "free-safari-film.mp4",
+      "dec17-east-africa-wildlife-film.mp4",
+      "tembea-safari.mp4"
+    ],
+    "editing": "Full approved clips concatenated in order; proportional 16:9 fitting, muted, 24 fps; desktop1080p and lighter720p copies. Existing licences and Tembea owner permission retained.",
+    "outputs": [
+      "home-safari-loop-1080.mp4",
+      "home-safari-loop-720.mp4"
+    ]
+  },
+  "schoolPhotoUpdate": {
+    "source": "Previously approved Hope School pupils photograph, original2048x1365",
+    "publicationPermission": "School and parent/guardian approval confirmed by user17December2026",
+    "placement": "Homepage Why Travel With Us education card; separate duplicate section removed",
+    "largeFile": "home-school-pupils-full.webp"
+  },
+  "photoPreviewDelivery": {
+    "description": "Full composition on hover; larger originals or high-quality delivery copies on click/tap. Additional lightbox copies have max2560px long edge for a1200px-wide viewer, never upscaled. Source originals remain unchanged.",
+    "sources": {
+      "/media/free-elephant-family-1600.webp": "/media/photo-full-elephant-family.webp",
+      "/media/free-cheetah-family-kenya-1600.webp": "/media/photo-full-cheetah-family-kenya.webp",
+      "/media/free-lion-cubs-1600.webp": "/media/photo-full-lion-cubs.webp",
+      "/media/free-kibale-chimpanzee-1600.webp": "/media/photo-full-kibale-chimpanzee.webp",
+      "/media/free-tarangire-elephant-1600.webp": "/media/photo-full-tarangire-elephant.webp",
+      "/media/free-maasai-mara-cheetah-1600.webp": "/media/photo-full-maasai-mara-cheetah.webp",
+      "/media/free-zanzibar-airport-1600.webp": "/media/photo-full-zanzibar-airport.webp",
+      "/media/free-kigali-city-1600.webp": "/media/photo-full-kigali-city.webp",
+      "/media/free-mount-meru-1600.webp": "/media/photo-full-mount-meru.webp",
+      "/media/free-zanzibar-snorkelling-1600.webp": "/media/photo-full-zanzibar-snorkelling.webp",
+      "/media/free-fresh-nutmeg-1600.webp": "/media/photo-full-fresh-nutmeg.webp",
+      "/media/free-manyara-zebras-1600.webp": "/media/photo-full-manyara-zebras.webp",
+      "/media/free-mount-kenya-clear-1600.webp": "/media/photo-full-mount-kenya-clear.webp",
+      "/media/free-kilimanjaro-clear-1600.webp": "/media/photo-full-kilimanjaro-clear.webp",
+      "/media/free-ngorongoro-rhino-1600.webp": "/media/photo-full-ngorongoro-rhino.webp",
+      "/media/free-kilimanjaro-elephant-scene-1600.webp": "/media/photo-full-kilimanjaro-elephant-scene.webp",
+      "/media/free-mount-kenya-region-rhino-1600.webp": "/media/photo-full-mount-kenya-region-rhino.webp"
+    }
   }
 }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {readFile,stat,readdir} from 'node:fs/promises';
 import {build} from 'esbuild';
 import {Window} from 'happy-dom';
@@ -23,9 +24,12 @@ async function uniquePagePhotos(folder) {
 await uniquePagePhotos('dist/client');
 for(const name of ['index','destinations/kenya','activities/golden-monkeys','stays','travel-info','about','plan'])assert.ok((await readFile('dist/client/'+name+'.html','utf8')).includes('sticky-trip-planner'),name+' missing persistent planner');
 for(const name of ['staff','proposal'])assert.ok(!(await readFile('dist/client/'+name+'.html','utf8')).includes('sticky-trip-planner'),'private workflows excluded');
-for(const name of ['dec17-safari-background-1080.mp4','dec17-safari-background-720.mp4','dec17-east-africa-wildlife-film.mp4','tembea-safari.mp4'])assert.ok((await stat('dist/client/media/'+name)).size>1000,name);
-assert.ok((await stat('dist/client/media/dec17-safari-background-1080.mp4')).size < (await stat('dist/client/media/free-safari-film.mp4')).size*.3,'Desktop video must be substantially lighter');
-assert.ok((await stat('dist/client/media/dec17-safari-background-720.mp4')).size < 1_000_000,'Mobile background stays under 1 MB');
+for(const name of ['home-safari-loop-1080.mp4','home-safari-loop-720.mp4'])assert.ok((await stat('dist/client/media/'+name)).size>1000,name);
+const duration=Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0','dist/client/media/home-safari-loop-1080.mp4'],{encoding:'utf8'}));
+assert.ok(duration>83 && duration<85,'Opening film contains all three complete clips');
+assert.ok((await stat('dist/client/media/home-safari-loop-720.mp4')).size < (await stat('dist/client/media/home-safari-loop-1080.mp4')).size,'Mobile film is lighter');
+assert.equal(doc.querySelectorAll('.brand-pillars .home-school-photo').length,1);
+assert.equal(doc.querySelectorAll('.home-responsible,.safari-films').length,0,'Duplicate homepage sections removed');
 assert.ok(doc.querySelectorAll('img[srcset]').length>=20,'Responsive images enabled');
 for(const key of ['window','document','HTMLElement','HTMLFormElement','FormData','Event','MutationObserver','Node','HTMLImageElement'])globalThis[key]=key==='window'?window:window[key];
 Object.defineProperty(globalThis,'navigator',{configurable:true,value:window.navigator});globalThis.location=window.location;globalThis.IS_REACT_ACT_ENVIRONMENT=true;
@@ -47,4 +51,4 @@ await act(async()=>{form.dispatchEvent(new window.Event('submit',{bubbles:true,c
 assert.equal(payload.kind,'inquiry');assert.equal(payload.email,'test@example.com');assert.ok(document.querySelector('[role="status"]').textContent.includes('floating-test'));
 assert.equal(document.querySelector('#floating-trip-title').textContent,'Start Planning Your Safari');
 globalThis.fetch=previous;await act(async()=>connected.unmount());await window.happyDOM.close();
-console.log('Readiness checks: unique homepage photos, persistent planner, working enquiry form, responsive images, restored films and lighter backgrounds.');
+console.log('Readiness checks: unique homepage photos, persistent planner, working enquiry form, responsive images, combined looping film and moved school photograph.');

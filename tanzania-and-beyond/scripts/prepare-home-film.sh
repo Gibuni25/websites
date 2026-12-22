@@ -1,0 +1,5 @@
+#!/bin/bash
+# Rebuild the homepage sequence from the three original approved source films.
+set -euo pipefail
+ffmpeg -y -hide_banner -loglevel error -threads 2 -i public/media/free-safari-film.mp4 -i public/media/dec17-east-africa-wildlife-film.mp4 -i public/media/tembea-safari.mp4 -filter_complex_threads 1 -filter_complex '[0:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,setpts=PTS-STARTPTS[v0];[1:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,setpts=PTS-STARTPTS[v1];[2:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,setpts=PTS-STARTPTS[v2];[v0][v1][v2]concat=n=3:v=1:a=0[out]' -map '[out]' -an -c:v libx264 -preset fast -crf 23 -maxrate 2200k -bufsize 4400k -pix_fmt yuv420p -movflags +faststart public/media/home-safari-loop-1080.mp4
+ffmpeg -y -hide_banner -loglevel error -threads 2 -i public/media/home-safari-loop-1080.mp4 -vf scale=1280:720 -an -c:v libx264 -preset fast -crf 25 -maxrate 850k -bufsize 1700k -movflags +faststart public/media/home-safari-loop-720.mp4

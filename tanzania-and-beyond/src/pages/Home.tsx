@@ -5,7 +5,6 @@ import { siteCopy } from '../content';
 import type { Language } from '../content';
 import { discoverCopy } from '../discover-data';
 import { SchoolPhoto } from '../features/SchoolPhoto';
-import { SafariFilms } from '../features/SafariFilms';
 import { Hero } from '../features/Hero';
 import { MembershipLogos } from '../features/MembershipLogos';
 import { PlanBanner } from '../features/PlanBanner';
@@ -52,8 +51,8 @@ export function HomePage({ language, safariOptions, onFilm, onEnquiry, whatsapp,
       </div>
       <div className="brand-pillars">
         {aboutUpdate[language].reasons.map(([title, description], index) => <article className="page-panel reason-photo-card" key={title}>
-          {index !== 5 && <ResponsiveImage src={['/media/guest-safari-track-1600.webp', companyPhotos.operations.src, companyPhotos.fleet.src, '/media/guest-guided-walk-1600.webp', '/media/guest-cultural-visit-1600.webp'][index]} alt={['Wildlife journey through East African bush country', 'Nafisa Akida, Operations Manager', 'Actual Tanzania & Beyond safari fleet', 'A local guide walking with a guest', 'A guide sharing local knowledge with safari guests'][index]} width="800" height="450" loading="lazy" />}
-          <div className={index === 5 ? 'reason-text-only' : undefined}><h3>{title}</h3><p>{description}</p>{index === 5 && <a href="/responsible-travel">Explore our education and community story</a>}</div>
+          {index === 5 ? <SchoolPhoto /> : <ResponsiveImage src={['/media/guest-safari-track-1600.webp', companyPhotos.operations.src, companyPhotos.fleet.src, '/media/guest-guided-walk-1600.webp', '/media/guest-cultural-visit-1600.webp'][index]} alt={['Wildlife journey through East African bush country', 'Nafisa Akida, Operations Manager', 'Actual Tanzania & Beyond safari fleet', 'A local guide walking with a guest', 'A guide sharing local knowledge with safari guests'][index]} width="800" height="450" loading="lazy" />}
+          <div><h3>{title}</h3><p>{description}</p>{index === 5 && <a href="/responsible-travel">Explore our education and community story</a>}</div>
         </article>)}
       </div>
     </section>
@@ -81,13 +80,7 @@ export function HomePage({ language, safariOptions, onFilm, onEnquiry, whatsapp,
     <StayPreview language={language} />
     <ReviewsPage language={language} options={reviewOptions} embedded />
     <SceneryRibbon language={language} />
-    <SafariFilms onPlay={onFilm} />
     <section className="container page-space founder-feature" aria-labelledby="founder-feature-title"><div className="page-panel"><span className="eyebrow">Meet our founder</span><h2 id="founder-feature-title">Lucas John Mhina | Founder & Managing Director</h2><p>{founderBiography}</p><div className="detail-actions"><a className="button button-green" href="/about">Meet Our Founder</a><a className="text-button" href="https://www.pbs.org/video/tanzania-majestic-wildlife-and-cultural-gems-yWnu8G/" target="_blank" rel="noreferrer">Watch the PBS programme</a></div></div></section>
-    <section className="container page-space home-responsible">
-      <SchoolPhoto />
-      <div className="page-intro"><h2>Beyond Safaris. Building Brighter Futures.</h2><p>{company.responsible.description}</p>
-        <a href="/responsible-travel" className="button button-outline">{words.responsible}</a></div>
-    </section>
     <section className="container home-memberships" aria-labelledby="home-memberships-title">
       <div className="page-panel">
         <h2 id="home-memberships-title">Recognised Industry Memberships &amp; Affiliations</h2>

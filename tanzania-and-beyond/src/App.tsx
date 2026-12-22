@@ -8,6 +8,7 @@ import { findCamp } from './camps';
 import { activities, destinations, discoverCopy } from './discover-data';
 import { findJourney } from './journeys';
 import type { SignatureJourney } from './journeys';
+import { PhotoPreview } from './features/PhotoPreview';
 import { StickyPlanner } from './features/StickyPlanner';
 import { QuickPlanner } from './features/QuickPlanner';
 import { PaymentStatus } from './features/Payments';
@@ -59,6 +60,7 @@ export function App(initial: { pathname?: string; search?: string; language?: La
   const translation = useNativeLanguages(config?.country, page.kind === 'staff', setLanguage);
   const [ads, setAds] = useState(getPreference('measurement') ?? '');
   const paymentId = query.get('payment') || '';
+  const [photoOpen, setPhotoOpen] = useState(false);
   const [filmId, setFilmId] = useState('giraffe');
   const [mode, setMode] = useState<ModalName | null>(paymentId ? 'payment' : null);
   const copy = ui[language];
@@ -151,7 +153,7 @@ export function App(initial: { pathname?: string; search?: string; language?: La
         {page.kind === 'experience' && <ExperiencePage id={page.id} language={language} />}
         {page.kind === 'migration' && <MigrationPage />}
       {page.kind === 'accommodationEnquiry' && <AccommodationEnquiry stay={query.get('stay')} />}
-      {page.kind === 'home' && <HomePage pauseBackground={mode !== null} language={language} safariOptions={safariOptions} whatsapp={config?.whatsappUrl} reviewOptions={config?.reviews} onFilm={(id = 'giraffe') => { setFilmId(id); setMode('movie'); }} onEnquiry={id => reportConversion(config?.ads, 'lead', id)} />}
+      {page.kind === 'home' && <HomePage pauseBackground={mode !== null || photoOpen} language={language} safariOptions={safariOptions} whatsapp={config?.whatsappUrl} reviewOptions={config?.reviews} onFilm={(id = 'giraffe') => { setFilmId(id); setMode('movie'); }} onEnquiry={id => reportConversion(config?.ads, 'lead', id)} />}
       {page.kind === 'safaris' && <SafariCatalogue {...safariOptions} />}
       {page.kind === 'itinerary' && <SafariItinerary journey={page.journey} language={language}
         planHref={tripPath('/plan', preferences, page.journey.id)} catalogueHref={tripPath('/safaris', preferences)} />}
@@ -180,6 +182,7 @@ export function App(initial: { pathname?: string; search?: string; language?: La
     </main>
 
     <SiteFooter language={language} onPrivacy={() => setMode('privacy')} onPreferences={() => setMode('preferences')} />
+    <PhotoPreview enabled={!unlisted && mode === null} closeLabel={copy.close} onOpenChange={setPhotoOpen} />
     <SafariGuide language={language} />
     <StickyPlanner language={language} onOpen={() => setMode('trip')} />
     {(config?.ads.conversionId || config?.ads.analyticsId) && !ads && !mode && <aside className="consent-banner"><PrivacyChoice copy={copy} onChoice={saveAds} /></aside>}
