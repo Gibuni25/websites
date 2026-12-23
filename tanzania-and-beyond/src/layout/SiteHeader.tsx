@@ -98,7 +98,7 @@ export function SiteHeader({ language, translation, currency, rates, page, onLan
     };
   }, [discoverOpen, mobileNav, settings]);
 
-  return <header className="site-header" id="home" data-scenic={page === 'safaris' || undefined}>
+  return <header className="site-header" id="home" data-home-video={page === 'home' || undefined} data-scenic={page === 'safaris' || undefined}>
     <div className="header-utility">
       <div className="container header-utility-row">
         <div className="settings-wrap" ref={locale}>

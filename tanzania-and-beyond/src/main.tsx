@@ -27,3 +27,5 @@ import './styles/readiness.css';
 import './styles/visual-guide.css';
 
 import './styles/photo-preview.css';
+
+import './styles/home-video-header.css';

@@ -1,0 +1,26 @@
+/* One continuous homepage video behind the utility, logo and navigation rows.
+   The header stays outside the hero so its menus are never clipped. */
+.site-header[data-home-video]{position:absolute;inset-block-start:0;inset-inline:0;background:linear-gradient(180deg,#102018c7,#102018ad 72%,#10201899);color:#fffdf6;border-bottom:1px solid #fff3}
+.site-header[data-home-video] .header-utility{background:transparent;border-bottom-color:#fff3}
+.site-header[data-home-video] .brand-wordmark{filter:brightness(0) invert(1)}
+.site-header[data-home-video] .header-cta{background:#45513de6;border-color:#f1dfc688;color:#fffdf6}
+.site-header[data-home-video] .mobile-menu{background:#10201880;color:#fffdf6}
+.site-header[data-home-video] .settings-popover,.site-header[data-home-video] .discover-menu{color:var(--ink)}
+.site-header[data-home-video] :is(.brand,.locale-button,.mobile-menu,.header-cta):focus-visible{outline-color:#fffdf6}
+.site-header[data-home-video]+#main{--home-header-space:calc(43px + var(--header-main-height))}
+.site-header[data-home-video]+#main .home-hero-feature .hero{min-height:calc(clamp(580px,48vw,735px) + var(--home-header-space))}
+.site-header[data-home-video]+#main .hero-position{padding-block-start:calc(52px + var(--home-header-space))}
+@media(min-width:1201px){
+ .site-header[data-home-video] .primary-navigation>a,.site-header[data-home-video] .discover-toggle{color:#fffdf6;text-shadow:0 1px 4px #0008}
+ .site-header[data-home-video] .primary-navigation>a:hover,.site-header[data-home-video] .discover-toggle:hover{color:#f1d5aa}
+ .site-header[data-home-video] .primary-navigation>a:focus-visible,.site-header[data-home-video] .discover-toggle:focus-visible{outline-color:#fffdf6}
+}
+@media(min-width:861px){.site-header[data-home-video]+#main .home-hero-feature>.quick-planner-position{padding-block-start:calc(32px + var(--home-header-space))}}
+@media(max-width:1200px){
+ .site-header[data-home-video] .primary-navigation.open{color:var(--ink);background:var(--paper)}
+ .site-header[data-home-video] .primary-navigation.open>a,.site-header[data-home-video] .primary-navigation.open .discover-toggle{color:var(--ink);text-shadow:none}
+}
+@media(max-width:860px){.site-header[data-home-video]+#main .home-hero-feature .hero{min-height:calc(558px + var(--home-header-space))}}
+
+.site-header[data-home-video]+#main .home-hero-feature .hero::after{inset-block-start:var(--home-header-space)}
+.site-header[data-home-video] .primary-navigation.open>a.mobile-plan{color:var(--paper)}

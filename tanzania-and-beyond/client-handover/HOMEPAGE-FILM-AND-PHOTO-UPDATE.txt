@@ -21,3 +21,5 @@ separately; server environment settings and any runtime data should be retained.
 Latest correction: the duplicate Nairobi giraffe close-up was removed from the middle montage. Both elephant segments are rebuilt from their original sources. User confirmed keeping the approved native-quality films; the Full-HD source footage is not falsely advertised as native4K. New video filenames prevent browsers from reusing the older cached loop.
 
 Experience summary cards: restored a relevant photograph to each of the nine homepage experience cards, with matching landscape frames and existing links retained.
+
+Homepage header: the existing single video now extends behind the language row, logo and navigation. A translucent overlay, white homepage wordmark and light navigation keep the header readable. Dropdown panels retain solid backgrounds. Other page headers retain their existing treatment.
