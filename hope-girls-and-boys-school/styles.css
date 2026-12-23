@@ -25,3 +25,10 @@
 .founder-text-only{display:block;max-width:760px}.facility-grid article>img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:14px;border-radius:10px}.results-pending{max-width:800px;margin-top:22px;padding:26px;border:1px solid var(--line);border-radius:16px;background:#fff}.results-pending h2{margin:0 0 9px;color:var(--ink);font-size:22px}.results-pending p{margin:0 0 16px;color:var(--ink-soft);line-height:1.65}
 .secondary-promo-photo{position:relative}.secondary-promo-photo img{display:block;width:100%;height:380px;object-fit:cover;border-radius:18px}.secondary-promo-photo span{position:absolute;right:12px;bottom:12px;padding:9px 12px;border-radius:8px;background:#fff;color:var(--ink);font-size:12px;font-weight:800}
 @media(max-width:760px){.secondary-promo-photo img{height:300px}}
+
+/* Keep the page canvas full-width and let short pages reach the bottom of the viewport. */
+html,body{width:100%;min-height:100%}
+#app{display:flex;flex-direction:column;width:100%;min-height:100vh;min-height:100dvh}
+#app>main{width:100%;flex:1 0 auto}
+.site-footer{margin-top:auto}
+
