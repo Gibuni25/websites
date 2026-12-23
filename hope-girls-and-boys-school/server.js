@@ -11,7 +11,7 @@ const server = createServer(async (request, response) => {
   const safePath = normalize(join(root, requested));
   try {
     const body = await readFile(safePath);
-    response.writeHead(200, { 'Content-Type': types[extname(safePath)] || 'application/octet-stream', 'Cache-Control': extname(safePath) === '.html' ? 'no-cache' : 'public, max-age=86400' });
+    response.writeHead(200, { 'Content-Type': types[extname(safePath)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     response.end(body);
   } catch {
     const body = await readFile(join(root, 'index.html'));

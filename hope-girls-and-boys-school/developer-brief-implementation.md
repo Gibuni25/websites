@@ -5,15 +5,16 @@ The supplied brief is treated as website content and product direction. Instruct
 ## Applied in the preview
 
 - Reframed the home page around “Educating Today. Empowering Tomorrow.” and removed the stale new-school/international-school positioning from visible routes.
-- Rebuilt navigation for About, Academics, Admissions, Student Life, Our Campus, Secondary School 2028, Our Impact, News & Events and Contact. Parents’ Corner is visible in the utility bar. Apply for Admission and Support Our Mission are prominent actions.
+- Rebuilt the primary navigation for Home, About Us, Academics, Admissions, School Life, Our Campus, Secondary School, Our Impact, News & Events and Contact Us. Parents’ Corner remains in the utility bar. Apply Now is the primary header action.
 - Added management-proposed welcome, vision, mission and founder copy with review labels where approval is required.
-- Added the December 2026 enrolment figure and proposed January 2028 secondary opening with status/context notes.
-- Added PSLE result figures from the brief with an explicit NECTA verification notice. Omitted the unverified ranking from public claims.
+- Added the planned January 2028 secondary opening with status/context notes.
+- Withheld examination figures, enrolment and ranking from public pages pending official and school verification.
 - Replaced legacy US-oriented attendance and timetable details with a request for current Tanzania-approved information.
 - Removed old teacher biographies from visible routes pending confirmation. The source transcription remains in `source-content.md`.
 - Added the school’s supplied navy, green, gold, ivory and white visual palette and retained the school logo.
 - Added dedicated pages for academics, student life, campus, the future secondary school, impact, admissions, parents, news and contact.
-- Kept school photography local and added a reminder to confirm parental permissions before relaunch.
+- Kept school photography local and matched classroom, teacher, sport, meal and campus photos to their captions. The guide’s illustrative images are not used as school photographs.
+- Added a preview `noindex` default with an explicit production launch flag for indexing.
 
 ## Brief items requiring school material or approval
 
@@ -21,5 +22,5 @@ The preview does not invent current curriculum, instruction language, teaching c
 
 The English-only preview does not include a Kiswahili translation because no approved translation was supplied. No online application submission, payment processing, CMS, analytics, private parent portal, or administrator training is implemented. Those require secure infrastructure and school-approved procedures before production.
 
-School management should also verify the exact map pin, current telephone/email, enrolment figure, founding year, programme age range, image permissions and any relationship references before launch.
+School management should also verify the exact map pin, current telephone/email and WhatsApp details, examination results and ranking, founding date, programme age range, staff profiles, current facilities, secondary construction progress, safeguarding policies, testimonials and any relationship references before launch. The source photo set includes no verified founder portrait or current secondary construction photos.
 

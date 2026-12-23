@@ -29,6 +29,6 @@ This is a separate project; the two camp websites remain independent.
 ## Hope Girls & Boys School
 
 - Project: `hope-girls-and-boys-school/`
-- Preview and deploy configuration: `hope-girls-and-boys-school/vercel.json`; the repository root also has a Vercel config for a root-directory deployment.
+- Preview and deploy configuration: `hope-girls-and-boys-school/vercel.json`. Configure this Vercel project with `hope-girls-and-boys-school` as its Root Directory.
 - Local development: `cd hope-girls-and-boys-school`, `npm start`.
 - Static build: `npm run build`, output in `dist/`.
