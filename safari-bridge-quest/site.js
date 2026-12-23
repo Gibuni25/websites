@@ -37,13 +37,13 @@ if (brief) {
       preview = document.createElement('div');
       preview.id = 'brief-preview';
       preview.className = 'brief-preview';
-      preview.innerHTML = '<label for="brief-copy">Your trip brief</label><textarea id="brief-copy" readonly rows="6"></textarea><div class="brief-actions"><a class="btnline" id="email-brief" href="mailto:sam@lodgebridge.com">Email this brief</a><button class="btnline" type="button" id="copy-brief">Copy brief</button></div>';
+      preview.innerHTML = '<label for="brief-copy">Your trip brief</label><textarea id="brief-copy" readonly rows="6"></textarea><div class="brief-actions"><a class="btnline" id="email-brief" href="mailto:journeys@weitosafaris.com">Email this brief</a><button class="btnline" type="button" id="copy-brief">Copy brief</button></div>';
       brief.insertAdjacentElement('afterend', preview);
     }
     const output = preview.querySelector('#brief-copy');
     output.value = summary;
     const emailLink = preview.querySelector('#email-brief');
-    emailLink.href = `mailto:sam@lodgebridge.com?subject=${encodeURIComponent('Safari Bridge Quest trip brief')}&body=${encodeURIComponent(summary)}`;
+    emailLink.href = `mailto:journeys@weitosafaris.com?subject=${encodeURIComponent('Safari Bridge Quest trip brief')}&body=${encodeURIComponent(summary)}`;
     preview.hidden = false;
     preview.querySelector('#copy-brief').onclick = async () => {
       output.select();

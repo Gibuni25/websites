@@ -12,8 +12,8 @@ The code-level SEO foundation is in place. These steps still need external accou
 
 ## Before Google Ads
 
-- Add the verified business owner/name and any relevant operator or local licensing credentials. The supplied contact email is sam@lodgebridge.com. Do not advertise confirmed departures, permits, accommodation, inclusions, prices or availability until verified.
-- The trip-brief form now prepares a draft email link to sam@lodgebridge.com; the visitor must open their mail app and send it. This is a useful handoff but does not provide server-side delivery or reliable conversion measurement.
+- Add the verified business owner/name and any relevant operator or local licensing credentials. The supplied contact email is journeys@weitosafaris.com. Do not advertise confirmed departures, permits, accommodation, inclusions, prices or availability until verified.
+- The trip-brief form now prepares a draft email link to journeys@weitosafaris.com; the visitor must open their mail app and send it. This is a useful handoff but does not provide server-side delivery or reliable conversion measurement.
 - For dependable lead capture, connect a secure enquiry handler to the business inbox or CRM, then update the privacy notice to explain the actual collection and retention.
 - Create the Google Ads conversion action and configure conversion tracking only after the account IDs and consent approach are known. No Google Ads or analytics tags are currently installed.
 - If advertising to regions requiring consent for advertising cookies or personal-data use, configure the appropriate consent controls before enabling conversion or remarketing tags.

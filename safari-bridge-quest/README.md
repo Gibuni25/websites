@@ -17,7 +17,7 @@ A responsive, multi-page safari planning site built as a lightweight static webs
 
 ## Build and preview
 
-Run `node scripts/build-site.mjs`, then serve `dist/` with a static web server. No runtime framework or package installation is needed. The homepage form prepares a mailto draft addressed to `sam@lodgebridge.com` and provides a copy option; the visitor reviews and sends the message in their own email app. The site itself does not transmit or store form details.
+Run `node scripts/build-site.mjs`, then serve `dist/` with a static web server. No runtime framework or package installation is needed. The homepage form prepares a mailto draft addressed to `journeys@weitosafaris.com` and provides a copy option; the visitor reviews and sends the message in their own email app. The site itself does not transmit or store form details.
 
 The public hosted Site is <https://safaribridgequest.alldaybizz.chatgpt.site>. The canonical SEO domain is `https://safaribridgequest.com`; its attached DNS and SSL validation are still pending. See [`SEO-ADS-LAUNCH-CHECKLIST.md`](SEO-ADS-LAUNCH-CHECKLIST.md) for steps that need verified business details or external account access.
 
