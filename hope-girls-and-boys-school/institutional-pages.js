@@ -1,4 +1,11 @@
-const image = (file, alt, priority = false) => `<img src="/assets/school/${file}" alt="${alt}" loading="${priority?'eager':'lazy'}" ${priority?'fetchpriority=\"high\"':''}>`;
+const highResolutionImages = {
+  'MG_2991-768x512.jpg': 'MG_2991-scaled.jpg',
+  'MG_3061-1-768x1152.jpg': 'MG_3061-1-scaled.jpg',
+  'MG_3109-1-768x512.jpg': 'MG_3109-scaled.jpg',
+  'B4A_8711-768x512.jpg': 'B4A_8711-scaled.jpg',
+  'MG_3136-768x512.jpg': 'MG_3136-scaled.jpg'
+};
+const image = (file, alt, priority = false) => `<img src="/assets/school/${highResolutionImages[file] || file}" alt="${alt}" loading="${priority?'eager':'lazy'}" decoding="async" ${priority?'fetchpriority=\"high\"':''}>`;
 const draft = (text = 'For management review') => `<span class="review-badge">${text}</span>`;
 const card = (title, body, href, label = 'Learn more') => `<article class="brief-card"><h3>${title}</h3><p>${body}</p>${href ? `<a href="${href}" data-link>${label} <span aria-hidden="true">→</span></a>` : ''}</article>`;
 const sectionHead = (eyebrow, title, body = '') => `<div class="section-head"><span class="eyebrow">${eyebrow}</span><h2>${title}</h2>${body ? `<p>${body}</p>` : ''}</div>`;
@@ -67,3 +74,4 @@ export const renderPolicyNotice = ({ wrap, pageIntro, link }) => wrap(`${pageInt
 
 export const renderTourBrief = ({ wrap, pageIntro, link }) => wrap(`${pageIntro('Visit Hope','Arrange a school visit','Contact the school to ask about a suitable visit time and what you can see on campus.')}
 <section class="content-wrap"><div class="contact-grid"><article class="contact-card"><span class="eyebrow">Call</span><h2>Speak with the school</h2><p>Ask the school team about visits, admissions and current programmes.</p><a href="tel:+255784360721">(+255) 784 360 721</a></article><article class="contact-card"><span class="eyebrow">Email</span><h2>Send an enquiry</h2><p>Include your child’s age group and preferred visit dates. Avoid sending sensitive records by ordinary email.</p><a href="mailto:office@hopegirlsandboys.school?subject=Arrange%20a%20school%20visit">office@hopegirlsandboys.school</a></article></div><p class="draft-note">The source page does not provide tour dates or a working booking system. This preview does not submit or store visitor information.</p>${link('View admissions steps','/admissions/','button primary')}</section>`);
+

@@ -3,7 +3,7 @@ const posts = [
     slug: 'choosing-a-school-in-arusha',
     title: 'Choosing a school in Arusha: questions worth asking',
     category: 'For parents',
-    image: 'MG_3136-768x512.jpg',
+    image: 'MG_3136-scaled.jpg',
     alt: 'Students seated together in a classroom',
     lead: 'Finding the right school begins with understanding your child and asking clear questions about the day they will experience.',
     body: `<p>Every family brings different hopes to a school search. Some parents are thinking about a child’s first classroom. Others are comparing the move into primary education or looking for a community that feels right.</p><h2>Start with your child</h2><p>Think about what helps your child feel safe, curious and ready to learn. A school visit is a good time to notice how children and adults interact, how the spaces are used, and whether you can picture your child there.</p><h2>Ask about everyday details</h2><p>Ask how the school day is organised, what learning looks like at your child’s age, how teachers communicate with families, and what support is available when a child needs help. If transport matters to your family, ask about routes, pick-up arrangements and current availability.</p><h2>Understand the practicalities</h2><p>Before making a decision, ask for current admissions steps, fees, payment arrangements, school hours and term dates. Policies and availability can change, so confirm details directly with each school.</p><p>Hope Girls and Boys School welcomes children aged two to thirteen at its campus in Matevesi, Kisongo, around a 30-minute drive from Arusha. Families can contact the school to ask questions or arrange a visit.</p>`
@@ -12,7 +12,7 @@ const posts = [
     slug: 'come-and-meet-hope',
     title: 'Come and meet the Hope school community',
     category: 'Life at Hope',
-    image: 'MG_2991-768x512.jpg',
+    image: 'MG_2991-scaled.jpg',
     alt: 'Students and staff gathered at the school',
     lead: 'A first visit is a chance for families to get to know the people, place and routines behind a school.',
     body: `<p>Hope Girls and Boys School is in Matevesi, Kisongo, about a 30-minute drive from Arusha. The school serves children aged two to thirteen and describes its community as including students, teachers, administrators, volunteers and families.</p><p>Mr. Lucas Mhina founded Hope School for Boys and Girls in 2018 as a learning centre and school for children from low- and middle-income families. The school’s published description speaks of value-based education and a belief in each student’s ability to contribute to Tanzania and Africa’s future.</p><h2>What you can do on a visit</h2><p>Meet with the school team, ask about the age group your child would join, and learn how to apply. Parents may also ask about the school day, transport options, fees, current term dates and the support available to children as they settle in.</p><p>Hope Girls and Boys School says it provides a daily door-to-door minibus service for Arusha residents. Please contact the school to confirm routes and availability for your area.</p><p>To ask a question, call (+255) 784 360 721 or email office@hopegirlsandboys.school.</p>`
@@ -44,3 +44,4 @@ export function renderPrograms({ wrap, pageIntro, link }) {
 }
 
 export const blogTitles = posts.map(post => ({ title: post.title, slug: post.slug }));
+
