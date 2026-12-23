@@ -32,3 +32,17 @@ html,body{width:100%;min-height:100%}
 #app>main{width:100%;flex:1 0 auto}
 .site-footer{margin-top:auto}
 
+/* Let the site’s main sections use the available screen width. */
+.topline{padding-inline:clamp(20px,3.5vw,64px)}
+.nav-wrap,.hero,.section-inner,.content-wrap,.page-hero-inner,.footer-inner{width:100%;max-width:none}
+.nav-wrap{padding-inline:clamp(20px,3.5vw,64px)}
+.hero,.section,.content-wrap,.page-hero,.site-footer{padding-left:clamp(20px,3.5vw,64px);padding-right:clamp(20px,3.5vw,64px)}
+.page-hero-inner{padding-inline:0}
+.institutional-hero{padding-left:clamp(20px,3.5vw,64px);padding-right:clamp(20px,3.5vw,64px)}
+.numbers-strip{width:auto;max-width:none;margin-left:clamp(20px,3.5vw,64px);margin-right:clamp(20px,3.5vw,64px)}
+
+@media(max-width:760px){
+  .topline,.nav-wrap,.hero,.section,.content-wrap,.page-hero,.site-footer,.institutional-hero{padding-left:20px;padding-right:20px}
+  .numbers-strip{margin-left:12px;margin-right:12px}
+}
+
