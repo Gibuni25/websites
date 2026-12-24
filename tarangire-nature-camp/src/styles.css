@@ -1,16 +1,16 @@
 :root {
   color-scheme: light;
-  --forest: #303d30;
-  --olive: #777d57;
-  --forest-mid: #646b4c;
-  --ink: #292c28;
-  --muted: #686b61;
-  --cream: #f4efe5;
+  --forest: #293f32;
+  --olive: #82775b;
+  --forest-mid: #82775b;
+  --ink: #43362c;
+  --muted: #6e685b;
+  --cream: #f5f1e8;
   --paper: #fffefa;
-  --sand: #c8b18a;
-  --earth: #584437;
-  --gold: #c8b18a;
-  --line: rgba(41, 44, 40, 0.14);
+  --sand: #c9b493;
+  --earth: #43362c;
+  --gold: #c9b493;
+  --line: rgba(67, 54, 44, 0.14);
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "DM Sans", "Segoe UI", sans-serif;
   --content-width: 1280px;
@@ -690,9 +690,10 @@ html[data-site="tarangire-nature-camp"] .serif-heading em { color: var(--earth);
 .home-page .stat:first-child { padding-left: 0; }
 .home-page .stat strong { font-size: 2.8rem; }
 .home-page .stat span { max-width: 145px; font-size: .69rem; }
-.feature-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 51px; }
+.feature-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 31px 0; margin-top: 51px; }
 .feature-item { padding: 5px 27px 0; border-left: 1px solid var(--line); }
-.feature-item:first-child { padding-left: 0; border-left: 0; }
+.feature-item:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
+.feature-mark { display: inline-grid; width: 31px; height: 31px; place-items: center; margin-bottom: 15px; border: 1px solid var(--sand); border-radius: 50%; color: var(--forest); font-size: .55rem; letter-spacing: .06em; }
 .feature-item h3 { margin: 0 0 9px; font: 400 1.4rem var(--serif); }
 .feature-item p { max-width: 320px; margin: 0; color: var(--muted); font-size: .73rem; line-height: 1.8; }
 
@@ -838,7 +839,7 @@ html[data-site="tarangire-nature-camp"] .home-page .closing-section::after { bor
   .home-page .stat strong { font-size: 1.9rem; }
   .home-page .stat span { font-size: .57rem; }
   .feature-row { grid-template-columns: 1fr; gap: 0; margin-top: 33px; }
-  .feature-item, .feature-item:first-child { padding: 17px 0; border-top: 1px solid var(--line); border-left: 0; }
+  .feature-item, .feature-item:first-child, .feature-item:nth-child(3n + 1) { padding: 17px 0; border-top: 1px solid var(--line); border-left: 0; }
   .feature-item h3 { font-size: 1.25rem; }
   .home-page .stay-section .section-heading { align-items: flex-start; flex-direction: column; margin-bottom: 28px; }
   .home-page .stay-section .serif-heading { font-size: 2.8rem; }
@@ -967,3 +968,7 @@ html[data-site="tarangire-nature-camp"] .site-header--overlay.site-header--scrol
   .property-feature-card > img { height: 250px; }
   .property-feature-card > span { padding: 4px 4px 8px; }
 }
+
+.fact-sheet-download { padding-top: 0; padding-bottom: 26px; }
+.trade-enquiry .button + .button { margin-left: 12px; }
+@media (max-width: 540px) { .trade-enquiry .button + .button { margin: 12px 0 0; } }

@@ -22,7 +22,7 @@ function escapeAttribute(value) {
 
 function replaceMeta(html, pattern, key, value) {
   const escapedValue = escapeAttribute(value);
-  return html.replace(pattern, `<meta ${key}="${escapedValue}" />`);
+  return html.replace(pattern, `<meta ${key} content="${escapedValue}" />`);
 }
 
 try {
