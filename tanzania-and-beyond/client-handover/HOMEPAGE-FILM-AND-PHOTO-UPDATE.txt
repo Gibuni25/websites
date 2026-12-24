@@ -23,3 +23,6 @@ Latest correction: the duplicate Nairobi giraffe close-up was removed from the m
 Experience summary cards: restored a relevant photograph to each of the nine homepage experience cards, with matching landscape frames and existing links retained.
 
 Homepage header: the existing single video now extends behind the language row, logo and navigation. A translucent overlay, white homepage wordmark and light navigation keep the header readable. Dropdown panels retain solid backgrounds. Other page headers retain their existing treatment.
+
+HEADER VISIBILITY CORRECTION
+The homepage header scrim is now 32% to transparent instead of the previous 78% to 60% dark band, so the same moving hero film remains visible behind the wordmark and navigation. Dropdowns retain solid backgrounds.

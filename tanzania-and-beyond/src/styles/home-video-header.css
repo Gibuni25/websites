@@ -1,6 +1,6 @@
 /* One continuous homepage video behind the utility, logo and navigation rows.
    The header stays outside the hero so its menus are never clipped. */
-.site-header[data-home-video]{position:absolute;inset-block-start:0;inset-inline:0;background:linear-gradient(180deg,#102018c7,#102018ad 72%,#10201899);color:#fffdf6;border-bottom:1px solid #fff3}
+.site-header[data-home-video]{position:absolute;inset-block-start:0;inset-inline:0;background:linear-gradient(180deg,#10201852,#10201824 72%,transparent);color:#fffdf6;border-bottom:0;text-shadow:0 1px 5px #000b}
 .site-header[data-home-video] .header-utility{background:transparent;border-bottom-color:#fff3}
 .site-header[data-home-video] .brand-wordmark{filter:brightness(0) invert(1)}
 .site-header[data-home-video] .header-cta{background:#45513de6;border-color:#f1dfc688;color:#fffdf6}
