@@ -1,16 +1,16 @@
 :root {
   color-scheme: light;
-  --forest: #303d30;
-  --olive: #777d57;
-  --forest-mid: #646b4c;
-  --ink: #292c28;
-  --muted: #686b61;
-  --cream: #f4efe5;
-  --paper: #fffdf8;
-  --sand: #c8b18a;
-  --earth: #584437;
-  --gold: #c8b18a;
-  --line: rgba(37, 43, 35, 0.14);
+  --forest: #293f32;
+  --olive: #82775b;
+  --forest-mid: #82775b;
+  --ink: #43362c;
+  --muted: #6e685b;
+  --cream: #f5f1e8;
+  --paper: #fffefa;
+  --sand: #c9b493;
+  --earth: #43362c;
+  --gold: #c9b493;
+  --line: rgba(67, 54, 44, 0.14);
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "DM Sans", "Segoe UI", sans-serif;
   --content-width: 1280px;
@@ -498,6 +498,11 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .footer-collection > a { display: inline-flex; align-items: center; gap: 8px; }
 .footer-collection > a .arrow-icon { width: 13px; height: 13px; }
 .main-nav > a[aria-current="page"] { color: var(--earth); }
+.trade-resource-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+.room-detail-facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 22px; margin-top: 24px; padding: 18px 22px; border-left: 2px solid var(--sand); background: var(--cream); }
+.room-detail-facts span { color: var(--muted); }
+.room-detail-facts strong { color: var(--forest); }
+.collection-tagline { color: var(--forest); font-family: var(--serif); font-size: clamp(1.45rem, 2.4vw, 2rem); font-style: italic; }
 
 html[data-site="tarangire-nature-camp"] {
   --forest: #303d30;
@@ -604,27 +609,28 @@ html[data-site="tarangire-nature-camp"] .hero-title em { color: var(--sand); }
 
 /* Branded homepage art direction: editorial Serengeti / warm Tarangire field notes. */
 html[data-site="land-of-nature"] {
-  --forest: #303d30;
-  --forest-mid: #646b4c;
-  --gold: #c8b18a;
-  --cream: #f4efe5;
-  --paper: #fffdf8;
-  --sand: #c8b18a;
-  --earth: #584437;
-  --ink: #292c28;
-  --muted: #686b61;
-  --line: rgba(41, 44, 40, .16);
+  --forest: #293f32;
+  --forest-mid: #82775b;
+  --gold: #c9b493;
+  --cream: #f5f1e8;
+  --paper: #fffefa;
+  --sand: #c9b493;
+  --earth: #43362c;
+  --ink: #43362c;
+  --muted: #6e685b;
+  --line: rgba(67, 54, 44, .16);
 }
 html[data-site="tarangire-nature-camp"] {
-  --forest: #303d30;
-  --forest-mid: #646b4c;
-  --gold: #c8b18a;
-  --cream: #f4efe5;
-  --paper: #fffdf8;
-  --sand: #c8b18a;
-  --ink: #302a23;
-  --muted: #766e60;
-  --line: rgba(48, 42, 35, .16);
+  --forest: #293f32;
+  --forest-mid: #82775b;
+  --gold: #c9b493;
+  --cream: #f5f1e8;
+  --paper: #fffefa;
+  --sand: #c9b493;
+  --earth: #43362c;
+  --ink: #43362c;
+  --muted: #6e685b;
+  --line: rgba(67, 54, 44, .16);
   --serif: "Cormorant Garamond", Georgia, serif;
 }
 html[data-site="tarangire-nature-camp"] .serif-heading { letter-spacing: -.035em; }
